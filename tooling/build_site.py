@@ -1553,6 +1553,16 @@ def verify_output_bundle(out: Path) -> None:
             target = (html_file.parent / rel).resolve()
             if not target.exists():
                 errors.append(f"{html_file.relative_to(out)} -> missing {raw}")
+    out_resolved = out.resolve()
+    for js_file in (out / "js").glob("*.js"):
+        js_text = js_file.read_text(encoding="utf-8")
+        for m in re.finditer(r"new URL\(\s*['\"]([^'\"]+)['\"]\s*,\s*import\.meta\.url\s*\)", js_text):
+            rel = m.group(1)
+            target = (js_file.parent / rel).resolve()
+            if not target.is_relative_to(out_resolved):
+                errors.append(f"{js_file.relative_to(out)} -> escapes site root: {rel}")
+            elif not target.exists():
+                errors.append(f"{js_file.relative_to(out)} -> missing {rel}")
     if oversize:
         raise RuntimeError(f"Assets over 25 MiB limit: {oversize}")
     if errors:

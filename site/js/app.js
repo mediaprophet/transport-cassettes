@@ -71,7 +71,7 @@ export async function loadVault() {
         loadQualia(),
         import('./vendor/vfs.js'),
       ]);
-      const vaultUrl = new URL('../../data/transport-cassettes.q42', import.meta.url).href;
+      const vaultUrl = new URL('../data/transport-cassettes.q42', import.meta.url).href;
       const resp = await fetch(vaultUrl);
       if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching .q42 vault`);
       const q42Bytes = new Uint8Array(await resp.arrayBuffer());

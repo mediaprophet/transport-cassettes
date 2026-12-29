@@ -88,7 +88,8 @@ async function initShaclWidget() {
   if (ttlCompileEl) {
     try {
       const q = await loadQualia();
-      const resp = await fetch(new URL('../../ontology/cartridge-shapes.ttl', import.meta.url).href);
+      const resp = await fetch(new URL('../ontology/cartridge-shapes.ttl', import.meta.url).href);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status} loading cartridge-shapes.ttl`);
       const ttl = await resp.text();
       const compiled = mapToObject(q.compile_shacl_turtle_wasm(ttl));
       const shape0 = compiled?.shapes?.[0] || {};

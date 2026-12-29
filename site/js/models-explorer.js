@@ -15,7 +15,8 @@ async function initModelsExplorer() {
 
   let data;
   try {
-    const resp = await fetch(new URL('../../data/models.json', import.meta.url).href);
+    const resp = await fetch(new URL('../data/models.json', import.meta.url).href);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} loading models.json`);
     data = await resp.json();
   } catch (err) {
     tableEl.innerHTML = `<div class="callout" style="border-left-color:var(--red);">Could not load models.json: ${escHtml(err.message)}</div>`;
