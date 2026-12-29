@@ -411,7 +411,7 @@ def render_shell(title: str, active: str, body_html: str, prefix: str = "", extr
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Dual Licence: <a href="{prefix}LICENSE">CC BY-NC-ND 4.0 (QualiaDB verbatim)</a> · or <a href="{prefix}LICENSE-COMMERCIAL.md">Commercial NPV / rNPV Licence</a> · <a href="{prefix}manifest.q42.yaml">manifest.q42.yaml</a></span>
+        <span>Dual Licence: <a href="{prefix}LICENSE">CC BY-NC-ND 4.0 (QualiaDB verbatim)</a> · or <a href="{prefix}LICENSE-COMMERCIAL.md">Commercial NPV Licence</a> (Transport Cassettes hardware/ICD only — excludes QualiaDB/Webizen/VibeScript) · <a href="{prefix}manifest.q42.yaml">manifest.q42.yaml</a></span>
         <span>Built with QualiaDB (.q42 / WASM), VibeScript (WASM) &amp; Webizen AI Synth (.10d v2)</span>
       </div>
     </div>
@@ -953,6 +953,10 @@ def build_economics_page() -> str:
       <a class="btn btn-outline btn-sm" href="LICENSE-COMMERCIAL.md">View Commercial Terms</a>
     </div>
 
+    <div class="callout" style="margin-bottom:1.25rem;">
+      <strong>Explicit Background &amp; Platform IP Exclusion:</strong> Any commercial licence, option, OEM agreement, or buyout priced on the Transport Cassettes NPV / Stage-Gate <code class="inline">rNPV</code> valuation applies <strong>solely to the Transport Cassettes mechanical, electrical, and cartridge interface specifications</strong> (1,000 × 920 mm 3×2 rack, <code class="inline">PLINTH-STD-1X1</code>, Layer 0–4 48 V DC backplane). <strong>QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet, Hypermedia-Production, QAP Compiler</strong>, the <code class="inline">.q42</code>/<code class="inline">NQuin48</code>/<code class="inline">.10d</code>/<code class="inline">.hmc</code>/<code class="inline">.qap</code>/<code class="inline">.qar</code> container and runtime architectures, and the bundled WASM/JS runtimes are <strong>explicitly excluded</strong>, remain separately owned and governed under their own <code class="inline">CC BY-NC-ND 4.0</code> licences, and require separate commercial agreements. Any <code class="inline">.q42</code> telemetry/ESG subscription line in the model represents downstream per-pod runtime service fees, not a sale or transfer of QualiaDB, Webizen, or VibeScript.
+    </div>
+
     <div class="table-wrap" style="margin-bottom:1.25rem;">
       <table>
         <thead>
@@ -1298,12 +1302,15 @@ def build_qualia_lab_page() -> str:
   <div class="container">
     <p class="eyebrow">Client-Side Static WASM · Zero Backend Required</p>
     <h1>QualiaDB (.q42) &amp; VibeScript Interactive Lab</h1>
-    <p>Live verification directly in your browser using <code class="inline">qualia_webcivics_bg.wasm</code>, <code class="inline">vibe_wasm_bg.wasm</code>, and <code class="inline">vfs.js</code> reading the sealed <code class="inline">data/transport-cassettes.q42</code> v4 vault (362 NQuin48 triples, 445 lexicon terms).</p>
+    <p>Live verification directly in your browser using <code class="inline">qualia_webcivics_bg.wasm</code>, <code class="inline">vibe_wasm_bg.wasm</code>, and <code class="inline">vfs.js</code> reading the sealed <code class="inline">data/transport-cassettes.q42</code> v4 vault (364 NQuin48 triples, 447 lexicon terms).</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
+    <div class="callout" style="margin-bottom:1.25rem;">
+      <strong>Separate Platform IP Notice:</strong> The <strong>QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet, Hypermedia-Production, and QAP Compiler</strong> engines, the <code class="inline">.q42</code>/<code class="inline">.10d</code>/<code class="inline">.hmc</code>/<code class="inline">.qap</code>/<code class="inline">.qar</code> architectures, and the bundled WASM/JS runtimes powering this lab (<code class="inline">site/pkg/webcivics/</code>, <code class="inline">site/pkg/vibe/</code>, <code class="inline">site/js/vendor/</code>) are <strong>explicitly excluded</strong> from any Transport Cassettes NPV / commercial licensing or buyout scope. They remain separately owned by Timothy Charles Holborn under independent <code class="inline">CC BY-NC-ND 4.0</code> licences and require separate written commercial agreements. See <a href="LICENSE-COMMERCIAL.md">LICENSE-COMMERCIAL.md</a>.
+    </div>
     <div class="lab-panel">
       <div class="section-head" style="margin-bottom:0.8rem;">
         <div>
@@ -1324,7 +1331,7 @@ def build_qualia_lab_page() -> str:
       <div class="section-head" style="margin-bottom:0.8rem;">
         <div>
           <h2 style="font-size:1.25rem;">2. QualiaDB Webizen VM Query Runner</h2>
-          <p>Compiles your triple pattern via <code class="inline">compile_query_to_json</code> and executes <code class="inline">execute_ntriples_query</code> across all 362 packed 48-byte NQuins in browser memory, reporting exact VM cycles and lexicon lookups.</p>
+          <p>Compiles your triple pattern via <code class="inline">compile_query_to_json</code> and executes <code class="inline">execute_ntriples_query</code> across all 364 packed 48-byte NQuins in browser memory, reporting exact VM cycles and lexicon lookups.</p>
         </div>
       </div>
       <div class="chip-row" style="margin-top:0;">

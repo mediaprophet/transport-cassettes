@@ -10,7 +10,7 @@ Public specification portal and interactive QualiaDB / VibeScript showcase for t
 | Layer / Artefact | Path | Description |
 | --- | --- | --- |
 | Manifest (`yaml-ld-q42` v2) | [`manifest.q42.yaml`](manifest.q42.yaml) | Maps ecosystem layers `L0`–`L6QuantumPhysics` and sealed assets |
-| QualiaDB Vault (`.q42` v4) | [`data/transport-cassettes.q42`](data/transport-cassettes.q42) | Sealed 24,952-byte vault (341 packed 48-byte NQuins, 404 lexicon terms) |
+| QualiaDB Vault (`.q42` v4) | [`data/transport-cassettes.q42`](data/transport-cassettes.q42) | Sealed 27,415-byte vault (364 packed 48-byte NQuins, 447 lexicon terms) |
 | N3 Ontology | [`ontology/transport-cassettes.n3`](ontology/transport-cassettes.n3) | Canonical `rck:`, `crg:`, `sdg:`, and `econ:` triples |
 | Gate 4 SHACL Shapes | [`ontology/cartridge-shapes.ttl`](ontology/cartridge-shapes.ttl) | Cartridge mass, height, adhesive-free seal, DRM-free & offline manual rules |
 | Synth 3D CAD (`.10d` v2) | [`assets/cad/`](assets/cad/) | `modular-rack-3x2.10d` (1,022 tris), `plinth-std-1x1.10d` (318 tris), `transport-cassettes.hmc` |
@@ -53,6 +53,8 @@ https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
 This work is licensed under **either**:
 
 1. **Attribution-NonCommercial-NoDerivatives 4.0 International (`CC BY-NC-ND 4.0`)** — see [`LICENSE`](LICENSE), matching [`mediaprophet/qualiaDB/blob/main/LICENSE`](https://github.com/mediaprophet/qualiaDB/blob/main/LICENSE); **or**
-2. **Commercial Rights / OEM Licensing / Buyout (NPV Valuation Basis)** — separate written agreement priced against the reconciled 2027–2036 post-tax NPV and Day-0 Stage-Gate `rNPV` model (`$25.55M AUD` Day-0 `rNPV` · `$108.98M AUD` Executed Base 10-Yr NPV · `$381.69M AUD` Base Enterprise NPV incl. `g = 2.5%` terminal value). See [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) and [`tooling/npv_valuation.py`](tooling/npv_valuation.py).
+2. **Commercial Rights / OEM Licensing / Buyout (NPV Valuation Basis)** — separate written agreement priced against the reconciled 2027–2036 post-tax NPV and Day-0 Stage-Gate `rNPV` model (`$25.55M AUD` Day-0 `rNPV` · `$108.98M AUD` Executed Base 10-Yr NPV · `$381.69M AUD` Base Enterprise NPV incl. `g = 2.5%` terminal value). Applies **solely to the Transport Cassettes mechanical, electrical, and cartridge interface specifications** — see [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) and [`tooling/npv_valuation.py`](tooling/npv_valuation.py).
+
+> **Explicit Exclusion of Background & Platform IP:** **QualiaDB**, **Webizen**, **VibeScript**, **Etalon**, **Webizen AI Synth**, **Aether**, **Poet**, **Hypermedia-Production**, **QAP Compiler**, the **`.q42`/`NQuin48`/`.10d`/`.hmc`/`.qap`/`.qar`** container/runtime architectures, and the bundled demonstration WASM/JS runtimes (`site/pkg/webcivics/`, `site/pkg/vibe/`, `site/js/vendor/`) are **explicitly excluded** from any Transport Cassettes commercial licence, option, or NPV-based buyout. They remain separately owned by Timothy Charles Holborn under their own `CC BY-NC-ND 4.0` licences and require separate commercial agreements. Any `.q42` telemetry/ESG subscription line in the financial model represents downstream per-pod runtime service fees, not a sale or transfer of QualiaDB, Webizen, or VibeScript.
 
 Full interactive valuation explorer: `economics.html#npv-valuation`.

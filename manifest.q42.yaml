@@ -7,6 +7,28 @@ encoding: UTF-8
 binary_semantic_format: CBOR-LD
 copyright: "Copyright (c) 2026 Timothy Charles Holborn"
 license: CC-BY-NC-ND-4.0
+commercial_license_scope: "Transport Cassettes mechanical, electrical, and domain-specific cartridge interface specifications ONLY (1,000 x 920 mm 3x2 rack, PLINTH-STD-1X1, Layer 0-4 48 V DC backplane)."
+excluded_background_ip:
+  notice: "Explicitly EXCLUDED from any Transport Cassettes commercial licence, OEM agreement, option, or NPV-based buyout; separately owned and governed under independent CC BY-NC-ND 4.0 licences and separate commercial agreements."
+  platforms_and_engines:
+    - QualiaDB
+    - Webizen
+    - VibeScript
+    - Etalon
+    - Webizen AI Synth
+    - Aether
+    - Poet
+    - Hypermedia-Production
+    - QAP Compiler
+  containers_and_runtimes:
+    - ".q42 / NQuin48"
+    - ".10d"
+    - ".hmc"
+    - ".qap"
+    - ".qar"
+    - "site/pkg/webcivics/"
+    - "site/pkg/vibe/"
+    - "site/js/vendor/"
 commons_pathway: "Tier M0 Zero-Royalty Commons (natural persons, volunteer fire/SES brigades, Landcare/Coastcare, TAFE/university open cohorts; UDHR Art. 27 / ICESCR Art. 15)"
 repository: https://github.com/mediaprophet/transport-cassettes
 pages_url: https://mediaprophet.github.io/transport-cassettes/

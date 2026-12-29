@@ -12,6 +12,20 @@ This repository and its architectural specifications are available under **eithe
 2. **Commercial Rights / OEM Licensing / Buyout (NPV Valuation Basis):**  
    A separate written commercial agreement priced against the reconciled 2027–2036 post-tax Net Present Value (NPV) and Day-0 Stage-Gate Risk-Adjusted NPV (`rNPV`) model below.
 
+## Explicit Exclusion of Background & Platform Ecosystem IP
+
+**Any commercial licence, option, OEM agreement, or IP buyout priced on the Transport Cassettes NPV / Stage-Gate `rNPV` valuation applies solely and exclusively to the Transport Cassettes mechanical, electrical, and domain-specific cartridge interface specifications** (the `1,000 × 920 mm` `3×2` rear-tray rack, `PLINTH-STD-1X1`, Layer 0–4 mechanical and `48 V DC` ELV backplane architecture, and cartridge-domain operational designs).
+
+**Explicitly Excluded Platform & Background IP:** Nothing in any Transport Cassettes commercial licence, option, or buyout grants ownership, assignment, exclusive rights, derivative rights, or royalty-free commercial rights in or to:
+
+- **QualiaDB**, **Webizen**, **VibeScript**, **Etalon**, **Webizen AI Synth**, **Aether**, **Poet**, **Hypermedia-Production**, or **QAP Compiler**;
+- The **`.q42` / `NQuin48`**, **`.10d`**, **`.hmc`**, **`.qap`**, or **`.qar`** container, compiler, or runtime architectures; or
+- The bundled demonstration WASM/JS runtimes (`site/pkg/webcivics/`, `site/pkg/vibe/`, and `site/js/vendor/`).
+
+All such underlying platform software, formats, ontologies, compilers, and runtime engines remain separately owned by **Timothy Charles Holborn**, governed independently under their own `CC BY-NC-ND 4.0` licences (e.g., [`mediaprophet/qualiaDB/LICENSE`](https://github.com/mediaprophet/qualiaDB/blob/main/LICENSE)), and require **separate, independent commercial agreements**. A Transport Cassettes licensee may alternatively substitute its own third-party data/telemetry stack at the W3C WoT / CBOR-LD interface boundary.
+
+Where the financial model includes `.q42` telemetry/ESG subscriptions, that line represents downstream per-pod commercial runtime service fees payable to the QualiaDB / Webizen IP steward — **not** a sale, transfer, or buyout of QualiaDB, Webizen, or VibeScript itself.
+
 > Analytical cash-flow projections reflect the reconciled Track B launch-consortium-to-open-licensing model (net of `$3,250,000 AUD` Track B R&D/jig outlay, `$965,048 AUD` Year-1 `43.5%` AU R&DTI refund, `$1.65M` base operating costs growing `16%` p.a., and `25%–30%` Australian corporate tax). Tax and R&D offset estimates should be confirmed with a registered R&D tax adviser and accountant.
 
 ---

@@ -18,6 +18,7 @@ rck:ModularRackStandard a rck:InterfaceControlStandard ;
     rck:copyrightHolder "Timothy Charles Holborn" ;
     rck:licenseSpdx "CC-BY-NC-ND-4.0" ;
     rck:commercialLicenseBasis "NPV / Stage-Gate rNPV (LICENSE-COMMERCIAL.md)" ;
+    rck:excludedBackgroundIp "QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet, Hypermedia-Production, .q42/.10d/.hmc engines and bundled WASM runtimes — separately governed and NOT included in Transport Cassettes NPV / commercial licensing or buyout" ;
     rck:commonsExemptionTier "Tier-M0" ;
     rck:footprintLengthMm 1000 ;
     rck:footprintWidthMm 920 ;
@@ -416,5 +417,6 @@ econ:Day0IdeaRNPV a econ:ValuationBasis ;
     econ:conservativeEnterpriseNpvWithTvAud 150780000 ;
     econ:sdgEnterpriseNpvWithTvAud 805250000 ;
     econ:venture30PctWaccBase10YrNpvAud 33694318 ;
-    econ:terminalGrowthPct 2.5 .
+    econ:terminalGrowthPct 2.5 ;
+    rck:excludedBackgroundIp "QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet, Hypermedia-Production, .q42/.10d/.hmc engines and bundled WASM runtimes — separately governed and NOT included in Transport Cassettes NPV / commercial licensing or buyout" .
 
