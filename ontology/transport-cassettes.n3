@@ -17,6 +17,7 @@ rck:ModularRackStandard a rck:InterfaceControlStandard ;
     rdfs:label "Universal Modular Rear-Tray Rack & 48 V DC Backplane ICD" ;
     rck:copyrightHolder "Timothy Charles Holborn" ;
     rck:licenseSpdx "CC-BY-NC-ND-4.0" ;
+    rck:commercialLicenseBasis "NPV / Stage-Gate rNPV (LICENSE-COMMERCIAL.md)" ;
     rck:commonsExemptionTier "Tier-M0" ;
     rck:footprintLengthMm 1000 ;
     rck:footprintWidthMm 920 ;
@@ -394,3 +395,26 @@ econ:TrackBPilotBreakEven a econ:BreakEvenThreshold ;
     econ:be15PodTrucksAfterRdti 34 ;
     econ:be18PodTrucksAfterRdti 29 ;
     econ:be10PodTrackAGrossTrucks 209 .
+
+# Reconciled 2027-2036 Commercial Licensing NPV & Stage-Gate rNPV Basis
+econ:Day0IdeaRNPV a econ:ValuationBasis ;
+    rdfs:label "Day-0 Pre-Prototype Idea rNPV & Stage-Gate Valuation Basis (10% WACC)" ;
+    econ:cumulativeLaunchProbPct 26.81 ;
+    econ:gate0PassProbPct 75.0 ;
+    econ:gate1PassProbPct 65.0 ;
+    econ:gate2PassProbPct 55.0 ;
+    econ:expectedStagedRdPvAud 1684470 ;
+    econ:unstagedRdPvAud 2372684 ;
+    econ:day0RnpvAud 25551771 ;
+    econ:postGate0RnpvAud 34535695 ;
+    econ:postGate1RnpvAud 55660863 ;
+    econ:postGate2NpvAud 101201570 ;
+    econ:baseCase10YrOperatingNpvAud 108983775 ;
+    econ:conservative10YrOperatingNpvAud 44593313 ;
+    econ:sdgExpansion10YrOperatingNpvAud 215517865 ;
+    econ:baseCaseEnterpriseNpvWithTvAud 381690000 ;
+    econ:conservativeEnterpriseNpvWithTvAud 150780000 ;
+    econ:sdgEnterpriseNpvWithTvAud 805250000 ;
+    econ:venture30PctWaccBase10YrNpvAud 33694318 ;
+    econ:terminalGrowthPct 2.5 .
+

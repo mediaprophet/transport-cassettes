@@ -376,7 +376,7 @@ def render_shell(title: str, active: str, body_html: str, prefix: str = "", extr
   </header>
   <div class="status-strip">
     <div class="status-inner">
-      <span><strong>Copyright © 2026 Timothy Charles Holborn</strong> · CC BY-NC-ND 4.0 · Tier M0 Zero-Royalty Commons ($0)</span>
+      <span><strong>Copyright © 2026 Timothy Charles Holborn</strong> · <a href="{prefix}LICENSE">CC BY-NC-ND 4.0</a> · or <a href="{prefix}LICENSE-COMMERCIAL.md">Commercial NPV Licence</a></span>
       <a href="{prefix}qualia-lab.html" id="vault-status-pill" class="vault-pill" aria-live="polite"><span class="dot" aria-hidden="true"></span>Loading .q42 vault…</a>
     </div>
   </div>
@@ -411,7 +411,7 @@ def render_shell(title: str, active: str, body_html: str, prefix: str = "", extr
         </div>
       </div>
       <div class="footer-bottom">
-        <span>License: CC BY-NC-ND 4.0 · <a href="{prefix}LICENSE">View LICENSE</a> · <a href="{prefix}manifest.q42.yaml">manifest.q42.yaml</a></span>
+        <span>Dual Licence: <a href="{prefix}LICENSE">CC BY-NC-ND 4.0 (QualiaDB verbatim)</a> · or <a href="{prefix}LICENSE-COMMERCIAL.md">Commercial NPV / rNPV Licence</a> · <a href="{prefix}manifest.q42.yaml">manifest.q42.yaml</a></span>
         <span>Built with QualiaDB (.q42 / WASM), VibeScript (WASM) &amp; Webizen AI Synth (.10d v2)</span>
       </div>
     </div>
@@ -942,6 +942,112 @@ def build_economics_page() -> str:
     </div>
   </div>
 </section>
+
+<section class="section" id="npv-valuation">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Day-0 Idea rNPV, Commercial Licensing Basis &amp; Stage-Gate Valuation</h2>
+        <p>This ecosystem is licensed under <strong>either</strong> verbatim <a href="LICENSE">CC BY-NC-ND 4.0</a> (matching <code class="inline">mediaprophet/qualiaDB/LICENSE</code>) <strong>or</strong> a separate written commercial licence / buyout anchored on the reconciled 2027–2036 post-tax cash-flow NPV and Day-0 Stage-Gate <code class="inline">rNPV</code> model (<a href="LICENSE-COMMERCIAL.md">LICENSE-COMMERCIAL.md</a>).</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="LICENSE-COMMERCIAL.md">View Commercial Terms</a>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>Valuation Lens &amp; Discount Method</th>
+            <th class="num">Conservative AU (7,850 Trucks)</th>
+            <th class="num">Base Vocational AU (16,400 Trucks)</th>
+            <th class="num">UN SDG Federation (26,400 Trucks)</th>
+            <th class="num">Probability-Weighted EV</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A. Day-0 Pre-Prototype &ldquo;Idea&rdquo; rNPV</strong><br><span style="font-size:0.76rem;color:var(--muted);">Staged Gates: 75% × 65% × 55% = 26.8% launch prob @ 10% WACC, 10-Yr only</span></td>
+            <td class="num">$10,908,287</td>
+            <td class="num">$28,172,970</td>
+            <td class="num">$56,737,484</td>
+            <td class="num"><strong>$25,551,771 AUD</strong></td>
+          </tr>
+          <tr>
+            <td><strong>B. Venture-Discounted Idea NPV (30.0% VC WACC)</strong><br><span style="font-size:0.76rem;color:var(--muted);">100% single-path cash flows, 10-Yr only</span></td>
+            <td class="num">$12,670,000</td>
+            <td class="num"><strong>$33,694,318 AUD</strong></td>
+            <td class="num">$65,200,000</td>
+            <td class="num">~$30.0M AUD</td>
+          </tr>
+          <tr>
+            <td><strong>C. Executed 10-Year Operating NPV (10.0% WACC)</strong><br><span style="font-size:0.76rem;color:var(--muted);">Years 0–10 only; assumes zero residual value after 2036</span></td>
+            <td class="num"><strong>$44,593,313 AUD</strong><br><span style="font-size:0.72rem;color:var(--muted);">80.5% IRR</span></td>
+            <td class="num"><strong>$108,983,775 AUD</strong><br><span style="font-size:0.72rem;color:var(--muted);">126.8% IRR</span></td>
+            <td class="num"><strong>$215,517,865 AUD</strong><br><span style="font-size:0.72rem;color:var(--muted);">161.1% IRR</span></td>
+            <td class="num">$98,826,389 AUD</td>
+          </tr>
+          <tr>
+            <td><strong>D. Executed Full Enterprise NPV (10.0% WACC + TV)</strong><br><span style="font-size:0.76rem;color:var(--muted);">Adds conservative g = 2.5% perpetuity growth after Year 10</span></td>
+            <td class="num">$150,780,000 AUD<br><span style="font-size:0.72rem;color:var(--muted);">+$106.18M PV(TV)</span></td>
+            <td class="num"><strong>$381,690,000 AUD</strong><br><span style="font-size:0.72rem;color:var(--muted);">+$272.70M PV(TV)</span></td>
+            <td class="num">$805,250,000 AUD<br><span style="font-size:0.72rem;color:var(--muted);">+$589.73M PV(TV)</span></td>
+            <td class="num">$352,850,000 AUD</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="rnpv-explorer" class="grid-2" style="align-items:start;">
+      <div class="lab-panel">
+        <h3 style="margin-top:0;font-size:1.05rem;">Interactive Stage-Gate Valuation Explorer</h3>
+        <div style="margin-top:0.8rem;">
+          <label class="field-label" for="rnpv-wacc">Discount Rate (WACC): <span id="rnpv-wacc-val" class="mono">10.0%</span></label>
+          <input type="range" id="rnpv-wacc" min="8.5" max="35.0" step="0.5" value="10.0">
+        </div>
+        <div style="margin-top:0.8rem;">
+          <label class="field-label" for="rnpv-p0">Gate 0 Pass Prob (CAD + ≥60 LOIs): <span id="rnpv-p0-val" class="mono">75%</span></label>
+          <input type="range" id="rnpv-p0" min="20" max="100" step="5" value="75">
+        </div>
+        <div style="margin-top:0.8rem;">
+          <label class="field-label" for="rnpv-p1">Gate 1 Pass Prob (2 Mules + 48V/.q42): <span id="rnpv-p1-val" class="mono">65%</span></label>
+          <input type="range" id="rnpv-p1" min="20" max="100" step="5" value="65">
+        </div>
+        <div style="margin-top:0.8rem;">
+          <label class="field-label" for="rnpv-p2">Gate 2 Pass Prob (42 Binding Orders): <span id="rnpv-p2-val" class="mono">55%</span></label>
+          <input type="range" id="rnpv-p2" min="20" max="100" step="5" value="55">
+        </div>
+        <label style="display:flex;align-items:center;gap:0.5rem;margin-top:0.9rem;font-size:0.86rem;font-weight:600;cursor:pointer;">
+          <input type="checkbox" id="rnpv-tv" style="width:auto;">
+          Include post-Year-10 Perpetuity Terminal Value (g = 2.5%)
+        </label>
+        <div class="stat-grid" style="margin-top:0.95rem;">
+          <div class="stat-tile"><div class="k">Launch Prob (P0×P1×P2)</div><div class="v" id="rnpv-pl">—</div></div>
+          <div class="stat-tile"><div class="k">Expected Staged R&amp;D PV</div><div class="v" id="rnpv-rd-pv">—</div></div>
+          <div class="stat-tile"><div class="k">Gate 0 Step-Up</div><div class="v" id="rnpv-g0-delta" style="color:var(--green);">—</div></div>
+          <div class="stat-tile"><div class="k">Gate 1 Step-Up</div><div class="v" id="rnpv-g1-delta" style="color:var(--green);">—</div></div>
+          <div class="stat-tile"><div class="k">Gate 2 Step-Up</div><div class="v" id="rnpv-g2-delta" style="color:var(--green);">—</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="stat-grid" style="margin-bottom:1rem;">
+          <div class="stat-tile"><div class="k">Day-0 Idea rNPV (Today)</div><div class="v" id="rnpv-day0" style="font-size:1.3rem;color:var(--amber-dark);">—</div></div>
+          <div class="stat-tile"><div class="k">Executed Base Case NPV</div><div class="v" id="rnpv-base-exec" style="font-size:1.3rem;color:var(--green);">—</div></div>
+        </div>
+        <div id="rnpv-chart" class="chart-box"></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:1.25rem;">
+      <div class="callout slate">
+        <strong>1. Protect Day-0 Equity Before Gate 0:</strong> Clearing <code class="inline">OPEN-01</code> (NQS 80-175 Crew CAD/weighbridge check) and securing ≥60 non-binding LOIs for $350,000 lifts modelled <code class="inline">rNPV</code> by <strong>+$8.98M (+35.2%)</strong> before raising external hardware R&amp;D capital.
+      </div>
+      <div class="callout green">
+        <strong>2. Separate Operating NPV from Terminal Value:</strong> Use the 10-year operating NPV (<strong>$108.98M</strong> Base / <strong>$25.55M</strong> Day-0 <code class="inline">rNPV</code>) in OEM royalty negotiations; reserve post-Year-10 Terminal Value (<strong>+$272.70M</strong> PV at 10% WACC) for long-term equity / buyout valuation.
+      </div>
+    </div>
+  </div>
+</section>
 """
     return render_shell("Economics & Break-Even", "economics.html", body, extra_scripts=["js/simulator.js"])
 
@@ -1192,7 +1298,7 @@ def build_qualia_lab_page() -> str:
   <div class="container">
     <p class="eyebrow">Client-Side Static WASM · Zero Backend Required</p>
     <h1>QualiaDB (.q42) &amp; VibeScript Interactive Lab</h1>
-    <p>Live verification directly in your browser using <code class="inline">qualia_webcivics_bg.wasm</code>, <code class="inline">vibe_wasm_bg.wasm</code>, and <code class="inline">vfs.js</code> reading the sealed <code class="inline">data/transport-cassettes.q42</code> v4 vault (341 NQuin48 triples, 404 lexicon terms).</p>
+    <p>Live verification directly in your browser using <code class="inline">qualia_webcivics_bg.wasm</code>, <code class="inline">vibe_wasm_bg.wasm</code>, and <code class="inline">vfs.js</code> reading the sealed <code class="inline">data/transport-cassettes.q42</code> v4 vault (362 NQuin48 triples, 445 lexicon terms).</p>
   </div>
 </section>
 
@@ -1218,12 +1324,13 @@ def build_qualia_lab_page() -> str:
       <div class="section-head" style="margin-bottom:0.8rem;">
         <div>
           <h2 style="font-size:1.25rem;">2. QualiaDB Webizen VM Query Runner</h2>
-          <p>Compiles your triple pattern via <code class="inline">compile_query_to_json</code> and executes <code class="inline">execute_ntriples_query</code> across all 341 packed 48-byte NQuins in browser memory, reporting exact VM cycles and lexicon lookups.</p>
+          <p>Compiles your triple pattern via <code class="inline">compile_query_to_json</code> and executes <code class="inline">execute_ntriples_query</code> across all 362 packed 48-byte NQuins in browser memory, reporting exact VM cycles and lexicon lookups.</p>
         </div>
       </div>
       <div class="chip-row" style="margin-top:0;">
         <button type="button" class="btn btn-outline btn-sm" data-query-preset="crg:SDG-WTR-ATM ?p ?o">crg:SDG-WTR-ATM (15 hits)</button>
         <button type="button" class="btn btn-outline btn-sm" data-query-preset="rck:ModularRackStandard ?p ?o">rck:ModularRackStandard</button>
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="econ:Day0IdeaRNPV ?p ?o">econ:Day0IdeaRNPV</button>
         <button type="button" class="btn btn-outline btn-sm" data-query-preset="econ:BaseCase10Yr ?p ?o">econ:BaseCase10Yr</button>
         <button type="button" class="btn btn-outline btn-sm" data-query-preset="sdg:TierM0 ?p ?o">sdg:TierM0</button>
       </div>
@@ -1375,6 +1482,7 @@ def build() -> None:
     shutil.copytree(ROOT / "data", OUT / "data", dirs_exist_ok=True)
     shutil.copy2(ROOT / "manifest.q42.yaml", OUT / "manifest.q42.yaml")
     shutil.copy2(ROOT / "LICENSE", OUT / "LICENSE")
+    shutil.copy2(ROOT / "LICENSE-COMMERCIAL.md", OUT / "LICENSE-COMMERCIAL.md")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     # 4. Generate all HTML pages

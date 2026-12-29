@@ -45,10 +45,14 @@ If you want GitHub Actions to rebuild and deploy automatically on every push to 
 2. Move `tooling/github-pages.workflow.yml` to `.github/workflows/pages.yml`
 3. Commit and push to `main`, then switch **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
 
-## Licensing & Commons Pathway
+## Licensing (Dual Basis: CC BY-NC-ND 4.0 OR Commercial NPV Licence)
 
 **Copyright (c) 2026 Timothy Charles Holborn**  
-https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com  
-**License:** Attribution-NonCommercial-NoDerivatives 4.0 International (`CC BY-NC-ND 4.0`) — see [`LICENSE`](LICENSE).
+https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
 
-Consistent with UDHR Article 27(2) and ICESCR Article 15(1)(a)–(c) moral and material interests of the author, natural persons, volunteer rural fire and SES brigades, Landcare/Coastcare groups, and TAFE/university open-design cohorts may fabricate non-commercial modules under the project's **Tier M0 Zero-Royalty Commons** pathway ($0 royalty). Commercial OEM, body-builder, and turnkey cartridge licensing tiers (`M1`–`M3`) require separate written ICD agreements.
+This work is licensed under **either**:
+
+1. **Attribution-NonCommercial-NoDerivatives 4.0 International (`CC BY-NC-ND 4.0`)** — see [`LICENSE`](LICENSE), matching [`mediaprophet/qualiaDB/blob/main/LICENSE`](https://github.com/mediaprophet/qualiaDB/blob/main/LICENSE); **or**
+2. **Commercial Rights / OEM Licensing / Buyout (NPV Valuation Basis)** — separate written agreement priced against the reconciled 2027–2036 post-tax NPV and Day-0 Stage-Gate `rNPV` model (`$25.55M AUD` Day-0 `rNPV` · `$108.98M AUD` Executed Base 10-Yr NPV · `$381.69M AUD` Base Enterprise NPV incl. `g = 2.5%` terminal value). See [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) and [`tooling/npv_valuation.py`](tooling/npv_valuation.py).
+
+Full interactive valuation explorer: `economics.html#npv-valuation`.
