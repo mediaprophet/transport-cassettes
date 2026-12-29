@@ -102,6 +102,7 @@ WORKBOOK_CATALOG = [
 NAV_ITEMS = [
     ("index.html", "Overview"),
     ("architecture.html", "Architecture"),
+    ("media.html", "Slides & Videos"),
     ("onboarding.html", "Onboarding & SHACL"),
     ("economics.html", "Economics"),
     ("sdg-impact.html", "SDG Impact"),
@@ -109,6 +110,9 @@ NAV_ITEMS = [
     ("documents.html", "Documents"),
     ("qualia-lab.html", "QualiaDB Lab"),
 ]
+
+PRESENTATION_PDF = "Universal_Modular_Truck_Architecture.pdf"
+PLAYLIST_URL = "https://www.youtube.com/playlist?list=PLWPOOKFwjw8I"
 
 REPO_URL = "https://github.com/mediaprophet/transport-cassettes"
 
@@ -395,8 +399,9 @@ def render_shell(title: str, active: str, body_html: str, prefix: str = "", extr
           <h3>Portal Sections</h3>
           <ul>
             <li><a href="{prefix}architecture.html">5-Layer Rack Architecture &amp; CAD</a></li>
+            <li><a href="{prefix}media.html">Illustrated Deck (15 Slides) &amp; Videos</a></li>
             <li><a href="{prefix}onboarding.html">PLINTH-STD-1X1 &amp; Gate 4 SHACL</a></li>
-            <li><a href="{prefix}economics.html">Business Case &amp; Break-Even Simulator</a></li>
+            <li><a href="{prefix}economics.html">Business Case &amp; NPV Valuation</a></li>
             <li><a href="{prefix}sdg-impact.html">UN SDG Flywheel &amp; Blended Finance</a></li>
           </ul>
         </div>
@@ -582,6 +587,11 @@ def build_index_page() -> str:
         <div class="card-meta">Mechanical &amp; Electrical</div>
         <h3>Architecture &amp; CAD Assets</h3>
         <p>Dimensional plan/plinth SVGs, CA-750..CA-ISO rail classes, 48 V DC ELV backplane rules, and sealed Synth <code class="inline">.10d</code> v2 models.</p>
+      </a>
+      <a class="card card-link" href="media.html">
+        <div class="card-meta">15-Slide Deck &amp; Videos</div>
+        <h3>Illustrated Deck &amp; Playlist</h3>
+        <p>Browse all 15 illustrated architecture slides from <code class="inline">Universal_Modular_Truck_Architecture.pdf</code> plus the exploratory video playlist.</p>
       </a>
       <a class="card card-link" href="onboarding.html">
         <div class="card-meta green">Developer &amp; Builder Kit</div>
@@ -1221,11 +1231,124 @@ def build_documents_page(docs: list[dict]) -> str:
     </div>
     <div class="callout slate" style="margin-top:1.4rem;">
       <strong>Archive Transparency Note:</strong> The repository root also preserves an earlier 221 KB draft file (<span class="mono">{html.escape(EMPTY_ARCHIVE_DOC)}</span>) whose XML body contains 0 paragraphs (embedded fonts only). It is retained untouched in version control for completeness and excluded from the reader library above so no blank page is served.
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.2rem;">
+        <a class="btn btn-outline btn-sm" href="media.html">Open 15-Slide Deck &amp; Videos →</a>
+        <a class="btn btn-outline btn-sm" href="downloads/Universal_Modular_Truck_Architecture.pdf" download>Download Presentation PDF (17.2 MB)</a>
+      </div>
     </div>
   </div>
 </section>
 """
     return render_shell("Documents", "documents.html", body)
+
+
+def build_media_page() -> str:
+    body = f"""
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">Illustrated Architecture Deck · Exploratory Video Series</p>
+    <h1>Slides &amp; Videos</h1>
+    <p>Browse the 15-slide illustrated architecture presentation (<code class="inline">{PRESENTATION_PDF}</code>) and the companion <code class="inline">transport-foundations</code> YouTube playlist.</p>
+  </div>
+</section>
+
+<section class="section" id="deck-viewer">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Illustrated Architecture Deck (15 Slides)</h2>
+        <p>Use the arrow buttons, keyboard <span class="mono">←</span> / <span class="mono">→</span> keys, or click any thumbnail below to jump straight to a slide.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <a class="btn btn-dark btn-sm" href="downloads/{PRESENTATION_PDF}" download>Download PDF (17.2 MB)</a>
+      </div>
+    </div>
+
+    <div class="deck-stage">
+      <div class="deck-frame">
+        <img id="deck-img" src="assets/slides/slide-01.jpg" alt="Slide 1 of 15: Universal Modular Rear-Tray Rack &amp; Cartridge System">
+      </div>
+      <div class="deck-bar">
+        <div class="deck-info">
+          <h3 id="deck-title">1. Universal Modular Rear-Tray Rack &amp; Cartridge System</h3>
+          <p id="deck-caption">OEM-agnostic architecture for civics, emergency, and industrial infrastructure.</p>
+        </div>
+        <div class="deck-controls">
+          <button type="button" id="deck-prev" class="btn btn-outline btn-sm">← Prev</button>
+          <span id="deck-count" class="badge">1 / 15</span>
+          <button type="button" id="deck-next" class="btn btn-dark btn-sm">Next →</button>
+          <a id="deck-full-link" class="btn btn-outline btn-sm" href="assets/slides/slide-01.jpg" target="_blank" rel="noopener">Full size ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="deck-thumbs" class="deck-thumbs" aria-label="Slide thumbnails"></div>
+    <p style="font-size:0.78rem;color:var(--muted);margin-top:0.75rem;">
+      Note: Illustrated slides are conceptual visual aids (copyright &copy; 2026 Timothy Charles Holborn; note that any depiction of QualiaDB / <code class="inline">.q42</code> remains separately owned and excluded from Transport Cassettes NPV commercial licensing — see <a href="LICENSE-COMMERCIAL.md">LICENSE-COMMERCIAL.md</a>).
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Exploratory Video Series (<code>transport-foundations</code>)</h2>
+        <p>Early conceptual explainers linked from the unlisted YouTube playlist.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="{PLAYLIST_URL}" target="_blank" rel="noopener">Open Full Playlist on YouTube ↗</a>
+    </div>
+
+    <div class="callout" style="margin-bottom:1.25rem;">
+      <strong>Draft / Early-Stage Caveat:</strong> These videos are early exploratory conceptual outputs and may contain rough or inaccurate AI-generated phrasing/details. Treat the written ICD specifications (<a href="documents.html">Documents</a>), Excel financial models (<a href="models.html">Models</a>), and sealed <code class="inline">.q42</code> ontology (<a href="qualia-lab.html">QualiaDB Lab</a>) as authoritative. Three of the four videos currently have external embedding disabled in YouTube Studio, so they are linked cleanly as watch cards below.
+    </div>
+
+    <div style="margin-bottom:1.5rem;">
+      <h3 style="margin:0 0 0.5rem;font-size:1.05rem;">Featured Embed — The Hardware Microservice: Deconstructing the Universal Modular Cassette</h3>
+      <div class="video-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/iP8-JicINuE" title="The Hardware Microservice Deconstructing the Universal Modular Cassette" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p style="font-size:0.8rem;color:var(--slate-soft);margin:0.45rem 0 0;">
+        <a href="https://www.youtube.com/watch?v=iP8-JicINuE&amp;list=PLWPOOKFwjw8I" target="_blank" rel="noopener">Watch directly on YouTube ↗</a> · Unlisted draft video
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="video-card">
+        <img src="https://i.ytimg.com/vi/HyYyvhelD7E/hqdefault.jpg" alt="Thumbnail for The Server Rack of the Streets" loading="lazy">
+        <div class="video-card-body">
+          <div>
+            <span class="badge badge-amber">Draft · Embed disabled on YouTube</span>
+            <h3>The Server Rack of the Streets</h3>
+          </div>
+          <a class="btn btn-outline btn-sm" href="https://www.youtube.com/watch?v=HyYyvhelD7E&amp;list=PLWPOOKFwjw8I" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
+      <div class="video-card">
+        <img src="https://i.ytimg.com/vi/Hhn2Z-t-xx0/hqdefault.jpg" alt="Thumbnail for The Architecture of Adaptability" loading="lazy">
+        <div class="video-card-body">
+          <div>
+            <span class="badge badge-amber">Draft · Embed disabled on YouTube</span>
+            <h3>The Architecture of Adaptability</h3>
+          </div>
+          <a class="btn btn-outline btn-sm" href="https://www.youtube.com/watch?v=Hhn2Z-t-xx0&amp;list=PLWPOOKFwjw8I" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
+      <div class="video-card">
+        <img src="https://i.ytimg.com/vi/BFG738H9GVM/hqdefault.jpg" alt="Thumbnail for Engineering the Torsional Disconnect: Abstracting Chassis Flex" loading="lazy">
+        <div class="video-card-body">
+          <div>
+            <span class="badge badge-amber">Draft · Embed disabled on YouTube</span>
+            <h3>Engineering the Torsional Disconnect: Abstracting Chassis Flex</h3>
+          </div>
+          <a class="btn btn-outline btn-sm" href="https://www.youtube.com/watch?v=BFG738H9GVM&amp;list=PLWPOOKFwjw8I" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    return render_shell("Slides & Videos", "media.html", body, extra_scripts=["js/deck-viewer.js"])
 
 
 def build_doc_reader_page(doc: dict) -> str:
@@ -1490,11 +1613,14 @@ def build() -> None:
     shutil.copy2(ROOT / "manifest.q42.yaml", OUT / "manifest.q42.yaml")
     shutil.copy2(ROOT / "LICENSE", OUT / "LICENSE")
     shutil.copy2(ROOT / "LICENSE-COMMERCIAL.md", OUT / "LICENSE-COMMERCIAL.md")
+    if (ROOT / PRESENTATION_PDF).exists():
+        shutil.copy2(ROOT / PRESENTATION_PDF, OUT / "downloads" / PRESENTATION_PDF)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     # 4. Generate all HTML pages
     (OUT / "index.html").write_text(build_index_page(), encoding="utf-8")
     (OUT / "architecture.html").write_text(build_architecture_page(), encoding="utf-8")
+    (OUT / "media.html").write_text(build_media_page(), encoding="utf-8")
     (OUT / "onboarding.html").write_text(build_onboarding_page(), encoding="utf-8")
     (OUT / "economics.html").write_text(build_economics_page(), encoding="utf-8")
     (OUT / "sdg-impact.html").write_text(build_sdg_page(), encoding="utf-8")
@@ -1515,6 +1641,7 @@ def build() -> None:
         "assets/cad/transport-cassettes.hmc",
         "assets/cad/modular-rack-3x2.png",
         "assets/cad/plinth-std-1x1.png",
+        f"downloads/{PRESENTATION_PDF}",
     ]
     site_manifest = {
         "schema": "transport-cassettes.site-manifest/v1",

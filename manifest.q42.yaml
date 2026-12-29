@@ -60,3 +60,10 @@ artifacts:
   cad_plinth_10d: assets/cad/plinth-std-1x1.10d
   preview_rack_png: assets/cad/modular-rack-3x2.png
   preview_plinth_png: assets/cad/plinth-std-1x1.png
+  presentation_pdf: Universal_Modular_Truck_Architecture.pdf
+  slides_dir: assets/slides/
+media:
+  presentation_slides_count: 15
+  youtube_playlist: https://www.youtube.com/playlist?list=PLWPOOKFwjw8I
+  youtube_playlist_status: unlisted-draft-exploratory
+  youtube_note: "Early conceptual videos; written ICD specifications, Excel models, and sealed .q42 ontology remain authoritative."

@@ -14,6 +14,8 @@ Public specification portal and interactive QualiaDB / VibeScript showcase for t
 | N3 Ontology | [`ontology/transport-cassettes.n3`](ontology/transport-cassettes.n3) | Canonical `rck:`, `crg:`, `sdg:`, and `econ:` triples |
 | Gate 4 SHACL Shapes | [`ontology/cartridge-shapes.ttl`](ontology/cartridge-shapes.ttl) | Cartridge mass, height, adhesive-free seal, DRM-free & offline manual rules |
 | Synth 3D CAD (`.10d` v2) | [`assets/cad/`](assets/cad/) | `modular-rack-3x2.10d` (1,022 tris), `plinth-std-1x1.10d` (318 tris), `transport-cassettes.hmc` |
+| Illustrated Deck (PDF + Slides) | [`Universal_Modular_Truck_Architecture.pdf`](Universal_Modular_Truck_Architecture.pdf) · [`assets/slides/`](assets/slides/) | 15-slide illustrated architecture deck (17.15 MiB) + extracted 1344×756 JPEGs for `media.html` |
+| Exploratory Video Playlist | [transport-foundations (YouTube)](https://www.youtube.com/playlist?list=PLWPOOKFwjw8I) | 4 unlisted draft videos (caveat: early conceptual outputs; written ICD/models remain authoritative) |
 | CAD Recipe | [`recipes/modular_rack_3x2.vibe`](recipes/modular_rack_3x2.vibe) | Parametric VibeScript manifold recipe verified by `synth_verify_outputs` |
 | WASM Runtime | [`site/pkg/`](site/pkg/) | Client-side `qualia_webcivics_bg.wasm` and `vibe_wasm_bg.wasm` |
 | Static Site Builder | [`tooling/build_site.py`](tooling/build_site.py) | Zero-dependency Python 3 stdlib extractor for all 6 `.docx` and 3 `.xlsx` files |
