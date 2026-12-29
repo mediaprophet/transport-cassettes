@@ -1,0 +1,1429 @@
+#!/usr/bin/env python3
+"""Zero-dependency static site builder for the Universal Modular Rear-Tray Rack
+& Cartridge Ecosystem website (QualiaDB .q42 + Synth .10d + VibeScript WASM).
+
+Extracts all 6 substantive .docx specifications/business cases and all 3 .xlsx
+financial/SDG workbooks (16 sheets) using Python stdlib only, preserves every
+original file untouched, copies static/WASM/ontology/CAD assets, emits .nojekyll
+and data/site-manifest.json with SHA-256 digests, and runs link + size checks.
+
+Copyright (c) 2026 Timothy Charles Holborn | CC BY-NC-ND 4.0 + Tier M0 Commons
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import os
+import posixpath
+import re
+import shutil
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "_site"
+MAX_ASSET_BYTES = 25 * 1024 * 1024
+
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+S_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+
+# Explicit metadata for the 6 substantive .docx files + transparent archive note for empty draft
+DOC_CATALOG = [
+    {
+        "filename": "OEM-Agnostic Modular Rear-Tray Rack, Backplane & Cartridge System Specification (Reference Implementation_ Isuzu NQS 80-175 4x4 Crew).docx",
+        "slug": "rack-system-specification",
+        "shortTitle": "Rack & Backplane System Specification",
+        "category": "Technical ICD",
+        "summary": "Core 5-layer mechanical, 48 V DC ELV active-clamping backplane, intermodal (ISO 668 / IATA ULD), safety chain (ISO 13849-1 PL d), and NHVR VSB6 regulatory specification anchored on REF-PLT-01 (Isuzu NQS 80-175 4x4 Crew).",
+    },
+    {
+        "filename": "Universal Modular Cartridge Developer & Manufacturer Onboarding Kit Specification (PLINTH-STD-1X1 & .q42 Certification Guide).docx",
+        "slug": "onboarding-kit-specification",
+        "shortTitle": "PLINTH-STD-1X1 & .q42 Onboarding Kit",
+        "category": "Developer Kit",
+        "summary": "Reference base plinth (1,000 × 920 × 100 mm / 2U), sacrificial 48 V DC bulkhead, bare-metal Rust IOT-CRG-NODE firmware, W3C WoT CBOR-LD manifest, 48-byte NQuin .q42 ledgers, and 4-Gate bench certification guide.",
+    },
+    {
+        "filename": "Universal Modular Rack & Cartridge Ecosystem — Commercial Business Proposition, AU R&D Incentives, Pre-Purchase Break-Even & NPV Evaluation.docx",
+        "slug": "commercial-proposition-incentives",
+        "shortTitle": "Commercial Proposition & AU R&DTI (Full)",
+        "category": "Business Case",
+        "summary": "Full commercial proposition covering OPEN-01..08 R&D work packages, late-2026 Australian 43.5% refundable R&DTI & CRC-P rules, launch bundle break-even (47 trucks Track B), and 10-year DCF / NPV / IRR scorecard.",
+    },
+    {
+        "filename": "Universal Modular Rack & Cartridge Ecosystem — Commercial Business Proposition, AU R&D Strategy, NPV & Pre-Purchase Break-Even Evaluation.docx",
+        "slug": "commercial-proposition-strategy",
+        "shortTitle": "Commercial Strategy & Pre-Purchase Gate",
+        "category": "Business Case",
+        "summary": "Companion strategic edition detailing Track A/B/C execution comparisons, 42-vehicle launch working-capital deposit self-funding, and staged Go / No-Go commercialisation decision gates.",
+    },
+    {
+        "filename": "Universal Modular Rack & Cartridge Ecosystem — Market Valuation, Fleet Sizing & Risk-Mitigation Business Case (Australia & Global Export).docx",
+        "slug": "market-valuation-fleet-sizing",
+        "shortTitle": "Market Valuation & Risk-Mitigation BCR",
+        "category": "Market Model",
+        "summary": "Bottom-up Australian TAM/SAM/SOM sizing anchored on BITRE (655k rigid trucks) and TIC T-Mark (30.5k new/yr), 10-year fleet & cartridge ramp (295,200 units), avoided-loss BCR matrix, and OECD export multipliers.",
+    },
+    {
+        "filename": "Universal Modular Rack & Cartridge Ecosystem — UN SDG Expansion, Open Manufacturer Federation & Market-Multiplier Strategy.docx",
+        "slug": "un-sdg-expansion-strategy",
+        "shortTitle": "UN SDG Expansion & Open Federation",
+        "category": "SDG & Impact",
+        "summary": "Two-sided manufacturer flywheel (188 accredited builders, 603,625 pods), 4-tier onboarding (Tier M0 $0 commons to M3 OEMs), Green Treasury Bonds / ASFI Taxonomy, and humanitarian procurement LTAs.",
+    },
+]
+
+EMPTY_ARCHIVE_DOC = "Universal Modular Rack & Cartridge Ecosystem — Commercial Business Proposition, AU R&D Strategy, NPV & Pre-Purchase Viability Gate.docx"
+
+WORKBOOK_CATALOG = [
+    {
+        "filename": "Modular Rack & Cartridge Ecosystem — 10-Year Market Sizing, Cassette Volume & Risk-Mitigation Financial Model.xlsx",
+        "shortTitle": "Market Sizing & BCR Model",
+        "title": "10-Year Market Sizing, Cassette Volume & Risk-Mitigation Financial Model (AUD)",
+    },
+    {
+        "filename": "Modular Rack & Cartridge Ecosystem — Commercial Business Proposition, AU R&DTI, Pre-Purchase Break-Even & NPV Model.xlsx",
+        "shortTitle": "AU R&DTI, Break-Even & NPV",
+        "title": "Commercial Business Proposition, AU R&DTI, Pre-Purchase Break-Even & NPV Model (AUD)",
+    },
+    {
+        "filename": "Modular Rack & Cartridge Ecosystem — UN SDG Impact, Manufacturer Network-Effects & Market-Share Expansion Model.xlsx",
+        "shortTitle": "UN SDG & Flywheel Model",
+        "title": "UN SDG Impact, Manufacturer Network-Effects & Market-Share Expansion Model (AUD)",
+    },
+]
+
+NAV_ITEMS = [
+    ("index.html", "Overview"),
+    ("architecture.html", "Architecture"),
+    ("onboarding.html", "Onboarding & SHACL"),
+    ("economics.html", "Economics"),
+    ("sdg-impact.html", "SDG Impact"),
+    ("models.html", "Models"),
+    ("documents.html", "Documents"),
+    ("qualia-lab.html", "QualiaDB Lab"),
+]
+
+REPO_URL = "https://github.com/mediaprophet/transport-cassettes"
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def clean_text(s: str) -> str:
+    # Strip Google Docs code-block private-use delimiters (U+EC02, U+EC03)
+    return s.replace("\uec02", "").replace("\uec03", "").replace("\u200b", "").strip()
+
+
+def slugify_id(text: str, used: set[str]) -> str:
+    base = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:52] or "section"
+    cand = base
+    n = 2
+    while cand in used:
+        cand = f"{base}-{n}"
+        n += 1
+    used.add(cand)
+    return cand
+
+
+def extract_docx(path: Path, meta: dict) -> dict:
+    """Extract headings, paragraphs, list items, and tables from a .docx file."""
+    blocks: list[dict] = []
+    toc: list[dict] = []
+    used_ids: set[str] = set()
+    word_count = 0
+
+    with zipfile.ZipFile(path) as z:
+        root = ET.fromstring(z.read("word/document.xml"))
+    body = root.find(f"{{{W_NS}}}body")
+    if body is None:
+        return {**meta, "blocks": [], "toc": [], "wordCount": 0, "tableCount": 0, "sha256": sha256_file(path), "bytes": path.stat().st_size}
+
+    table_count = 0
+    for child in body:
+        tag = child.tag.split("}")[-1]
+        if tag == "p":
+            style_el = child.find(f"./{{{W_NS}}}pPr/{{{W_NS}}}pStyle")
+            style_val = style_el.attrib.get(f"{{{W_NS}}}val", "") if style_el is not None else ""
+            num_pr = child.find(f"./{{{W_NS}}}pPr/{{{W_NS}}}numPr")
+            raw = "".join(t.text or "" for t in child.findall(f".//{{{W_NS}}}t"))
+            txt = clean_text(raw)
+            if not txt:
+                continue
+            word_count += len(txt.split())
+            if style_val == "Title":
+                hid = slugify_id(txt, used_ids)
+                blocks.append({"type": "h1", "id": hid, "text": txt})
+                toc.append({"level": 1, "id": hid, "text": txt})
+            elif style_val == "Subtitle":
+                blocks.append({"type": "subtitle", "text": txt})
+            elif style_val.startswith("Heading"):
+                lvl = 2 if style_val.endswith("1") else (3 if style_val.endswith("2") else 4)
+                hid = slugify_id(txt, used_ids)
+                blocks.append({"type": f"h{lvl}", "id": hid, "text": txt})
+                if lvl <= 3:
+                    toc.append({"level": lvl, "id": hid, "text": txt})
+            elif num_pr is not None:
+                blocks.append({"type": "li", "text": txt})
+            else:
+                # Detect JSON/code snippets inside paragraphs
+                if txt.startswith("{") or txt.startswith("}") or '"@context"' in txt or txt.startswith("qualiadb "):
+                    blocks.append({"type": "code", "text": txt})
+                else:
+                    blocks.append({"type": "p", "text": txt})
+        elif tag == "tbl":
+            rows = []
+            for tr in child.findall(f"./{{{W_NS}}}tr"):
+                row = []
+                for tc in tr.findall(f"./{{{W_NS}}}tc"):
+                    cell_parts = []
+                    for p in tc.findall(f".//{{{W_NS}}}p"):
+                        pt = clean_text("".join(t.text or "" for t in p.findall(f".//{{{W_NS}}}t")))
+                        if pt:
+                            cell_parts.append(pt)
+                    cell_txt = " ".join(cell_parts)
+                    word_count += len(cell_txt.split())
+                    row.append(cell_txt)
+                if any(row):
+                    rows.append(row)
+            if rows:
+                table_count += 1
+                blocks.append({"type": "table", "rows": rows})
+
+    return {
+        **meta,
+        "blocks": blocks,
+        "toc": toc,
+        "wordCount": word_count,
+        "tableCount": table_count,
+        "bytes": path.stat().st_size,
+        "sha256": sha256_file(path),
+    }
+
+
+def col_ref_to_idx(ref: str) -> int:
+    m = re.match(r"([A-Z]+)", ref)
+    if not m:
+        return 0
+    idx = 0
+    for ch in m.group(1):
+        idx = idx * 26 + (ord(ch) - 64)
+    return idx - 1
+
+
+def format_excel_value(val: str, cell_type: str, fmt_code: str) -> tuple[str, bool]:
+    if val == "" or val is None:
+        return "", False
+    if cell_type in ("s", "inlineStr", "str"):
+        return clean_text(val), False
+    if cell_type == "b":
+        return ("TRUE" if val == "1" else "FALSE"), False
+    if cell_type == "e":
+        # Original formula-basis note columns contained LibreOffice Err:508/509 text in 4 cells
+        return f"Formula note ({val})", False
+    try:
+        num = float(val)
+    except ValueError:
+        return clean_text(val), False
+
+    fc = fmt_code or ""
+    if "%" in fc:
+        dec = 2 if "0.00" in fc else 1
+        return f"{num * 100:.{dec}f}%", True
+    if "$" in fc:
+        dec = 2 if ".00" in fc else 0
+        sign = "-" if num < 0 else ""
+        return f"{sign}${abs(num):,.{dec}f}", True
+    if '"x"' in fc or "x" in fc.lower():
+        if re.search(r'0\.0"?x', fc):
+            return f"{num:.1f}x", True
+    if abs(num - round(num)) < 1e-9:
+        return f"{int(round(num)):,}", True
+    if "0.0" in fc and "0.00" not in fc:
+        return f"{num:,.1f}", True
+    return f"{num:,.2f}".rstrip("0").rstrip("."), True
+
+
+def extract_xlsx(path: Path, meta: dict) -> dict:
+    builtin_fmts = {
+        0: "General", 1: "0", 2: "0.00", 3: "#,##0", 4: "#,##0.00",
+        9: "0%", 10: "0.00%", 14: "yyyy-mm-dd", 17: "mmm-yy",
+        37: "#,##0;(#,##0)", 38: "#,##0;[Red](#,##0)", 44: "$#,##0.00",
+    }
+    sheets_out = []
+    with zipfile.ZipFile(path) as z:
+        names = set(z.namelist())
+        shared: list[str] = []
+        if "xl/sharedStrings.xml" in names:
+            ss_root = ET.fromstring(z.read("xl/sharedStrings.xml"))
+            for si in ss_root.findall(f"{{{S_NS}}}si"):
+                shared.append("".join(t.text or "" for t in si.findall(f".//{{{S_NS}}}t")))
+
+        # Styles -> numFmtCode per cellXfs index
+        custom_fmts: dict[int, str] = {}
+        xf_fmt_codes: list[str] = []
+        if "xl/styles.xml" in names:
+            st_root = ET.fromstring(z.read("xl/styles.xml"))
+            for nf in st_root.findall(f".//{{{S_NS}}}numFmts/{{{S_NS}}}numFmt"):
+                custom_fmts[int(nf.attrib["numFmtId"])] = nf.attrib.get("formatCode", "")
+            for xf in st_root.findall(f"./{{{S_NS}}}cellXfs/{{{S_NS}}}xf"):
+                nid = int(xf.attrib.get("numFmtId", "0"))
+                xf_fmt_codes.append(custom_fmts.get(nid, builtin_fmts.get(nid, "")))
+
+        rels_map: dict[str, str] = {}
+        rels_root = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+        for rel in rels_root:
+            rid = rel.attrib.get("Id", "")
+            tgt = rel.attrib.get("Target", "").lstrip("/")
+            if not tgt.startswith("xl/"):
+                tgt = f"xl/{tgt}"
+            rels_map[rid] = tgt
+
+        wb_root = ET.fromstring(z.read("xl/workbook.xml"))
+        for sh in wb_root.findall(f".//{{{S_NS}}}sheets/{{{S_NS}}}sheet"):
+            sh_name = sh.attrib.get("name", "Sheet")
+            rid = sh.attrib.get(f"{{{R_NS}}}id", "")
+            sh_path = rels_map.get(rid)
+            if not sh_path or sh_path not in names:
+                continue
+            ws_root = ET.fromstring(z.read(sh_path))
+            row_dicts: list[dict[int, dict]] = []
+            max_col = 0
+            for r_el in ws_root.findall(f".//{{{S_NS}}}sheetData/{{{S_NS}}}row"):
+                cells_map: dict[int, dict] = {}
+                for c_el in r_el.findall(f"{{{S_NS}}}c"):
+                    ref = c_el.attrib.get("r", "A1")
+                    cidx = col_ref_to_idx(ref)
+                    ctype = c_el.attrib.get("t", "n")
+                    s_idx = int(c_el.attrib.get("s", "0")) if c_el.attrib.get("s") else 0
+                    fmt_code = xf_fmt_codes[s_idx] if s_idx < len(xf_fmt_codes) else ""
+                    v_el = c_el.find(f"{{{S_NS}}}v")
+                    is_el = c_el.find(f"{{{S_NS}}}is")
+                    raw_val = ""
+                    if ctype == "s" and v_el is not None and v_el.text is not None:
+                        idx = int(v_el.text)
+                        raw_val = shared[idx] if idx < len(shared) else ""
+                    elif ctype == "inlineStr" and is_el is not None:
+                        raw_val = "".join(t.text or "" for t in is_el.findall(f".//{{{S_NS}}}t"))
+                    elif v_el is not None and v_el.text is not None:
+                        raw_val = v_el.text
+                    disp, is_num = format_excel_value(raw_val, ctype, fmt_code)
+                    if disp != "":
+                        cells_map[cidx] = {"v": disp, "isNum": is_num}
+                        max_col = max(max_col, cidx + 1)
+                if cells_map:
+                    row_dicts.append(cells_map)
+            # Trim trailing empty columns and normalize rows to rectangular arrays
+            rows_out = []
+            for rm in row_dicts:
+                rows_out.append([rm.get(i, {"v": "", "isNum": False}) for i in range(max_col)])
+            sheets_out.append({
+                "name": sh_name,
+                "rows": rows_out,
+                "maxCols": max_col,
+            })
+
+    return {
+        **meta,
+        "sheets": sheets_out,
+        "sheetCount": len(sheets_out),
+        "bytes": path.stat().st_size,
+        "sha256": sha256_file(path),
+    }
+
+
+def render_shell(title: str, active: str, body_html: str, prefix: str = "", extra_scripts: list[str] | None = None, description: str = "OEM-Agnostic Universal Modular Rear-Tray Rack, 48 V DC Utility Backplane & Cartridge Ecosystem — QualiaDB (.q42), Synth (.10d) & Interactive Specification Portal") -> str:
+    nav_links = []
+    for href, label in NAV_ITEMS:
+        cls = ' class="is-active"' if href == active else ""
+        nav_links.append(f'<a href="{prefix}{href}"{cls}>{html.escape(label)}</a>')
+    scripts = [f'<script type="module" src="{prefix}js/app.js"></script>']
+    for sc in (extra_scripts or []):
+        scripts.append(f'<script type="module" src="{prefix}{sc}"></script>')
+    return f"""<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(title)} · Modular Rack &amp; Cartridge Ecosystem</title>
+  <meta name="description" content="{html.escape(description)}">
+  <link rel="stylesheet" href="{prefix}css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{prefix}index.html">
+        <span class="brand-mark" aria-hidden="true">3×2</span>
+        <span>Modular Rack &amp; Cartridge<span class="brand-sub">OEM-Agnostic 48 V DC ICD · QualiaDB .q42</span></span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        {"".join(nav_links)}
+      </nav>
+    </div>
+  </header>
+  <div class="status-strip">
+    <div class="status-inner">
+      <span><strong>Copyright © 2026 Timothy Charles Holborn</strong> · CC BY-NC-ND 4.0 · Tier M0 Zero-Royalty Commons ($0)</span>
+      <a href="{prefix}qualia-lab.html" id="vault-status-pill" class="vault-pill" aria-live="polite"><span class="dot" aria-hidden="true"></span>Loading .q42 vault…</a>
+    </div>
+  </div>
+  <main id="main-content" tabindex="-1">
+    {body_html}
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Modular Rack &amp; Cartridge Ecosystem</h3>
+          <p>OEM-agnostic 1,000 × 920 mm mechanical Interface Control Document (ICD), unified floating 48 V DC ELV backplane, PLINTH-STD-1X1 onboarding kit, and QualiaDB <code class="inline">.q42</code> provenance architecture.</p>
+          <p style="margin-top:0.5rem;">Consistent with UDHR Article 27(2) and ICESCR Article 15(1)(a)–(c) moral and material interests of the author. Natural persons, volunteer rural fire / SES brigades, Landcare/Coastcare, and TAFE/university cohorts participate under Tier M0 Commons ($0 royalty).</p>
+        </div>
+        <div>
+          <h3>Portal Sections</h3>
+          <ul>
+            <li><a href="{prefix}architecture.html">5-Layer Rack Architecture &amp; CAD</a></li>
+            <li><a href="{prefix}onboarding.html">PLINTH-STD-1X1 &amp; Gate 4 SHACL</a></li>
+            <li><a href="{prefix}economics.html">Business Case &amp; Break-Even Simulator</a></li>
+            <li><a href="{prefix}sdg-impact.html">UN SDG Flywheel &amp; Blended Finance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data &amp; Source</h3>
+          <ul>
+            <li><a href="{prefix}models.html">Excel Financial Models (3 workbooks)</a></li>
+            <li><a href="{prefix}documents.html">Full Specification Library (6 docs)</a></li>
+            <li><a href="{prefix}qualia-lab.html">Live QualiaDB &amp; VibeScript Lab</a></li>
+            <li><a href="{REPO_URL}" rel="noopener">GitHub Repository ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>License: CC BY-NC-ND 4.0 · <a href="{prefix}LICENSE">View LICENSE</a> · <a href="{prefix}manifest.q42.yaml">manifest.q42.yaml</a></span>
+        <span>Built with QualiaDB (.q42 / WASM), VibeScript (WASM) &amp; Webizen AI Synth (.10d v2)</span>
+      </div>
+    </div>
+  </footer>
+  {"".join(scripts)}
+</body>
+</html>
+"""
+
+
+def build_index_page() -> str:
+    body = """
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">OEM-Agnostic Interface Control Standard · REF-PLT-01</p>
+      <h1>Universal Modular Rear-Tray Rack, 48 V DC Backplane &amp; Cartridge Ecosystem</h1>
+      <p class="hero-lead">Decoupling single-purpose truck bodies from mission payloads through a standardised 3×2 rear-tray bay grid (1,000 × 920 mm, 1U = 50 mm), floating 48 V DC ELV utility spine, open Tier M0 Commons pathway, and verifiable QualiaDB <code class="inline">.q42</code> provenance.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#bay-configurator">Configure 3×2 Rack</a>
+        <a class="btn btn-secondary" href="qualia-lab.html">Open QualiaDB Lab</a>
+        <a class="btn btn-secondary" href="documents.html">Read Specifications</a>
+      </div>
+    </div>
+    <figure class="hero-visual" style="margin:0;">
+      <img src="assets/cad/modular-rack-3x2.png" alt="Isometric diagram of the 3x2 modular rear-tray rack showing the central 48 V DC spine and three populated mission cartridges" width="1200" height="760">
+      <figcaption class="hero-caption">
+        <span>assets/cad/modular-rack-3x2.10d · 1,022 tris</span>
+        <span>CRC-32C pass (Synth .10d v2)</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="container">
+  <div class="kpi-strip" aria-label="Headline ecosystem benchmarks">
+    <div class="kpi-card">
+      <div class="kpi-value">655,000</div>
+      <div class="kpi-label">AU Rigid Truck Stock</div>
+      <div class="kpi-sub">BITRE 2025–26 (30,500 new/yr TIC)</div>
+    </div>
+    <div class="kpi-card accent-amber">
+      <div class="kpi-value">$28.14B</div>
+      <div class="kpi-label">Australian 10-Yr SAM</div>
+      <div class="kpi-sub">64,686 addressable trucks (AUD)</div>
+    </div>
+    <div class="kpi-card accent-amber">
+      <div class="kpi-value">47 trucks</div>
+      <div class="kpi-label">Track B Break-Even</div>
+      <div class="kpi-sub">10-pod launch, post 43.5% R&amp;DTI</div>
+    </div>
+    <div class="kpi-card accent-green">
+      <div class="kpi-value">$109.95M</div>
+      <div class="kpi-label">Base Case NPV (10%)</div>
+      <div class="kpi-sub">112.2% IRR · 2.10-yr payback</div>
+    </div>
+    <div class="kpi-card accent-green">
+      <div class="kpi-value">$230.26M</div>
+      <div class="kpi-label">UN SDG Case NPV (10%)</div>
+      <div class="kpi-sub">603,625 pods · 188 builders</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">48 bytes</div>
+      <div class="kpi-label">NQuin .q42 Record</div>
+      <div class="kpi-sub">ML-DSA-65 + secp256k1 attested</div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Five-Layer Universal Mechanical &amp; Semantic Stack</h2>
+        <p>Standardised interfaces separate chassis adaptation, torsional isolation, 48 V DC power/safety, hot-swappable cartridges, and crown utility options so independent OEMs, SMEs, and volunteer brigades build interoperable modules.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="architecture.html">Full Architecture &amp; CAD →</a>
+    </div>
+    <div class="grid-5">
+      <div class="card">
+        <div class="card-meta">Layer 0</div>
+        <h3>Chassis Adapters</h3>
+        <p>Bolt-on web-shear classes <span class="mono">CA-750</span>, <span class="mono">CA-850</span>, <span class="mono">CA-900</span>, and <span class="mono">CA-ISO</span> abstract multi-OEM rails without cutting frame flanges.</p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Layer 1</div>
+        <h3>Subframe &amp; Deck</h3>
+        <p>Repeatable 1,070 mm 1-bay longitudinal slices with elastomer torsional flex mounts isolating off-road chassis articulation.</p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Layer 2</div>
+        <h3>48 V DC Spine</h3>
+        <p>220 mm central floating 44–58 V DC ELV bus, U1/U2/U3 couplers, 25 mm active cam-clamp, ISO 13849-1 PL d safety loop.</p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Layer 3</div>
+        <h3>3×2 Rack Cage</h3>
+        <p>Six bays (<span class="mono">B1-L</span>–<span class="mono">B3-R</span>) accepting 1×1, 2×1, and multi-bay cartridges built on <span class="mono">PLINTH-STD-1X1</span>.</p>
+      </div>
+      <div class="card">
+        <div class="card-meta green">Layer 4</div>
+        <h3>Active Crown</h3>
+        <p>Modular twist-lock roof rail for gullwing solar/shade (<span class="mono">ROF-SOL-01</span>), ember deluge, and crane/helicopter vertical drops.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bay-configurator">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Interactive 3×2 Modular Bay Configurator</h2>
+        <p>Click any bay slot (<span class="mono">B1-L</span> to <span class="mono">B3-R</span>) to assign a certified cartridge SKU. Computes live dry/wet mass, 48 V DC electrical draw, longitudinal/lateral centre-of-gravity offset, and W3C WoT JSON-LD / N3 manifest.</p>
+      </div>
+      <div class="chip-row" style="margin:0;">
+        <button type="button" class="btn btn-outline btn-sm" data-preset="resilience">Disaster Resilience</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="outreach">Remote Health</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="council">Council Works</button>
+      </div>
+    </div>
+
+    <div class="configurator-grid">
+      <div>
+        <div class="rack-diagram">
+          <div class="rack-header">
+            <span>CAB ← FORWARD (-X)</span>
+            <span>REF-PLT-01 · 3,300 × 2,160 mm</span>
+            <span>AFT (+X) →</span>
+          </div>
+          <div id="cfg-rack-grid" class="rack-rows"></div>
+        </div>
+        <div class="stat-grid" style="margin-top:0.9rem;">
+          <div class="stat-tile"><div class="k">Bays Filled</div><div class="v" id="cfg-filled">—</div></div>
+          <div class="stat-tile"><div class="k">Dry Mass</div><div class="v" id="cfg-dry">—</div></div>
+          <div class="stat-tile"><div class="k">Wet Max Mass</div><div class="v" id="cfg-wet">—</div></div>
+          <div class="stat-tile"><div class="k">48 V DC Load</div><div class="v" id="cfg-power">—</div></div>
+          <div class="stat-tile" style="grid-column:span 2;"><div class="k">Payload CG Offset <span id="cfg-balance-badge" class="badge badge-green" style="margin-left:0.4rem;">—</span></div><div class="v" id="cfg-cg">—</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="field-label" for="cfg-sku-select">Assign cartridge to bay <span id="cfg-selected-bay" class="badge badge-amber">B1-L</span></label>
+        <select id="cfg-sku-select"></select>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.9rem;gap:0.5rem;flex-wrap:wrap;">
+          <div class="chip-row" style="margin:0;">
+            <button type="button" class="tab-btn is-active" data-manifest-mode="jsonld">JSON-LD WoT</button>
+            <button type="button" class="tab-btn" data-manifest-mode="n3">N3 Graph</button>
+          </div>
+          <button type="button" id="cfg-copy-btn" class="btn btn-outline btn-sm">Copy manifest</button>
+        </div>
+        <pre id="cfg-manifest" style="max-height:265px;overflow:auto;"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Explore the Ecosystem Portal</h2>
+        <p>Every technical specification, Excel financial workbook, QualiaDB <code class="inline">.q42</code> vault, and Synth <code class="inline">.10d</code> asset is browsable, queryable, and downloadable right from static GitHub Pages.</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <a class="card card-link" href="architecture.html">
+        <div class="card-meta">Mechanical &amp; Electrical</div>
+        <h3>Architecture &amp; CAD Assets</h3>
+        <p>Dimensional plan/plinth SVGs, CA-750..CA-ISO rail classes, 48 V DC ELV backplane rules, and sealed Synth <code class="inline">.10d</code> v2 models.</p>
+      </a>
+      <a class="card card-link" href="onboarding.html">
+        <div class="card-meta green">Developer &amp; Builder Kit</div>
+        <h3>PLINTH-STD-1X1 &amp; Gate 4 SHACL</h3>
+        <p>Four-tier onboarding ($0 Tier M0 commons to M3 OEMs), 4-gate bench protocol, and live browser SHACL certification validator.</p>
+      </a>
+      <a class="card card-link" href="economics.html">
+        <div class="card-meta">Commercial Proposition</div>
+        <h3>R&amp;DTI, Break-Even &amp; NPV</h3>
+        <p>Dec 2026 ATO 43.5% R&amp;DTI rules, Track A/B/C/C+ matrix, and live VibeScript WASM (<code class="inline">CompiledCell</code>) financial simulator.</p>
+      </a>
+      <a class="card card-link" href="sdg-impact.html">
+        <div class="card-meta green">Global Multiplier</div>
+        <h3>UN SDG Impact &amp; Flywheel</h3>
+        <p>Two-sided manufacturer network effects, Green Treasury Bonds, ASFI Taxonomy alignment, and 10-year Baseline vs. SDG charts.</p>
+      </a>
+      <a class="card card-link" href="models.html">
+        <div class="card-meta blue">16 Worksheets</div>
+        <h3>Interactive Excel Explorer</h3>
+        <p>Inspect and filter every row across all three original Excel workbooks plus direct <code class="inline">.xlsx</code> downloads.</p>
+      </a>
+      <a class="card card-link" href="documents.html">
+        <div class="card-meta blue">6 Source Specs</div>
+        <h3>Full Document Library</h3>
+        <p>Clean HTML readers with sticky TOC and search highlighting for every specification and business case, plus original <code class="inline">.docx</code> downloads.</p>
+      </a>
+    </div>
+  </div>
+</section>
+"""
+    return render_shell("Overview", "index.html", body, extra_scripts=["js/configurator.js"])
+
+
+def build_architecture_page() -> str:
+    body = """
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">Interface Control Document · L0–L4 Mechanical &amp; Electrical Stack</p>
+    <h1>Rack Architecture, 48 V DC Utility Backplane &amp; CAD Assets</h1>
+    <p>Anchored on reference profile <strong style="color:#fff;">REF-PLT-01 (Isuzu NQS 80-175 4×4 Crew, 8.0 t GVM)</strong> while remaining strictly OEM-agnostic via Layer-0 chassis rail adapters and repeatable 1,070 mm bay slices.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <figure class="cad-figure">
+      <img src="assets/cad/modular-rack-3x2.png" alt="3x2 modular rear-tray rack isometric diagram" width="1200" height="760">
+      <figcaption>
+        <span><strong>modular-rack-3x2.10d</strong> · 1,022 tris · 497 verts · CRC-32C pass</span>
+        <a class="btn btn-outline btn-sm" href="assets/cad/modular-rack-3x2.10d" download>Download .10d</a>
+      </figcaption>
+    </figure>
+    <figure class="cad-figure">
+      <img src="assets/cad/plinth-std-1x1.png" alt="PLINTH-STD-1X1 universal 2U base plinth isometric diagram" width="1200" height="760">
+      <figcaption>
+        <span><strong>plinth-std-1x1.10d</strong> · 318 tris · 161 verts · CRC-32C pass</span>
+        <a class="btn btn-outline btn-sm" href="assets/cad/plinth-std-1x1.10d" download>Download .10d</a>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="container" style="margin-top:0.9rem;">
+    <div class="callout slate">
+      <strong>Synth Rendering Note:</strong> Both <code class="inline">.10d</code> v2 holographic containers and <code class="inline">transport-cassettes.hmc</code> (59,075 B) passed <code class="inline">synth_verify_outputs</code> (<code class="inline">crc32c_valid: true</code>, <code class="inline">strict_replay_verified: true</code>). Previews above are z-buffered isometric renders projected from the exact parametric geometry in <code class="inline">recipes/modular_rack_3x2.vibe</code>; the installed Synth native Vulkan offscreen previewer currently reports <code class="inline">EXPERIMENTAL_RAY_QUERY</code> on RTX 5070 hardware.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Dimensional Plan Drawing — 3×2 Bay Grid &amp; Central Spine</h2>
+        <p>Plan view coordinates (mm) for the 1,000 × 920 mm bay footprint, 1,070 mm longitudinal bay-slice pitch, and 220 mm floating 48 V DC ELV utility spine.</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <svg viewBox="0 0 920 340" role="img" aria-label="Dimensional plan view of the 3x2 modular rear-tray rack">
+        <rect x="0" y="0" width="920" height="340" fill="#f7f9f8"/>
+        <!-- Outer Deck -->
+        <rect x="110" y="55" width="660" height="230" fill="#e6ecef" stroke="#10202e" stroke-width="2.5"/>
+        <!-- Central Spine -->
+        <rect x="122" y="156" width="636" height="28" fill="#d97706" stroke="#10202e" stroke-width="1.5"/>
+        <text x="440" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fff">LAYER 2 · CENTRAL 48 V DC ELV UTILITY SPINE (220 mm · Y = -110 to +110 mm)</text>
+        <!-- Left Bays -->
+        <rect x="130" y="68" width="194" height="80" fill="#e4f3ec" stroke="#1f6f50" stroke-width="2"/>
+        <text x="227" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B1-L</text>
+        <text x="227" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">1,000 × 920 mm</text>
+        <rect x="343" y="68" width="194" height="80" fill="#ffffff" stroke="#10202e" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="440" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B2-L</text>
+        <text x="440" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">Over-axle mid-bay</text>
+        <rect x="556" y="68" width="194" height="80" fill="#e6f0fa" stroke="#1d5d9b" stroke-width="2"/>
+        <text x="653" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B3-L</text>
+        <text x="653" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">1,000 × 920 mm</text>
+        <!-- Right Bays -->
+        <rect x="130" y="192" width="194" height="80" fill="#ffffff" stroke="#10202e" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="227" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B1-R</text>
+        <text x="227" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">1,000 × 920 mm</text>
+        <rect x="343" y="192" width="194" height="80" fill="#fceceb" stroke="#a63428" stroke-width="2"/>
+        <text x="440" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B2-R</text>
+        <text x="440" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">Over-axle mid-bay</text>
+        <rect x="556" y="192" width="194" height="80" fill="#ffffff" stroke="#10202e" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="653" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B3-R</text>
+        <text x="653" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">1,000 × 920 mm</text>
+        <!-- Dimension lines -->
+        <line x1="110" y1="32" x2="770" y2="32" stroke="#10202e" stroke-width="1.5"/>
+        <line x1="110" y1="24" x2="110" y2="48" stroke="#10202e" stroke-width="1.2"/>
+        <line x1="770" y1="24" x2="770" y2="48" stroke="#10202e" stroke-width="1.2"/>
+        <text x="440" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#10202e">3,300 mm TOTAL DECK LENGTH (3 × 1,070 mm bay-slice pitch)</text>
+        <line x1="802" y1="55" x2="802" y2="285" stroke="#10202e" stroke-width="1.5"/>
+        <line x1="785" y1="55" x2="812" y2="55" stroke="#10202e" stroke-width="1.2"/>
+        <line x1="785" y1="285" x2="812" y2="285" stroke="#10202e" stroke-width="1.2"/>
+        <text x="845" y="170" text-anchor="middle" transform="rotate(90 845 170)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#10202e">2,160 mm WIDTH</text>
+        <text x="60" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#10202e">CAB ←</text>
+        <text x="440" y="318" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">Bottom-center optical fiducial &amp; ZIF keep-alive datum: (500, 460, 0) mm  |  1U vertical slot pitch = 50 mm  |  24 mm hardened shear pins</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <div class="card">
+      <div class="card-meta">Layer-0 Adapter Classes</div>
+      <h3>Multi-OEM Chassis Rail Compatibility</h3>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Class</th><th>Rail Width</th><th>Target Platforms</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">CA-750</td><td>690–760 mm</td><td>Light urban / narrow 4×2 &amp; AWD (narrow N-Series, Canter, Daily)</td></tr>
+            <tr><td class="mono">CA-850</td><td>835–865 mm</td><td>REF-PLT-01 NQS 80-175 4×4, F/FX/FY, Hino 500, Fighter (5 mm shim)</td></tr>
+            <tr><td class="mono">CA-900</td><td>866–920 mm</td><td>Heavy European / off-highway 6×6 &amp; 8×8 vocational straight-rails</td></tr>
+            <tr><td class="mono">CA-ISO</td><td>ISO 668</td><td>Straight-rail intermodal, container-deck &amp; defence platforms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-meta">Layer-2 Safety &amp; Electrical</div>
+      <h3>48 V DC ELV Backplane &amp; Interlocks</h3>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Parameter</th><th>Specification</th></tr></thead>
+          <tbody>
+            <tr><td>Primary Bus</td><td class="mono">51.2 V nom (44–58 V DC, &lt;60 V ELV)</td></tr>
+            <tr><td>Fault Interruption</td><td class="mono">&gt;20 kA AIC + capacitive pre-charge</td></tr>
+            <tr><td>Clamping Stroke</td><td class="mono">25 mm active over-center cam-clamp</td></tr>
+            <tr><td>Cold-Switch Pilot</td><td class="mono">Make-last / break-first (&le;2 ms disconnect)</td></tr>
+            <tr><td>Safety Loop</td><td class="mono">Dual-channel ISO 13849-1 PL d</td></tr>
+            <tr><td>Regulatory Mapping</td><td>NHVR VSB6 (incl. Code R1) &amp; Aug 2026 HVNL</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+    <a class="btn btn-dark" href="docs/rack-system-specification.html">Read Complete Rack System Specification →</a>
+    <a class="btn btn-outline" href="assets/cad/transport-cassettes.hmc" download>Download Sealed HMC Package (59 KB)</a>
+  </div>
+</section>
+"""
+    return render_shell("Architecture & CAD", "architecture.html", body)
+
+
+def build_onboarding_page() -> str:
+    body = """
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">Developer &amp; Manufacturer Onboarding Kit · PLINTH-STD-1X1</p>
+    <h1>Build, Certify &amp; Attest Compatible Cartridges</h1>
+    <p>Decoupling the standardised lower base plinth (<span class="mono">1,000 × 920 × 100 mm / 2U</span>) and sacrificial 48 V DC bulkhead lowers bespoke body NRE from <strong style="color:#fff;">~$1.5M AUD</strong> to <strong style="color:#fff;">~$20k–$30k AUD</strong>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Four-Tier Manufacturer &amp; Commons Participation</h2>
+        <p>Preserving the author's moral and material interests under <span class="mono">CC BY-NC-ND 4.0</span> while keeping non-commercial community and emergency fabrication royalty-free.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tier</th><th>Participant Group</th><th class="num">Royalty</th><th>Key Pathway &amp; Terms</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-green">Tier M0</span></td><td>Community Commons, Volunteer RFS/SES Brigades, Landcare/Coastcare, TAFE/Universities</td><td class="num">$0 (0%)</td><td>CC BY-NC-ND 4.0 + Commons Exemption (ICESCR Art. 15); scratch-build via open <span class="mono">JIG-PLN-1X1</span></td></tr>
+          <tr><td><span class="badge badge-blue">Tier M1</span></td><td>Regional SME &amp; First Nations Certified Fabricators</td><td class="num">~2.0%</td><td>Flat onboarding kit + commercial royalty; drop-on CMM-verified plinth assembly</td></tr>
+          <tr><td><span class="badge badge-amber">Tier M2</span></td><td>Domain-Specialist Equipment OEMs (pumps, dialysis, cold-chain)</td><td class="num">2.5%–3.0%</td><td>Turnkey mission cartridges with <span class="mono">IOT-CRG-NODE</span> &amp; SHACL certification</td></tr>
+          <tr><td><span class="badge">Tier M3</span></td><td>Commercial Cab-Chassis OEMs &amp; Heavy Body Builders</td><td class="num">3.0%–4.0%</td><td>Rack/spine integration, native infotainment &amp; factory warranty attribution</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Four-Gate Bench Certification Protocol</h2>
+        <p>Every newly assembled cartridge completes three physical bench gates plus Gate 4 cryptographic &amp; semantic verification prior to dispatch.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-meta">Gate 1 · Mechanical</div>
+        <h3>Jig &amp; Mass/CG Audit (<span class="mono">JIG-PLN-1X1</span>)</h3>
+        <p>4-pin 24 mm floor seating with zero bind, 25 mm active cam-clamp draw-in stroke, calibrated 4-cell tare/CG audit (<span class="mono">|CG_offset| &le; 40 mm</span> for rotary-wing <span class="mono">AIR-HEL-*</span>), and 1.5–3.0 kN break-away shear studs.</p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Gate 2 · Electrical</div>
+        <h3>48 V DC Isolation &amp; Cold-Switch</h3>
+        <p>500 V DC insulation test exceeding <strong>5.0 M&Omega; dry</strong> (1.0 M&Omega; damp), PE structural bond &lt;0.1 &Omega;, pre-charge inrush verification, and &le;2 ms Make-Last / Break-First pilot disconnect.</p>
+      </div>
+      <div class="card">
+        <div class="card-meta green">Gate 3 · WoT Physics</div>
+        <h3>Probity-by-Physics Self-Test</h3>
+        <p><span class="mono">runSealIntegrityCheck</span> (&le;15 Pa/min decay), onboard insulation check, and 15-min hydrostatic/pneumatic hold (6 bar water / 10 bar air, &lt;0.5% drop, zero drip in 5 mL drain).</p>
+      </div>
+      <div class="card">
+        <div class="card-meta blue">Gate 4 · QualiaDB</div>
+        <h3><span class="mono">verify-graph</span> &amp; SHACL / N3Logic</h3>
+        <p>Strict RDFC verification against <span class="mono">cartridge-shapes.ttl</span>: confirms adhesive-free seals, zero proprietary parts-pairing DRM, offline service manual manifest, and warranty domain bindings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Live Gate 4 QualiaDB SHACL Validator (In-Browser WASM)</h2>
+        <p>Runs real <code class="inline">validate_shacl_json_wasm</code> directly inside your browser — toggle between the compliant <code class="inline">SDG-WTR-ATM</code> payload and a non-compliant DRM/overload payload or edit any triple.</p>
+      </div>
+      <span id="shacl-ttl-status" class="badge badge-blue">Compiling cartridge-shapes.ttl…</span>
+    </div>
+    <div class="lab-panel">
+      <div class="chip-row" style="margin-top:0;">
+        <button type="button" class="btn btn-green btn-sm" data-shacl-preset="pass">Load PASS: SDG-WTR-ATM</button>
+        <button type="button" class="btn btn-outline btn-sm" data-shacl-preset="fail">Load FAIL: DRM &amp; Mass Violations</button>
+        <button type="button" class="btn btn-dark btn-sm" id="shacl-run-btn">Run Gate 4 Validation</button>
+      </div>
+      <label class="field-label" for="shacl-input">Cartridge N3 Manifest Payload</label>
+      <textarea id="shacl-input" class="code-input" spellcheck="false"></textarea>
+      <div id="shacl-output" style="margin-top:0.9rem;"></div>
+    </div>
+    <div style="margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+      <a class="btn btn-dark" href="docs/onboarding-kit-specification.html">Read Full Onboarding Kit Specification →</a>
+      <a class="btn btn-outline" href="ontology/cartridge-shapes.ttl" download>Download cartridge-shapes.ttl</a>
+    </div>
+  </div>
+</section>
+"""
+    return render_shell("Onboarding & SHACL", "onboarding.html", body, extra_scripts=["js/qualia-lab.js"])
+
+
+def build_economics_page() -> str:
+    body = """
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">Commercial Business Proposition · Dec 2026 ATO Rules (AUD)</p>
+    <h1>AU R&amp;DTI, Pre-Purchase Break-Even &amp; 10-Year NPV</h1>
+    <p>Evaluating asset-light IP stewardship (Track A), recommended hybrid co-manufacturing JV (Track B), and full in-house scale (Track C / C+ with CRC-P grant) with live VibeScript WASM (<code class="inline">CompiledCell</code>) computation.</p>
+  </div>
+</section>
+
+<section class="section" id="econ-simulator">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Live VibeScript WASM Break-Even Simulator</h2>
+        <p>Adjust commercial execution track, average pods per launch truck, pre-ordered fleet size, and the 43.5% refundable AU R&amp;DTI cash offset. Every surplus figure is compiled and evaluated live by <code class="inline">vibe_wasm</code> (<code class="inline">CompiledCell</code>).</p>
+      </div>
+      <span id="sim-vibe-badge" class="badge badge-amber">Loading VibeScript WASM…</span>
+    </div>
+
+    <div class="grid-2" style="align-items:start;">
+      <div class="lab-panel">
+        <label class="field-label" for="sim-track">Execution Track</label>
+        <select id="sim-track">
+          <option value="trackB" selected>Track B — Turnkey Co-Manufacturing JV (Recommended)</option>
+          <option value="trackC">Track C — Full In-House Scale Facility</option>
+          <option value="trackCPlus">Track C+ — Full Scale + $750k CRC-P Grant</option>
+          <option value="trackA">Track A — Pure Asset-Light IP Steward</option>
+        </select>
+
+        <div style="margin-top:1rem;">
+          <label class="field-label" for="sim-pods">Launch Bundle Density: <span id="sim-pods-val" class="mono">10 pods/truck</span></label>
+          <input type="range" id="sim-pods" min="6" max="18" step="1" value="10">
+        </div>
+
+        <div style="margin-top:1rem;">
+          <label class="field-label" for="sim-trucks">Pre-Ordered Fleet Size: <span id="sim-trucks-val" class="mono">47 trucks</span></label>
+          <input type="range" id="sim-trucks" min="10" max="250" step="1" value="47">
+        </div>
+
+        <label style="display:flex;align-items:center;gap:0.5rem;margin-top:1rem;font-size:0.86rem;font-weight:600;cursor:pointer;">
+          <input type="checkbox" id="sim-rdti" checked style="width:auto;">
+          Apply 43.5% Refundable AU R&amp;DTI Offset (&lt;$20M turnover)
+        </label>
+
+        <div style="margin-top:1rem;">
+          <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem;">Live VibeScript CompiledCell Expression</div>
+          <pre id="sim-vibe-expr" style="margin:0;"></pre>
+        </div>
+      </div>
+
+      <div>
+        <div class="stat-grid" style="margin-bottom:1rem;">
+          <div class="stat-tile"><div class="k">Contribution Margin / Truck</div><div class="v" id="sim-cm">—</div></div>
+          <div class="stat-tile"><div class="k">Net Capital + 18m OH</div><div class="v" id="sim-cap">—</div></div>
+          <div class="stat-tile"><div class="k">Break-Even Threshold</div><div class="v" id="sim-be">—</div></div>
+          <div class="stat-tile"><div class="k">Total Modular Revenue</div><div class="v" id="sim-rev">—</div></div>
+          <div class="stat-tile" style="grid-column:span 2;"><div class="k">Net Cash Surplus / (Shortfall)</div><div class="v" id="sim-surplus" style="font-size:1.35rem;">—</div></div>
+        </div>
+        <div id="sim-chart" class="chart-box"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Verified Master Break-Even Matrix &amp; 10-Year DCF Scenarios</h2>
+        <p>Exact figures extracted from the Commercial Business Proposition &amp; AU R&amp;DTI Excel model (AUD, 10.0% WACC).</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Launch Bundle</th><th class="num">Rev / Truck</th><th class="num">Track B (Net)</th><th class="num">Track C+</th><th class="num">Track A (Net)</th></tr></thead>
+          <tbody>
+            <tr><td>6-Pod Single-Fill (1.0×)</td><td class="num">$178,500</td><td class="num">69</td><td class="num">84</td><td class="num">295</td></tr>
+            <tr><td><strong>10-Pod Standard Launch (1.67×)</strong></td><td class="num"><strong>$264,500</strong></td><td class="num"><strong>47</strong></td><td class="num"><strong>57</strong></td><td class="num"><strong>209</strong></td></tr>
+            <tr><td>15-Pod Council Circuit (2.5×)</td><td class="num">$372,000</td><td class="num">34</td><td class="num">41</td><td class="num">153</td></tr>
+            <tr><td>18-Pod Multi-Season Pool (3.0×)</td><td class="num">$436,500</td><td class="num">29</td><td class="num">35</td><td class="num">132</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>10-Year Scenario (10% WACC)</th><th class="num">Trucks / Pods</th><th class="num">NPV (AUD)</th><th class="num">IRR</th><th class="num">Payback</th></tr></thead>
+          <tbody>
+            <tr><td>Conservative Niche</td><td class="num">7,850 / 131,399</td><td class="num">$39.42M</td><td class="num">63.5%</td><td class="num">3.63 yr</td></tr>
+            <tr><td><strong>Vocational Base Case</strong></td><td class="num"><strong>16,400 / 295,200</strong></td><td class="num"><strong>$109.95M</strong></td><td class="num"><strong>112.2%</strong></td><td class="num"><strong>2.10 yr</strong></td></tr>
+            <tr><td>UN SDG Open Expansion</td><td class="num">26,400 / 603,625</td><td class="num">$230.26M</td><td class="num">149.6%</td><td class="num">1.54 yr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+      <a class="btn btn-dark" href="docs/commercial-proposition-incentives.html">Read Full Commercial Proposition →</a>
+      <a class="btn btn-outline" href="docs/market-valuation-fleet-sizing.html">Market Valuation &amp; BCR →</a>
+      <a class="btn btn-outline" href="models.html">Explore All Excel Sheets →</a>
+    </div>
+  </div>
+</section>
+"""
+    return render_shell("Economics & Break-Even", "economics.html", body, extra_scripts=["js/simulator.js"])
+
+
+def build_sdg_page() -> str:
+    years = ["Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "Y8", "Y9", "Y10"]
+    base_gmv = [52.34, 122.28, 253.48, 419.93, 621.73, 806.64, 992.05, 1177.97, 1329.49, 1429.08]
+    sdg_gmv = [69.79, 183.44, 407.24, 715.75, 1125.10, 1551.93, 1994.76, 2426.04, 2800.19, 3083.60]
+    W, H, pl, pr, pt, pb = 820, 290, 68, 24, 24, 42
+    max_v = 3200
+    step_x = (W - pl - pr) / len(years)
+    bars_svg = []
+    for i, yr in enumerate(years):
+        cx = pl + i * step_x + step_x / 2
+        bw = step_x * 0.34
+        bh1 = (base_gmv[i] / max_v) * (H - pt - pb)
+        bh2 = (sdg_gmv[i] / max_v) * (H - pt - pb)
+        bars_svg.append(f'<rect x="{cx - bw - 1:.1f}" y="{H - pb - bh1:.1f}" width="{bw:.1f}" height="{bh1:.1f}" rx="2" fill="#4f6b82"/>')
+        bars_svg.append(f'<rect x="{cx + 1:.1f}" y="{H - pb - bh2:.1f}" width="{bw:.1f}" height="{bh2:.1f}" rx="2" fill="#1f6f50"/>')
+        bars_svg.append(f'<text x="{cx:.1f}" y="{H - pb + 18}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#435666">{yr}</text>')
+    grid_svg = []
+    for v in (0, 800, 1600, 2400, 3200):
+        y = H - pb - (v / max_v) * (H - pt - pb)
+        grid_svg.append(f'<line x1="{pl}" y1="{y:.1f}" x2="{W - pr}" y2="{y:.1f}" stroke="#dbe3e8" stroke-dasharray="4 4"/>')
+        grid_svg.append(f'<text x="{pl - 8}" y="{y + 4:.1f}" text-anchor="end" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">${v}M</text>')
+
+    body = f"""
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">UN Sustainable Development Goals · Two-Sided Open Manufacturer Flywheel</p>
+    <h1>SDG Impact, Green Finance &amp; Market-Multiplier Strategy</h1>
+    <p>Turning an open mechanical &amp; <code class="inline">.q42</code> interface into a multi-sided flywheel across 188 accredited builders, doubling 10-year cassette volume (+104.5%) and expanding the Tier M0 volunteer/community commons share from 15% to 20%.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="kpi-strip" style="margin-top:0;">
+      <div class="kpi-card accent-green"><div class="kpi-value">+61.0%</div><div class="kpi-label">Equipped Fleet Uplift</div><div class="kpi-sub">26,400 vs 16,400 trucks (10-yr)</div></div>
+      <div class="kpi-card accent-green"><div class="kpi-value">+104.5%</div><div class="kpi-label">Cassette Volume Uplift</div><div class="kpi-sub">603,625 vs 295,200 pods</div></div>
+      <div class="kpi-card accent-amber"><div class="kpi-value">$14.36B</div><div class="kpi-label">SDG Ecosystem GMV</div><div class="kpi-sub">vs $7.20B baseline (+99.3%)</div></div>
+      <div class="kpi-card"><div class="kpi-value">$781.15M</div><div class="kpi-label">IP &amp; .q42 ESG Revenue</div><div class="kpi-sub">vs $427.12M baseline (+82.9%)</div></div>
+      <div class="kpi-card accent-green"><div class="kpi-value">45 bps</div><div class="kpi-label">Green-Bond Spread</div><div class="kpi-sub">5.80% vs 6.25% fleet debt</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>10-Year Ecosystem GMV: Baseline vs. SDG Open Expansion (AUD)</h2>
+        <p>Source: <span class="mono">3_Baseline_vs_SDG_Expansion</span> worksheet from the UN SDG Impact &amp; Flywheel Excel model.</p>
+      </div>
+      <div style="display:flex;gap:1rem;font-size:0.8rem;font-weight:600;">
+        <span><span style="display:inline-block;width:12px;height:12px;background:#4f6b82;border-radius:2px;vertical-align:middle;margin-right:4px;"></span>Baseline ($7.20B)</span>
+        <span><span style="display:inline-block;width:12px;height:12px;background:#1f6f50;border-radius:2px;vertical-align:middle;margin-right:4px;"></span>SDG Expansion ($14.36B)</span>
+      </div>
+    </div>
+    <div class="chart-box">
+      <svg viewBox="0 0 {W} {H}" role="img" aria-label="10-year comparison bar chart of baseline versus SDG expansion GMV">
+        {"".join(grid_svg)}
+        {"".join(bars_svg)}
+      </svg>
+    </div>
+    <div class="callout slate" style="margin-top:0.85rem;">
+      <strong>Model Calibration Note:</strong> The UN SDG Excel workbook models <code class="inline">.q42</code> ESG/ASFI-Taxonomy SaaS subscriptions at <strong>$288 AUD/pod/yr</strong> (68% commercial attach); an earlier paragraph in the companion SDG Word document cites $180 AUD/pod/yr. Both original files are preserved unmodified for transparent audit.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <div class="card">
+      <div class="card-meta green">Blended Finance Pathways</div>
+      <h3>Capital &amp; Humanitarian Channels</h3>
+      <ul style="padding-left:1.2rem;font-size:0.9rem;color:var(--slate-soft);">
+        <li><strong>Australian Green Treasury Bonds &amp; ASFI Taxonomy:</strong> $18.7B AUD on issue (Dec 2026); 6 environmental objectives + First Nations engagement unlocking ~45 bps concessional debt spread.</li>
+        <li><strong>Indo-Pacific &amp; SIDS Resilience Hubs:</strong> Pre-positioned DFAT / ADB / World Bank modular hubs responding to 23.1% global ODA contraction (2025).</li>
+        <li><strong>First Nations Ranger &amp; Remote Infrastructure:</strong> Tier M1 regional SME fabrication and country-management cartridge pools.</li>
+        <li><strong>UN Humanitarian LTAs:</strong> UNOPS, UNICEF ($5.68B/yr supply procurement, 2025), WFP, and UNHCR multi-role cold-chain/WASH skids.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-meta">Cartridge Family Mix (Base Case)</div>
+      <h3>Six Functional Families = 100%</h3>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Family</th><th>Prefixes</th><th class="num">Mix</th></tr></thead>
+          <tbody>
+            <tr><td>Campground, Septic &amp; CDS Pods</td><td class="mono">CMP-*, TNK-WST-*</td><td class="num">24.0%</td></tr>
+            <tr><td>Cold-Chain &amp; Air/Sea Intermodal</td><td class="mono">CLD-*, INT-*</td><td class="num">22.0%</td></tr>
+            <tr><td>Baffled Water, Fuel &amp; 48V Plinths</td><td class="mono">TNK-*, PWR-*</td><td class="num">20.0%</td></tr>
+            <tr><td>Bushfire, SES Flood &amp; Forestry</td><td class="mono">FIR-*, FOR-*, MAR-FLD</td><td class="num">14.0%</td></tr>
+            <tr><td>Municipal Civil, Grid, Mining &amp; Trades</td><td class="mono">RD-*, PIP-*, GRD-*, WRK-*</td><td class="num">12.0%</td></tr>
+            <tr><td>Clinical, Dental, Volatile &amp; Edge</td><td class="mono">MED-*, VOL-*, COM-*, CIV-*</td><td class="num">8.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="margin-top:1.1rem;">
+    <a class="btn btn-green" href="docs/un-sdg-expansion-strategy.html">Read Full UN SDG Expansion Strategy →</a>
+  </div>
+</section>
+"""
+    return render_shell("UN SDG Impact", "sdg-impact.html", body)
+
+
+def build_models_page() -> str:
+    body = """
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">3 Original Excel Workbooks · 16 Worksheets Extracted</p>
+    <h1>Interactive Financial &amp; Impact Model Explorer</h1>
+    <p>Switch between all three <code class="inline">.xlsx</code> workbooks, browse every worksheet with cached Excel values and AUD/percentage formatting, filter rows live, or download the unmodified source files.</p>
+  </div>
+</section>
+
+<section class="section" id="models-explorer">
+  <div class="container">
+    <div id="wb-tabs" class="tab-bar" role="tablist" aria-label="Workbooks"></div>
+    <div id="sheet-tabs" class="tab-bar" role="tablist" aria-label="Worksheets"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+      <div id="sheet-meta" style="font-size:0.86rem;color:var(--slate-soft);"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+        <input type="search" id="sheet-filter" placeholder="Filter rows…" style="width:210px;">
+        <a id="wb-download" class="btn btn-outline btn-sm" href="#" download>Download .xlsx</a>
+      </div>
+    </div>
+    <div id="sheet-table"><p class="mono">Loading workbook data…</p></div>
+  </div>
+</section>
+"""
+    return render_shell("Financial Models", "models.html", body, extra_scripts=["js/models-explorer.js"])
+
+
+def build_documents_page(docs: list[dict]) -> str:
+    cards = []
+    for d in docs:
+        cards.append(f"""
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="card-meta blue">{html.escape(d["category"])} · {d["wordCount"]:,} words · {d["tableCount"]} tables</div>
+            <h3><a href="docs/{d["slug"]}.html" style="text-decoration:none;color:var(--slate);">{html.escape(d["shortTitle"])}</a></h3>
+            <p>{html.escape(d["summary"])}</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+            <a class="btn btn-dark btn-sm" href="docs/{d["slug"]}.html">Read online →</a>
+            <a class="btn btn-outline btn-sm" href="downloads/{html.escape(d["filename"], quote=True)}" download>Download .docx</a>
+          </div>
+        </div>""")
+
+    body = f"""
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">Source Specification Archive · 6 Substantive Editions</p>
+    <h1>Document Library</h1>
+    <p>Every specification and business case has been extracted from its unmodified <code class="inline">.docx</code> source into a clean, searchable HTML reader with sticky navigation and table preservation.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2">
+      {"".join(cards)}
+    </div>
+    <div class="callout slate" style="margin-top:1.4rem;">
+      <strong>Archive Transparency Note:</strong> The repository root also preserves an earlier 221 KB draft file (<span class="mono">{html.escape(EMPTY_ARCHIVE_DOC)}</span>) whose XML body contains 0 paragraphs (embedded fonts only). It is retained untouched in version control for completeness and excluded from the reader library above so no blank page is served.
+    </div>
+  </div>
+</section>
+"""
+    return render_shell("Documents", "documents.html", body)
+
+
+def build_doc_reader_page(doc: dict) -> str:
+    toc_items = [
+        f'<li class="lvl-{t["level"]}"><a href="#{html.escape(t["id"])}">{html.escape(t["text"])}</a></li>'
+        for t in doc["toc"]
+    ]
+    parts = []
+    in_list = False
+    for b in doc["blocks"]:
+        bt = b["type"]
+        if bt != "li" and in_list:
+            parts.append("</ul>")
+            in_list = False
+        if bt == "h1":
+            parts.append(f'<h1 id="{html.escape(b["id"])}">{html.escape(b["text"])}</h1>')
+        elif bt == "subtitle":
+            parts.append(f'<p style="font-size:1.05rem;color:var(--slate-soft);font-weight:500;">{html.escape(b["text"])}</p>')
+        elif bt in ("h2", "h3", "h4"):
+            parts.append(f'<{bt} id="{html.escape(b["id"])}">{html.escape(b["text"])}</{bt}>')
+        elif bt == "li":
+            if not in_list:
+                parts.append("<ul>")
+                in_list = True
+            parts.append(f'<li>{html.escape(b["text"])}</li>')
+        elif bt == "code":
+            parts.append(f'<pre><code>{html.escape(b["text"])}</code></pre>')
+        elif bt == "table":
+            rows = b["rows"]
+            head = "".join(f"<th>{html.escape(c)}</th>" for c in rows[0])
+            body_rows = "".join(
+                "<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>"
+                for r in rows[1:]
+            )
+            parts.append(f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{body_rows}</tbody></table></div>')
+        else:
+            parts.append(f'<p>{html.escape(b["text"])}</p>')
+    if in_list:
+        parts.append("</ul>")
+
+    body = f"""
+<section class="page-banner" style="padding:1.35rem 0;">
+  <div class="container">
+    <p class="eyebrow"><a href="../documents.html" style="color:#f6c978;text-decoration:none;">← Document Library</a> · {html.escape(doc["category"])}</p>
+    <h1 style="font-size:1.5rem;">{html.escape(doc["shortTitle"])}</h1>
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:0.6rem;font-size:0.8rem;color:#c8d7e3;">
+      <span>{doc["wordCount"]:,} words</span>
+      <span>·</span>
+      <span>{doc["tableCount"]} tables</span>
+      <span>·</span>
+      <span class="mono">SHA-256 {doc["sha256"][:16]}…</span>
+      <a class="btn btn-primary btn-sm" href="../downloads/{html.escape(doc["filename"], quote=True)}" download>Download original .docx</a>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:1.75rem;">
+  <div class="container reader-layout">
+    <aside class="reader-toc" aria-label="Document table of contents">
+      <h2>On this page</h2>
+      <ul>{"".join(toc_items)}</ul>
+    </aside>
+    <article class="doc-article" id="doc-article">
+      {"".join(parts)}
+    </article>
+  </div>
+</section>
+"""
+    return render_shell(doc["shortTitle"], "documents.html", body, prefix="../")
+
+
+def build_qualia_lab_page() -> str:
+    body = """
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">Client-Side Static WASM · Zero Backend Required</p>
+    <h1>QualiaDB (.q42) &amp; VibeScript Interactive Lab</h1>
+    <p>Live verification directly in your browser using <code class="inline">qualia_webcivics_bg.wasm</code>, <code class="inline">vibe_wasm_bg.wasm</code>, and <code class="inline">vfs.js</code> reading the sealed <code class="inline">data/transport-cassettes.q42</code> v4 vault (341 NQuin48 triples, 404 lexicon terms).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="lab-panel">
+      <div class="section-head" style="margin-bottom:0.8rem;">
+        <div>
+          <h2 style="font-size:1.25rem;">1. Sealed .q42 Vault Telemetry &amp; Cryptographic Digests</h2>
+          <p>Decoded client-side via <code class="inline">vfs.js</code> (<code class="inline">parseQ42Header</code> + <code class="inline">flattenUnifiedVolumeQuins</code>) and hashed in WASM (<code class="inline">crypto_blake3</code>, <code class="inline">crypto_sha256</code>).</p>
+        </div>
+      </div>
+      <div id="vault-stats" class="stat-grid">
+        <div class="stat-tile"><div class="k">Status</div><div class="v">Loading .q42…</div></div>
+      </div>
+      <div style="margin-top:0.85rem;">
+        <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--muted);">Sample Packed 48-Byte NQuin Records (<code class="inline">sample_packed_quins_wasm</code>)</div>
+        <pre id="q-quin-sample" style="margin-top:0.3rem;">Loading…</pre>
+      </div>
+    </div>
+
+    <div class="lab-panel">
+      <div class="section-head" style="margin-bottom:0.8rem;">
+        <div>
+          <h2 style="font-size:1.25rem;">2. QualiaDB Webizen VM Query Runner</h2>
+          <p>Compiles your triple pattern via <code class="inline">compile_query_to_json</code> and executes <code class="inline">execute_ntriples_query</code> across all 341 packed 48-byte NQuins in browser memory, reporting exact VM cycles and lexicon lookups.</p>
+        </div>
+      </div>
+      <div class="chip-row" style="margin-top:0;">
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="crg:SDG-WTR-ATM ?p ?o">crg:SDG-WTR-ATM (15 hits)</button>
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="rck:ModularRackStandard ?p ?o">rck:ModularRackStandard</button>
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="econ:BaseCase10Yr ?p ?o">econ:BaseCase10Yr</button>
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="sdg:TierM0 ?p ?o">sdg:TierM0</button>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <input type="text" id="q-input" value="crg:SDG-WTR-ATM ?p ?o" style="flex:1;min-width:220px;font-family:var(--font-mono);">
+        <button type="button" class="btn btn-dark" id="q-run-btn">Run Query</button>
+      </div>
+      <div id="q-output" style="margin-top:0.85rem;"></div>
+      <details style="margin-top:0.6rem;">
+        <summary style="cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--slate-soft);">Inspect compiled Webizen VM bytecode</summary>
+        <pre id="q-compile"></pre>
+      </details>
+    </div>
+
+    <div class="lab-panel">
+      <div class="section-head" style="margin-bottom:0.8rem;">
+        <div>
+          <h2 style="font-size:1.25rem;">3. Gate 4 Cartridge SHACL Validator</h2>
+          <p>Runs <code class="inline">validate_shacl_json_wasm</code> against the 7 Gate 4 certification constraints derived from <code class="inline">ontology/cartridge-shapes.ttl</code>.</p>
+        </div>
+        <span id="shacl-ttl-status" class="badge badge-blue">Compiling cartridge-shapes.ttl…</span>
+      </div>
+      <div class="chip-row" style="margin-top:0;">
+        <button type="button" class="btn btn-green btn-sm" data-shacl-preset="pass">PASS: SDG-WTR-ATM</button>
+        <button type="button" class="btn btn-outline btn-sm" data-shacl-preset="fail">FAIL: 5 Violations</button>
+        <button type="button" class="btn btn-dark btn-sm" id="shacl-run-btn">Validate</button>
+      </div>
+      <textarea id="shacl-input" class="code-input" spellcheck="false"></textarea>
+      <div id="shacl-output" style="margin-top:0.85rem;"></div>
+    </div>
+
+    <div class="lab-panel">
+      <div class="section-head" style="margin-bottom:0.8rem;">
+        <div>
+          <h2 style="font-size:1.25rem;">4. VibeScript <code class="inline">CompiledCell</code> Evaluator</h2>
+          <p>Checks, compiles to VBC1 bytecode, executes, and disassembles live rack &amp; financial formulas using <code class="inline">vibe_wasm_bg.wasm</code>.</p>
+        </div>
+      </div>
+      <div class="chip-row" style="margin-top:0;">
+        <button type="button" class="btn btn-outline btn-sm" data-vibe-preset="= 47 * 87196 - (4300000 - 1035300 + 780000)">Track B 47-truck surplus</button>
+        <button type="button" class="btn btn-outline btn-sm" data-vibe-preset="= 3 * 1070 + 90">Rack deck length (mm)</button>
+        <button type="button" class="btn btn-outline btn-sm" data-vibe-preset="= 16400 * 18">Base 10-yr cassettes</button>
+        <button type="button" class="btn btn-outline btn-sm" data-vibe-preset="= 26400 * 48000">SDG rack GMV (AUD)</button>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <input type="text" id="vibe-cell-input" value="= 47 * 87196 - (4300000 - 1035300 + 780000)" style="flex:1;min-width:240px;font-family:var(--font-mono);">
+        <button type="button" class="btn btn-dark" id="vibe-run-btn">Compile &amp; Run</button>
+      </div>
+      <div id="vibe-output" style="margin-top:0.75rem;font-size:0.95rem;"></div>
+      <pre id="vibe-disasm" style="margin-top:0.65rem;"></pre>
+    </div>
+
+    <div class="lab-panel">
+      <h2 style="font-size:1.25rem;margin-top:0;">5. Download Machine-Readable Artefacts</h2>
+      <div class="chip-row">
+        <a class="btn btn-dark btn-sm" href="data/transport-cassettes.q42" download>data/transport-cassettes.q42</a>
+        <a class="btn btn-outline btn-sm" href="ontology/transport-cassettes.n3" download>ontology/transport-cassettes.n3</a>
+        <a class="btn btn-outline btn-sm" href="ontology/cartridge-shapes.ttl" download>ontology/cartridge-shapes.ttl</a>
+        <a class="btn btn-outline btn-sm" href="manifest.q42.yaml" download>manifest.q42.yaml</a>
+        <a class="btn btn-outline btn-sm" href="assets/cad/modular-rack-3x2.10d" download>modular-rack-3x2.10d</a>
+        <a class="btn btn-outline btn-sm" href="assets/cad/plinth-std-1x1.10d" download>plinth-std-1x1.10d</a>
+        <a class="btn btn-outline btn-sm" href="data/site-manifest.json" download>data/site-manifest.json</a>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    return render_shell("QualiaDB Lab", "qualia-lab.html", body, extra_scripts=["js/qualia-lab.js"])
+
+
+def verify_output_bundle(out: Path) -> None:
+    """Verify every relative href/src points to a real file and all assets < 25 MiB."""
+    errors = []
+    oversize = []
+    for p in out.rglob("*"):
+        if p.is_file():
+            sz = p.stat().st_size
+            if sz > MAX_ASSET_BYTES:
+                oversize.append((str(p.relative_to(out)), sz))
+    for html_file in out.rglob("*.html"):
+        text = html_file.read_text(encoding="utf-8")
+        for m in re.finditer(r'(?:href|src)="([^"]+)"', text):
+            raw = html.unescape(m.group(1))
+            if not raw or raw.startswith(("#", "http://", "https://", "mailto:", "data:")):
+                continue
+            parsed = urlparse(raw)
+            rel = unquote(parsed.path)
+            if not rel:
+                continue
+            target = (html_file.parent / rel).resolve()
+            if not target.exists():
+                errors.append(f"{html_file.relative_to(out)} -> missing {raw}")
+    if oversize:
+        raise RuntimeError(f"Assets over 25 MiB limit: {oversize}")
+    if errors:
+        raise RuntimeError(f"Broken relative links ({len(errors)}):\n  " + "\n  ".join(errors[:20]))
+
+
+def build() -> None:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    (OUT / "docs").mkdir()
+    (OUT / "downloads").mkdir()
+    (OUT / "data").mkdir()
+
+    # 1. Extract all 6 substantive .docx documents
+    docs_out = []
+    for meta in DOC_CATALOG:
+        src = ROOT / meta["filename"]
+        if not src.exists():
+            raise FileNotFoundError(f"Missing source docx: {src}")
+        doc = extract_docx(src, meta)
+        docs_out.append(doc)
+        shutil.copy2(src, OUT / "downloads" / meta["filename"])
+
+    # 2. Extract all 3 .xlsx workbooks (16 worksheets)
+    workbooks_out = []
+    for meta in WORKBOOK_CATALOG:
+        src = ROOT / meta["filename"]
+        if not src.exists():
+            raise FileNotFoundError(f"Missing source xlsx: {src}")
+        wb = extract_xlsx(src, meta)
+        workbooks_out.append(wb)
+        shutil.copy2(src, OUT / "downloads" / meta["filename"])
+
+    # Write extracted JSON datasets (both into repo data/ for inspection & _site/data/)
+    docs_json = {
+        "schema": "transport-cassettes.documents/v1",
+        "count": len(docs_out),
+        "emptyArchiveDraft": EMPTY_ARCHIVE_DOC,
+        "documents": [{k: v for k, v in d.items() if k != "blocks"} for d in docs_out],
+    }
+    models_json = {
+        "schema": "transport-cassettes.models/v1",
+        "workbookCount": len(workbooks_out),
+        "sheetCount": sum(w["sheetCount"] for w in workbooks_out),
+        "workbooks": workbooks_out,
+    }
+    (ROOT / "data" / "documents.json").write_text(json.dumps(docs_json, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "data" / "models.json").write_text(json.dumps(models_json, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # 3. Copy static site files, WASM runtime, ontology, CAD, data, manifest, LICENSE
+    shutil.copytree(ROOT / "site" / "css", OUT / "css")
+    shutil.copytree(ROOT / "site" / "js", OUT / "js")
+    shutil.copytree(ROOT / "site" / "pkg", OUT / "pkg")
+    shutil.copytree(ROOT / "ontology", OUT / "ontology")
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+    shutil.copytree(ROOT / "data", OUT / "data", dirs_exist_ok=True)
+    shutil.copy2(ROOT / "manifest.q42.yaml", OUT / "manifest.q42.yaml")
+    shutil.copy2(ROOT / "LICENSE", OUT / "LICENSE")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+
+    # 4. Generate all HTML pages
+    (OUT / "index.html").write_text(build_index_page(), encoding="utf-8")
+    (OUT / "architecture.html").write_text(build_architecture_page(), encoding="utf-8")
+    (OUT / "onboarding.html").write_text(build_onboarding_page(), encoding="utf-8")
+    (OUT / "economics.html").write_text(build_economics_page(), encoding="utf-8")
+    (OUT / "sdg-impact.html").write_text(build_sdg_page(), encoding="utf-8")
+    (OUT / "models.html").write_text(build_models_page(), encoding="utf-8")
+    (OUT / "documents.html").write_text(build_documents_page(docs_out), encoding="utf-8")
+    (OUT / "qualia-lab.html").write_text(build_qualia_lab_page(), encoding="utf-8")
+    for doc in docs_out:
+        (OUT / "docs" / f"{doc['slug']}.html").write_text(build_doc_reader_page(doc), encoding="utf-8")
+
+    # 5. Write data/site-manifest.json with SHA-256 digests of sealed artefacts
+    manifest_files = [
+        "data/transport-cassettes.q42",
+        "ontology/transport-cassettes.n3",
+        "ontology/cartridge-shapes.ttl",
+        "manifest.q42.yaml",
+        "assets/cad/modular-rack-3x2.10d",
+        "assets/cad/plinth-std-1x1.10d",
+        "assets/cad/transport-cassettes.hmc",
+        "assets/cad/modular-rack-3x2.png",
+        "assets/cad/plinth-std-1x1.png",
+    ]
+    site_manifest = {
+        "schema": "transport-cassettes.site-manifest/v1",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "license": "CC-BY-NC-ND-4.0",
+        "commonsTier": "Tier-M0",
+        "documentCount": len(docs_out),
+        "workbookCount": len(workbooks_out),
+        "worksheetCount": sum(w["sheetCount"] for w in workbooks_out),
+        "artifacts": {
+            rel: {"bytes": (OUT / rel).stat().st_size, "sha256": sha256_file(OUT / rel)}
+            for rel in manifest_files if (OUT / rel).exists()
+        },
+    }
+    (OUT / "data" / "site-manifest.json").write_text(json.dumps(site_manifest, indent=2), encoding="utf-8")
+
+    # 6. Verify links & file sizes
+    verify_output_bundle(OUT)
+    total_files = sum(1 for p in OUT.rglob("*") if p.is_file())
+    total_mb = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()) / (1024 * 1024)
+    print(f"OK: built {total_files} files ({total_mb:.2f} MiB) in {OUT}")
+    print(f"  docs: {len(docs_out)} | workbooks: {len(workbooks_out)} ({site_manifest['worksheetCount']} sheets)")
+    print("  link check: PASS | size check (<25 MiB): PASS")
+
+
+if __name__ == "__main__":
+    build()

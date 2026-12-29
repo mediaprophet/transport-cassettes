@@ -1,0 +1,40 @@
+schema: yaml-ld-q42/v2
+id: urn:qualia:project:transport-cassettes
+title: Universal Modular Rear-Tray Rack, Utility Backplane & Cartridge Ecosystem
+version: 1.0.0
+locale: en-AU
+encoding: UTF-8
+binary_semantic_format: CBOR-LD
+copyright: "Copyright (c) 2026 Timothy Charles Holborn"
+license: CC-BY-NC-ND-4.0
+commons_pathway: "Tier M0 Zero-Royalty Commons (natural persons, volunteer fire/SES brigades, Landcare/Coastcare, TAFE/university open cohorts; UDHR Art. 27 / ICESCR Art. 15)"
+repository: https://github.com/mediaprophet/transport-cassettes
+pages_url: https://mediaprophet.github.io/transport-cassettes/
+layers:
+  L0Continuum:
+    description: Structural continuum envelopes, 48 V DC ELV electromagnetic bus isolation, and thermal baffle gradients.
+    assets:
+      - assets/cad/modular-rack-3x2.10d
+      - assets/cad/plinth-std-1x1.10d
+  L1RigidArticulated:
+    description: 1,000 x 920 mm bay footprint, 1U = 50 mm pitch, 24 mm hardened shear pins, 25 mm active cam-clamp stroke, and CA-750..CA-ISO chassis adapters.
+    specs:
+      - recipes/modular_rack_3x2.vibe
+  L2SoftBodyFluid:
+    description: Cruciform baffled water/fuel/septic fluid tanks (<80-100 L sub-cells) and Tier U2/U3 dry-break wet couplers with 5 mL containment drains.
+  L3MolecularChemical:
+    description: 16S LiFePO4 battery chemistry (51.2 V nominal), PFAS removal & atmospheric water purification skids, and biogas micro-CHP payloads.
+  L4CellularBiological:
+    description: Cold-chain horticulture preservation, vaccine cold-storage outreach clinics, biosecurity washdown, and eDNA labs.
+  L5EcologicalGeomorphic:
+    description: National parks, protected terrestrial reserves, bushfire/SES disaster response, coastal ghost-net recovery, and native tube-stock nurseries.
+  L6QuantumPhysics:
+    description: Post-quantum cryptographic hardware attestation (ML-DSA-65 + secp256k1) sealed into 48-byte NQuin records in .q42 SuperBlocks.
+artifacts:
+  knowledge_vault: data/transport-cassettes.q42
+  ontology_n3: ontology/transport-cassettes.n3
+  shacl_shapes: ontology/cartridge-shapes.ttl
+  cad_rack_10d: assets/cad/modular-rack-3x2.10d
+  cad_plinth_10d: assets/cad/plinth-std-1x1.10d
+  preview_rack_png: assets/cad/modular-rack-3x2.png
+  preview_plinth_png: assets/cad/plinth-std-1x1.png

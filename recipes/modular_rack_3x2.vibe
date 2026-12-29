@@ -1,0 +1,172 @@
+// Universal Modular Rear-Tray Rack (3x2 Bay Grid) & PLINTH-STD-1X1 Base Plinth
+// Real-scale metres (+Y up, X longitudinal, Z transverse).
+// Dimensions: 1,000 x 920 mm bay footprint, 1,070 mm bay-slice pitch, 220 mm 48 V DC central spine, 1U = 50 mm.
+// Generous >= 4 cm non-coplanar overlaps keep every boolean_3d union strictly manifold.
+// Copyright (c) 2026 Timothy Charles Holborn | CC BY-NC-ND 4.0 + Tier M0 Commons
+
+requires [capability("capability.invoke")];
+
+// 1. Standalone PLINTH-STD-1X1 (1,000 x 920 x 100 mm / 2U Base Plinth)
+let plinth_core = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.50, 0.00, -0.46], [0.50, 0.00, -0.46], [0.50, 0.00, 0.46], [-0.50, 0.00, 0.46]],
+        [[-0.50, 0.10, -0.46], [0.50, 0.10, -0.46], [0.50, 0.10, 0.46], [-0.50, 0.10, 0.46]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let rail_n = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.52, -0.01, -0.48], [0.52, -0.01, -0.48], [0.52, -0.01, -0.40], [-0.52, -0.01, -0.40]],
+        [[-0.52, 0.135, -0.48], [0.52, 0.135, -0.48], [0.52, 0.135, -0.40], [-0.52, 0.135, -0.40]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let rail_s = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.52, -0.01, 0.40], [0.52, -0.01, 0.40], [0.52, -0.01, 0.48], [-0.52, -0.01, 0.48]],
+        [[-0.52, 0.135, 0.40], [0.52, 0.135, 0.40], [0.52, 0.135, 0.48], [-0.52, 0.135, 0.48]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let boss_1 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.45, 0.08, -0.39], [-0.33, 0.08, -0.39], [-0.33, 0.08, -0.27], [-0.45, 0.08, -0.27]],
+        [[-0.45, 0.155, -0.39], [-0.33, 0.155, -0.39], [-0.33, 0.155, -0.27], [-0.45, 0.155, -0.27]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let boss_2 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[0.33, 0.08, -0.39], [0.45, 0.08, -0.39], [0.45, 0.08, -0.27], [0.33, 0.08, -0.27]],
+        [[0.33, 0.155, -0.39], [0.45, 0.155, -0.39], [0.45, 0.155, -0.27], [0.33, 0.155, -0.27]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let boss_3 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.45, 0.08, 0.27], [-0.33, 0.08, 0.27], [-0.33, 0.08, 0.39], [-0.45, 0.08, 0.39]],
+        [[-0.45, 0.155, 0.27], [-0.33, 0.155, 0.27], [-0.33, 0.155, 0.39], [-0.45, 0.155, 0.39]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let boss_4 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[0.33, 0.08, 0.27], [0.45, 0.08, 0.27], [0.45, 0.08, 0.39], [0.33, 0.08, 0.39]],
+        [[0.33, 0.155, 0.27], [0.45, 0.155, 0.27], [0.45, 0.155, 0.39], [0.33, 0.155, 0.39]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let bulkhead = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.18, 0.02, 0.43], [0.18, 0.02, 0.43], [0.18, 0.02, 0.51], [-0.18, 0.02, 0.51]],
+        [[-0.18, 0.23, 0.43], [0.18, 0.23, 0.43], [0.18, 0.23, 0.51], [-0.18, 0.23, 0.51]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+
+let pl_1 = capability.invoke("hypermedia.manifold.boolean_3d", {a: plinth_core, b: rail_n, op: "union"});
+let pl_2 = capability.invoke("hypermedia.manifold.boolean_3d", {a: pl_1, b: rail_s, op: "union"});
+let pl_3 = capability.invoke("hypermedia.manifold.boolean_3d", {a: pl_2, b: boss_1, op: "union"});
+let pl_4 = capability.invoke("hypermedia.manifold.boolean_3d", {a: pl_3, b: boss_2, op: "union"});
+let pl_5 = capability.invoke("hypermedia.manifold.boolean_3d", {a: pl_4, b: boss_3, op: "union"});
+let pl_6 = capability.invoke("hypermedia.manifold.boolean_3d", {a: pl_5, b: boss_4, op: "union"});
+let plinth_mesh = capability.invoke("hypermedia.manifold.boolean_3d", {a: pl_6, b: bulkhead, op: "union"});
+
+let plinth_std_1x1 = capability.invoke("hypermedia.manifold.compile_10d", {mesh: plinth_mesh});
+
+// 2. Full 3x2 Modular Rear-Tray Rack Assembly (REF-PLT-01 Deck Envelope)
+let deck = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-1.65, 0.00, -1.08], [1.65, 0.00, -1.08], [1.65, 0.00, 1.08], [-1.65, 0.00, 1.08]],
+        [[-1.65, 0.14, -1.08], [1.65, 0.14, -1.08], [1.65, 0.14, 1.08], [-1.65, 0.14, 1.08]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let spine = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-1.60, 0.10, -0.11], [1.60, 0.10, -0.11], [1.60, 0.10, 0.11], [-1.60, 0.10, 0.11]],
+        [[-1.60, 1.28, -0.11], [1.60, 1.28, -0.11], [1.60, 1.28, 0.11], [-1.60, 1.28, 0.11]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+// 8 structural bay posts: Y [0.10, 1.48], Z [-1.05, -0.97] and [0.97, 1.05]
+let p_l1 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[-1.61,0.10,-1.05],[-1.54,0.10,-1.05],[-1.54,0.10,-0.97],[-1.61,0.10,-0.97]],[[-1.61,1.48,-1.05],[-1.54,1.48,-1.05],[-1.54,1.48,-0.97],[-1.61,1.48,-0.97]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let p_l2 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[-0.56,0.10,-1.05],[-0.49,0.10,-1.05],[-0.49,0.10,-0.97],[-0.56,0.10,-0.97]],[[-0.56,1.48,-1.05],[-0.49,1.48,-1.05],[-0.49,1.48,-0.97],[-0.56,1.48,-0.97]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let p_l3 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[0.49,0.10,-1.05],[0.56,0.10,-1.05],[0.56,0.10,-0.97],[0.49,0.10,-0.97]],[[0.49,1.48,-1.05],[0.56,1.48,-1.05],[0.56,1.48,-0.97],[0.49,1.48,-0.97]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let p_l4 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[1.54,0.10,-1.05],[1.61,0.10,-1.05],[1.61,0.10,-0.97],[1.54,0.10,-0.97]],[[1.54,1.48,-1.05],[1.61,1.48,-1.05],[1.61,1.48,-0.97],[1.54,1.48,-0.97]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let p_r1 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[-1.61,0.10,0.97],[-1.54,0.10,0.97],[-1.54,0.10,1.05],[-1.61,0.10,1.05]],[[-1.61,1.48,0.97],[-1.54,1.48,0.97],[-1.54,1.48,1.05],[-1.61,1.48,1.05]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let p_r2 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[-0.56,0.10,0.97],[-0.49,0.10,0.97],[-0.49,0.10,1.05],[-0.56,0.10,1.05]],[[-0.56,1.48,0.97],[-0.49,1.48,0.97],[-0.49,1.48,1.05],[-0.56,1.48,1.05]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let p_r3 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[0.49,0.10,0.97],[0.56,0.10,0.97],[0.56,0.10,1.05],[0.49,0.10,1.05]],[[0.49,1.48,0.97],[0.56,1.48,0.97],[0.56,1.48,1.05],[0.49,1.48,1.05]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let p_r4 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[1.54,0.10,0.97],[1.61,0.10,0.97],[1.61,0.10,1.05],[1.54,0.10,1.05]],[[1.54,1.48,0.97],[1.61,1.48,0.97],[1.61,1.48,1.05],[1.54,1.48,1.05]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+// Layer 4 crown side-rails: 5 cm clear of post inner/outer Z faces
+let crown_l = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[-1.66,1.43,-1.10],[1.66,1.43,-1.10],[1.66,1.43,-0.92],[-1.66,1.43,-0.92]],[[-1.66,1.54,-1.10],[1.66,1.54,-1.10],[1.66,1.54,-0.92],[-1.66,1.54,-0.92]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let crown_r = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[-1.66,1.43,0.92],[1.66,1.43,0.92],[1.66,1.43,1.10],[-1.66,1.43,1.10]],[[-1.66,1.54,0.92],[1.66,1.54,0.92],[1.66,1.54,1.10],[-1.66,1.54,1.10]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+// Transverse end cross-bows: clear of both rails and posts
+let crown_c1 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[-1.68,1.39,-1.12],[-1.50,1.39,-1.12],[-1.50,1.39,1.12],[-1.68,1.39,1.12]],[[-1.68,1.58,-1.12],[-1.50,1.58,-1.12],[-1.50,1.58,1.12],[-1.68,1.58,1.12]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let crown_c2 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[1.50,1.39,-1.12],[1.68,1.39,-1.12],[1.68,1.39,1.12],[1.50,1.39,1.12]],[[1.50,1.58,-1.12],[1.68,1.58,-1.12],[1.68,1.58,1.12],[1.50,1.58,1.12]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+// Representative populated mission cartridges (embedded into deck at Y=0.10, >= 6 cm clear of posts & spine):
+// B1-L: SDG-WTR-ATM (20U = 1.00 m), B2-R: FIR-PMP-01 (18U = 0.90 m), B3-L: PWR-BAT-01 (10U = 0.50 m)
+let pod_wtr = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[-1.48,0.10,-0.91],[-0.62,0.10,-0.91],[-0.62,0.10,-0.17],[-1.48,0.10,-0.17]],[[-1.48,1.24,-0.91],[-0.62,1.24,-0.91],[-0.62,1.24,-0.17],[-1.48,1.24,-0.17]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let pod_fir = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[-0.43,0.10,0.17],[0.43,0.10,0.17],[0.43,0.10,0.91],[-0.43,0.10,0.91]],[[-0.43,1.14,0.17],[0.43,1.14,0.17],[0.43,1.14,0.91],[-0.43,1.14,0.91]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+let pod_bat = capability.invoke("hypermedia.manifold.loft", {
+    sections: [[[0.62,0.10,-0.91],[1.48,0.10,-0.91],[1.48,0.10,-0.17],[0.62,0.10,-0.17]],[[0.62,0.74,-0.91],[1.48,0.74,-0.91],[1.48,0.74,-0.17],[0.62,0.74,-0.17]]],
+    interpolation: "linear", samples: 1, caps: true
+});
+
+let r1 = capability.invoke("hypermedia.manifold.boolean_3d", {a: deck, b: spine, op: "union"});
+let r2 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r1, b: p_l1, op: "union"});
+let r3 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r2, b: p_l2, op: "union"});
+let r4 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r3, b: p_l3, op: "union"});
+let r5 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r4, b: p_l4, op: "union"});
+let r6 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r5, b: p_r1, op: "union"});
+let r7 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r6, b: p_r2, op: "union"});
+let r8 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r7, b: p_r3, op: "union"});
+let r9 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r8, b: p_r4, op: "union"});
+let r10 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r9, b: crown_l, op: "union"});
+let r11 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r10, b: crown_r, op: "union"});
+let r12 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r11, b: crown_c1, op: "union"});
+let r13 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r12, b: crown_c2, op: "union"});
+let r14 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r13, b: pod_wtr, op: "union"});
+let r15 = capability.invoke("hypermedia.manifold.boolean_3d", {a: r14, b: pod_fir, op: "union"});
+let rack_mesh = capability.invoke("hypermedia.manifold.boolean_3d", {a: r15, b: pod_bat, op: "union"});
+
+let modular_rack_3x2 = capability.invoke("hypermedia.manifold.compile_10d", {mesh: rack_mesh});
+
+let mut asset = {
+    files: [
+        {key: "modular_rack_3x2.10d", resource: modular_rack_3x2},
+        {key: "plinth_std_1x1.10d", resource: plinth_std_1x1}
+    ]
+};

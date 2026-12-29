@@ -1,0 +1,60 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix crg: <https://ns.webcivics.net/modular-rack/cartridge#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ==============================================================================
+# Gate 4 Cartridge Certification SHACL Shapes (PLINTH-STD-1X1)
+# Copyright (c) 2026 Timothy Charles Holborn | CC BY-NC-ND 4.0 + Tier M0 Commons
+# ==============================================================================
+
+crg:CartridgeCertificationShape a sh:NodeShape ;
+    sh:targetClass crg:Cartridge ;
+    sh:property [
+        sh:path crg:skuDesignator ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every certified cartridge must declare a unique crg:skuDesignator."
+    ] ;
+    sh:property [
+        sh:path crg:dryMassKg ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 10.0 ;
+        sh:maxInclusive 1500.0 ;
+        sh:minCount 1 ;
+        sh:message "crg:dryMassKg must be recorded between 10.0 and 1500.0 kg."
+    ] ;
+    sh:property [
+        sh:path crg:wetMaxMassKg ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 10.0 ;
+        sh:maxInclusive 2500.0 ;
+        sh:minCount 1 ;
+        sh:message "crg:wetMaxMassKg must be recorded within structural bay limits (10.0–2500.0 kg)."
+    ] ;
+    sh:property [
+        sh:path crg:heightRackUnits ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 2 ;
+        sh:maxInclusive 36 ;
+        sh:minCount 1 ;
+        sh:message "crg:heightRackUnits must be an integer between 2U (100 mm plinth) and 36U (1800 mm)."
+    ] ;
+    sh:property [
+        sh:path crg:usesAdhesiveFreeSealChannel ;
+        sh:hasValue true ;
+        sh:minCount 1 ;
+        sh:message "Right-to-Repair requires adhesive-free replaceable seal channels (true)."
+    ] ;
+    sh:property [
+        sh:path crg:enforcesProprietaryPartsPairingDrm ;
+        sh:hasValue false ;
+        sh:minCount 1 ;
+        sh:message "Gate 4 forbids proprietary parts-pairing DRM (must be false)."
+    ] ;
+    sh:property [
+        sh:path crg:hostsOfflineServiceManualManifest ;
+        sh:hasValue true ;
+        sh:minCount 1 ;
+        sh:message "Cartridge must host an offline Right-to-Repair service manual manifest (true)."
+    ] .
