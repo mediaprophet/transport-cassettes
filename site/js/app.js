@@ -116,6 +116,10 @@ function initNav() {
       toggle.setAttribute('aria-expanded', String(open));
     });
   }
+  const printBtn = document.getElementById('print-brief-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
 }
 
 async function initVaultPill() {

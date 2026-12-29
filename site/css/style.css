@@ -140,17 +140,18 @@ code, pre, .mono { font-family: var(--font-mono); }
 
 .site-nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.15rem;
 }
 .site-nav a {
   color: #d6e2eb;
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  padding: 0.42rem 0.68rem;
+  padding: 0.38rem 0.58rem;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
   transition: background 0.15s, color 0.15s;
 }
 .site-nav a:hover { background: rgba(255,255,255,0.1); color: #fff; }
@@ -852,6 +853,128 @@ mark.search-hit { background: #fde68a; color: var(--slate); padding: 0 2px; bord
   gap: 0.6rem;
 }
 .video-card h3 { margin: 0.25rem 0 0; font-size: 0.98rem; color: var(--slate); }
+
+/* Executive Story Strip, Portfolio Cards & Printable Parliamentary Brief */
+.story-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.story-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #e9eef0;
+  border-bottom: 1px solid var(--border);
+}
+.story-card-body { padding: 1rem 1.1rem; }
+.story-card-body h3 { margin: 0.2rem 0 0.35rem; font-size: 1.02rem; color: var(--slate); }
+.story-card-body p { margin: 0; font-size: 0.88rem; color: var(--slate-soft); }
+
+.portfolio-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--slate);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.15rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.portfolio-card.accent-amber { border-top-color: var(--amber); }
+.portfolio-card.accent-green { border-top-color: var(--green); }
+.portfolio-card.accent-blue { border-top-color: var(--blue); }
+.portfolio-stat {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--slate);
+  line-height: 1.2;
+}
+.portfolio-card h3 { margin: 0; font-size: 0.98rem; color: var(--slate); }
+.portfolio-card p { margin: 0; font-size: 0.86rem; color: var(--slate-soft); }
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 980px) {
+  .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .role-grid { grid-template-columns: 1fr; }
+}
+
+.brief-sheet {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--slate);
+  border-radius: var(--radius);
+  padding: 2rem 2.25rem;
+  box-shadow: var(--shadow);
+}
+.brief-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--slate);
+  margin-bottom: 1.4rem;
+}
+.brief-sheet h2 {
+  font-size: 1.18rem;
+  margin: 1.6rem 0 0.55rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--slate);
+}
+.brief-sheet h2:first-of-type { margin-top: 0.5rem; }
+.brief-sheet p, .brief-sheet li { font-size: 0.94rem; line-height: 1.62; color: var(--slate-soft); }
+.brief-sheet strong { color: var(--slate); }
+.brief-bluf {
+  background: #f1f6f9;
+  border-left: 4px solid var(--amber);
+  padding: 1rem 1.2rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0.75rem 0 1.25rem;
+}
+.brief-bluf ul { margin: 0; padding-left: 1.2rem; }
+.brief-bluf li { margin: 0.32rem 0; color: var(--slate); }
+.brief-figure {
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #f4f6f3;
+}
+.brief-figure img { width: 100%; height: auto; display: block; }
+.brief-figure figcaption {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+}
+@media print {
+  body { background: #fff; background-image: none; }
+  .site-header, .status-strip, .site-footer, .page-banner, .no-print, .skip-link { display: none !important; }
+  .section { padding: 0; border: 0; }
+  .brief-sheet { border: 0; box-shadow: none; padding: 0; max-width: 100%; }
+  .brief-sheet h2 { page-break-after: avoid; }
+  .table-wrap { box-shadow: none; overflow: visible; }
+  a { color: var(--slate); text-decoration: none; }
+}
 
 /* Footer */
 .site-footer {

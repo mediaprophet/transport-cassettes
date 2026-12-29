@@ -101,12 +101,10 @@ WORKBOOK_CATALOG = [
 
 NAV_ITEMS = [
     ("index.html", "Overview"),
-    ("architecture.html", "Architecture"),
+    ("brief.html", "2-Min Brief"),
     ("media.html", "Slides & Videos"),
-    ("onboarding.html", "Onboarding & SHACL"),
-    ("economics.html", "Economics"),
-    ("sdg-impact.html", "SDG Impact"),
-    ("models.html", "Models"),
+    ("architecture.html", "How It Works"),
+    ("economics.html", "Economics & BCR"),
     ("documents.html", "Documents"),
     ("qualia-lab.html", "QualiaDB Lab"),
 ]
@@ -432,56 +430,53 @@ def build_index_page() -> str:
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <p class="eyebrow">OEM-Agnostic Interface Control Standard · REF-PLT-01</p>
-      <h1>Universal Modular Rear-Tray Rack, 48 V DC Backplane &amp; Cartridge Ecosystem</h1>
-      <p class="hero-lead">Decoupling single-purpose truck bodies from mission payloads through a standardised 3×2 rear-tray bay grid (1,000 × 920 mm, 1U = 50 mm), floating 48 V DC ELV utility spine, open Tier M0 Commons pathway, and verifiable QualiaDB <code class="inline">.q42</code> provenance.</p>
+      <p class="eyebrow">Australian Public Infrastructure &amp; Regional Manufacturing Standard</p>
+      <h1>One Truck, Many Missions: The USB-C Standard for Commercial Fleets</h1>
+      <p class="hero-lead">Australian councils, fire brigades, national parks, and rural health services spend millions on single-purpose trucks that sit idle most of the year. This open standard lets any standard truck swap between bushfire attack, flood response, mobile clinics, cold-chain harvest, and civil works in minutes &mdash; cutting upfront fleet costs while keeping manufacturing jobs in regional Australia.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#bay-configurator">Configure 3×2 Rack</a>
-        <a class="btn btn-secondary" href="qualia-lab.html">Open QualiaDB Lab</a>
-        <a class="btn btn-secondary" href="documents.html">Read Specifications</a>
+        <a class="btn btn-primary" href="brief.html">Read 2-Min Parliamentary Brief</a>
+        <a class="btn btn-secondary" href="media.html">Browse 15-Slide Deck</a>
+        <a class="btn btn-secondary" href="economics.html">Taxpayer BCR &amp; Economics</a>
       </div>
     </div>
     <figure class="hero-visual" style="margin:0;">
-      <img src="assets/cad/modular-rack-3x2.png" alt="Isometric diagram of the 3x2 modular rear-tray rack showing the central 48 V DC spine and three populated mission cartridges" width="1200" height="760">
+      <a href="media.html" style="display:block;">
+        <img src="assets/slides/slide-01.jpg" alt="Illustrated Isuzu cab-chassis truck with translucent 3x2 modular rear-tray rack and utility backplane" width="1344" height="756">
+      </a>
       <figcaption class="hero-caption">
-        <span>assets/cad/modular-rack-3x2.10d · 1,022 tris</span>
-        <span>CRC-32C pass (Synth .10d v2)</span>
+        <span>Universal 3×2 Rear-Tray Rack (Slide 1 of 15)</span>
+        <span><a href="media.html" style="color:#f6c978;text-decoration:none;">Open deck →</a> · <a href="architecture.html" style="color:#b7c8d6;text-decoration:none;">CAD &amp; specs</a></span>
       </figcaption>
     </figure>
   </div>
 </section>
 
 <div class="container">
-  <div class="kpi-strip" aria-label="Headline ecosystem benchmarks">
-    <div class="kpi-card">
-      <div class="kpi-value">655,000</div>
-      <div class="kpi-label">AU Rigid Truck Stock</div>
-      <div class="kpi-sub">BITRE 2025–26 (30,500 new/yr TIC)</div>
+  <div class="kpi-strip" aria-label="Headline public and commercial outcomes">
+    <div class="kpi-card accent-green">
+      <div class="kpi-value">3.55×</div>
+      <div class="kpi-label">Public Portfolio BCR</div>
+      <div class="kpi-sub">$9.64M 10-yr net savings; $906.5k cheaper upfront (0.0-yr payback)</div>
     </div>
     <div class="kpi-card accent-amber">
-      <div class="kpi-value">$28.14B</div>
-      <div class="kpi-label">Australian 10-Yr SAM</div>
-      <div class="kpi-sub">64,686 addressable trucks (AUD)</div>
+      <div class="kpi-value">6 replace 10</div>
+      <div class="kpi-label">Regional Shire Fleet</div>
+      <div class="kpi-sub">6 modular trucks replace 10 single-purpose ($750k saved Day 1)</div>
     </div>
     <div class="kpi-card accent-amber">
-      <div class="kpi-value">47 trucks</div>
-      <div class="kpi-label">Track B Break-Even</div>
-      <div class="kpi-sub">10-pod launch, post 43.5% R&amp;DTI</div>
+      <div class="kpi-value">34–47 trucks</div>
+      <div class="kpi-label">Anchor Launch Orders</div>
+      <div class="kpi-sub">Self-funding Track B launch consortium (post 43.5% AU R&amp;DTI)</div>
     </div>
     <div class="kpi-card accent-green">
-      <div class="kpi-value">$109.95M</div>
-      <div class="kpi-label">Base Case NPV (10%)</div>
-      <div class="kpi-sub">112.2% IRR · 2.10-yr payback</div>
-    </div>
-    <div class="kpi-card accent-green">
-      <div class="kpi-value">$230.26M</div>
-      <div class="kpi-label">UN SDG Case NPV (10%)</div>
-      <div class="kpi-sub">603,625 pods · 188 builders</div>
+      <div class="kpi-value">$0 royalty</div>
+      <div class="kpi-label">Volunteer Commons</div>
+      <div class="kpi-sub">RFS/SES brigades, Landcare &amp; TAFEs under Tier M0</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-value">48 bytes</div>
-      <div class="kpi-label">NQuin .q42 Record</div>
-      <div class="kpi-sub">ML-DSA-65 + secp256k1 attested</div>
+      <div class="kpi-value">$20k–$30k</div>
+      <div class="kpi-label">Builder Entry NRE</div>
+      <div class="kpi-sub">Down from ~$1.5M for bespoke truck bodies</div>
     </div>
   </div>
 </div>
@@ -490,85 +485,85 @@ def build_index_page() -> str:
   <div class="container">
     <div class="section-head">
       <div>
-        <h2>Five-Layer Universal Mechanical &amp; Semantic Stack</h2>
-        <p>Standardised interfaces separate chassis adaptation, torsional isolation, 48 V DC power/safety, hot-swappable cartridges, and crown utility options so independent OEMs, SMEs, and volunteer brigades build interoperable modules.</p>
+        <h2>Get the Gist in 3 Pictures</h2>
+        <p>Why councils, emergency services, and regional manufacturers are rethinking permanently welded single-purpose trucks.</p>
       </div>
-      <a class="btn btn-outline btn-sm" href="architecture.html">Full Architecture &amp; CAD →</a>
+      <a class="btn btn-outline btn-sm" href="media.html">All 15 Slides &amp; Videos →</a>
     </div>
-    <div class="grid-5">
-      <div class="card">
-        <div class="card-meta">Layer 0</div>
-        <h3>Chassis Adapters</h3>
-        <p>Bolt-on web-shear classes <span class="mono">CA-750</span>, <span class="mono">CA-850</span>, <span class="mono">CA-900</span>, and <span class="mono">CA-ISO</span> abstract multi-OEM rails without cutting frame flanges.</p>
-      </div>
-      <div class="card">
-        <div class="card-meta">Layer 1</div>
-        <h3>Subframe &amp; Deck</h3>
-        <p>Repeatable 1,070 mm 1-bay longitudinal slices with elastomer torsional flex mounts isolating off-road chassis articulation.</p>
-      </div>
-      <div class="card">
-        <div class="card-meta">Layer 2</div>
-        <h3>48 V DC Spine</h3>
-        <p>220 mm central floating 44–58 V DC ELV bus, U1/U2/U3 couplers, 25 mm active cam-clamp, ISO 13849-1 PL d safety loop.</p>
-      </div>
-      <div class="card">
-        <div class="card-meta">Layer 3</div>
-        <h3>3×2 Rack Cage</h3>
-        <p>Six bays (<span class="mono">B1-L</span>–<span class="mono">B3-R</span>) accepting 1×1, 2×1, and multi-bay cartridges built on <span class="mono">PLINTH-STD-1X1</span>.</p>
-      </div>
-      <div class="card">
-        <div class="card-meta green">Layer 4</div>
-        <h3>Active Crown</h3>
-        <p>Modular twist-lock roof rail for gullwing solar/shade (<span class="mono">ROF-SOL-01</span>), ember deluge, and crane/helicopter vertical drops.</p>
-      </div>
+    <div class="grid-3">
+      <article class="story-card">
+        <a href="media.html"><img src="assets/slides/slide-02.jpg" alt="Side-by-side comparison of idle single-purpose trucks versus a single hot-swappable modular fleet depot" loading="lazy"></a>
+        <div class="story-card-body">
+          <div class="card-meta">1. The Problem &amp; Fix</div>
+          <h3>Stop Stranding Idle Trucks</h3>
+          <p>Replace fleets of single-season fire, clinic, and water trucks sitting unused with hot-swappable cartridges sharing one chassis.</p>
+        </div>
+      </article>
+      <article class="story-card">
+        <a href="media.html"><img src="assets/slides/slide-13.jpg" alt="Single-pass off-grid mission combining septic vacuum, crane CDS swap, and robotic mower" loading="lazy"></a>
+        <div class="story-card-body">
+          <div class="card-meta green">2. Single-Pass Efficiency</div>
+          <h3>One Truck Doing the Work of Four</h3>
+          <p>Combine septic vacuum, volunteer 10c CDS container pod swap, and autonomous firebreak mowing in a single remote pass.</p>
+        </div>
+      </article>
+      <article class="story-card">
+        <a href="media.html"><img src="assets/slides/slide-14.jpg" alt="Multi-OEM adapter framework spanning Isuzu, Hino, and Fuso chassis over a 25-year payload lifecycle" loading="lazy"></a>
+        <div class="story-card-body">
+          <div class="card-meta blue">3. Zero Brand Lock-In</div>
+          <h3>25-Year Modular Asset Life</h3>
+          <p>Standardised adapters bolt across Isuzu, Hino, Fuso, and European chassis &mdash; mission pods migrate when older trucks retire.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section" id="bay-configurator">
+<section class="section">
   <div class="container">
     <div class="section-head">
       <div>
-        <h2>Interactive 3×2 Modular Bay Configurator</h2>
-        <p>Click any bay slot (<span class="mono">B1-L</span> to <span class="mono">B3-R</span>) to assign a certified cartridge SKU. Computes live dry/wet mass, 48 V DC electrical draw, longitudinal/lateral centre-of-gravity offset, and W3C WoT JSON-LD / N3 manifest.</p>
+        <h2>Why Your Portfolio Cares</h2>
+        <p>Grounded in verified 2025&ndash;2026 Australian baseline benchmarks (BITRE, TIC T-Mark, RoGS, NEMA, Hort Innovation, AOFM) and 7.0% real-discount public Benefit-Cost Ratios.</p>
       </div>
-      <div class="chip-row" style="margin:0;">
-        <button type="button" class="btn btn-outline btn-sm" data-preset="resilience">Disaster Resilience</button>
-        <button type="button" class="btn btn-outline btn-sm" data-preset="outreach">Remote Health</button>
-        <button type="button" class="btn btn-outline btn-sm" data-preset="council">Council Works</button>
-      </div>
+      <a class="btn btn-dark btn-sm" href="brief.html">Open Printable 2-Min Brief →</a>
     </div>
-
-    <div class="configurator-grid">
-      <div>
-        <div class="rack-diagram">
-          <div class="rack-header">
-            <span>CAB ← FORWARD (-X)</span>
-            <span>REF-PLT-01 · 3,300 × 2,160 mm</span>
-            <span>AFT (+X) →</span>
-          </div>
-          <div id="cfg-rack-grid" class="rack-rows"></div>
-        </div>
-        <div class="stat-grid" style="margin-top:0.9rem;">
-          <div class="stat-tile"><div class="k">Bays Filled</div><div class="v" id="cfg-filled">—</div></div>
-          <div class="stat-tile"><div class="k">Dry Mass</div><div class="v" id="cfg-dry">—</div></div>
-          <div class="stat-tile"><div class="k">Wet Max Mass</div><div class="v" id="cfg-wet">—</div></div>
-          <div class="stat-tile"><div class="k">48 V DC Load</div><div class="v" id="cfg-power">—</div></div>
-          <div class="stat-tile" style="grid-column:span 2;"><div class="k">Payload CG Offset <span id="cfg-balance-badge" class="badge badge-green" style="margin-left:0.4rem;">—</span></div><div class="v" id="cfg-cg">—</div></div>
-        </div>
+    <div class="grid-3">
+      <div class="portfolio-card accent-amber">
+        <div class="card-meta">Emergency Management</div>
+        <div class="portfolio-stat">$38B/yr disaster cost</div>
+        <h3>Fire, Flood &amp; Resilience</h3>
+        <p>574,023 fire &amp; SES incidents/yr (RoGS 2026). Rapid-swap pods deliver $6.88B modelled 10-yr damage mitigated, with <strong>$0 royalty</strong> for volunteer brigades.</p>
       </div>
-
-      <div class="card">
-        <label class="field-label" for="cfg-sku-select">Assign cartridge to bay <span id="cfg-selected-bay" class="badge badge-amber">B1-L</span></label>
-        <select id="cfg-sku-select"></select>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.9rem;gap:0.5rem;flex-wrap:wrap;">
-          <div class="chip-row" style="margin:0;">
-            <button type="button" class="tab-btn is-active" data-manifest-mode="jsonld">JSON-LD WoT</button>
-            <button type="button" class="tab-btn" data-manifest-mode="n3">N3 Graph</button>
-          </div>
-          <button type="button" id="cfg-copy-btn" class="btn btn-outline btn-sm">Copy manifest</button>
-        </div>
-        <pre id="cfg-manifest" style="max-height:265px;overflow:auto;"></pre>
+      <div class="portfolio-card">
+        <div class="card-meta">Local Government &amp; Transport</div>
+        <div class="portfolio-stat">2.41× BCR · 537 councils</div>
+        <h3>Council &amp; Shire Fleets</h3>
+        <p>6 modular trucks replace 10 single-purpose units &mdash; saving <strong>$750k upfront</strong> and $3.45M over 10 yrs. Mapped to NHVR VSB6 &amp; Aug 2026 HVNL.</p>
+      </div>
+      <div class="portfolio-card accent-green">
+        <div class="card-meta green">Environment &amp; Parks</div>
+        <div class="portfolio-stat">5.12× BCR · 715 parks</div>
+        <h3>Parks &amp; 10c CDS Circularity</h3>
+        <p>Off-grid campground &amp; brigade CDS circuits save <strong>$265k upfront</strong> (0.0-yr payback) across 37M ha, targeting 8.21B containers recovered over 10 yrs.</p>
+      </div>
+      <div class="portfolio-card accent-blue">
+        <div class="card-meta blue">Health &amp; Closing the Gap</div>
+        <div class="portfolio-stat">4.95× BCR · $235k cheaper</div>
+        <h3>Rural &amp; Remote Outreach</h3>
+        <p>Dental, primary clinical &amp; vaccine cold-chain pods deliver 78.2M consult/vaccine-hrs. Tier M1 supports First Nations &amp; regional SME fabrication hubs.</p>
+      </div>
+      <div class="portfolio-card accent-green">
+        <div class="card-meta green">Agriculture &amp; Food Security</div>
+        <div class="portfolio-stat">5.11× BCR · 0.8-yr payback</div>
+        <h3>Stop On-Farm Spoilage</h3>
+        <p>Australia loses $2.5B/yr (1M tonnes) in post-harvest horticulture. Point-of-harvest cold-chain pods target 1.58M tonnes of food loss avoided over 10 yrs.</p>
+      </div>
+      <div class="portfolio-card accent-amber">
+        <div class="card-meta">Industry, Treasury &amp; Finance</div>
+        <div class="portfolio-stat">43.5% R&amp;DTI · 45 bps greenium</div>
+        <h3>Existing Policy Levers Only</h3>
+        <p>Uses existing AU R&amp;DTI, $750k CRC-P option, and $18.7B Green Treasury Bonds / ASFI Taxonomy ($194.4M interest savings) &mdash; zero speculative megaproject required.</p>
       </div>
     </div>
   </div>
@@ -578,51 +573,153 @@ def build_index_page() -> str:
   <div class="container">
     <div class="section-head">
       <div>
-        <h2>Explore the Ecosystem Portal</h2>
-        <p>Every technical specification, Excel financial workbook, QualiaDB <code class="inline">.q42</code> vault, and Synth <code class="inline">.10d</code> asset is browsable, queryable, and downloadable right from static GitHub Pages.</p>
+        <h2>Choose Your Depth</h2>
+        <p>Jump straight to the briefing, spreadsheet, builder kit, or live technical verification tailored to your role.</p>
       </div>
     </div>
-    <div class="grid-3">
-      <a class="card card-link" href="architecture.html">
-        <div class="card-meta">Mechanical &amp; Electrical</div>
-        <h3>Architecture &amp; CAD Assets</h3>
-        <p>Dimensional plan/plinth SVGs, CA-750..CA-ISO rail classes, 48 V DC ELV backplane rules, and sealed Synth <code class="inline">.10d</code> v2 models.</p>
-      </a>
-      <a class="card card-link" href="media.html">
-        <div class="card-meta">15-Slide Deck &amp; Videos</div>
-        <h3>Illustrated Deck &amp; Playlist</h3>
-        <p>Browse all 15 illustrated architecture slides from <code class="inline">Universal_Modular_Truck_Architecture.pdf</code> plus the exploratory video playlist.</p>
-      </a>
-      <a class="card card-link" href="onboarding.html">
-        <div class="card-meta green">Developer &amp; Builder Kit</div>
-        <h3>PLINTH-STD-1X1 &amp; Gate 4 SHACL</h3>
-        <p>Four-tier onboarding ($0 Tier M0 commons to M3 OEMs), 4-gate bench protocol, and live browser SHACL certification validator.</p>
+    <div class="role-grid">
+      <a class="card card-link" href="brief.html">
+        <div class="card-meta">Policy &amp; Parliament</div>
+        <h3>2-Minute Printable Brief</h3>
+        <p>BLUF summary, 3.55× taxpayer BCR table, 4 policy levers, and strict IP boundaries ready to print as PDF.</p>
       </a>
       <a class="card card-link" href="economics.html">
-        <div class="card-meta">Commercial Proposition</div>
-        <h3>R&amp;DTI, Break-Even &amp; NPV</h3>
-        <p>Dec 2026 ATO 43.5% R&amp;DTI rules, Track A/B/C/C+ matrix, and live VibeScript WASM (<code class="inline">CompiledCell</code>) financial simulator.</p>
+        <div class="card-meta green">Fleet Buyer &amp; Treasury</div>
+        <h3>Economics, BCR &amp; Models</h3>
+        <p>Public BCR table, live break-even &amp; NPV/rNPV explorers, plus link to all <span class="mono">16 Excel sheets</span> (<code class="inline">models.html</code>).</p>
       </a>
-      <a class="card card-link" href="sdg-impact.html">
-        <div class="card-meta green">Global Multiplier</div>
-        <h3>UN SDG Impact &amp; Flywheel</h3>
-        <p>Two-sided manufacturer network effects, Green Treasury Bonds, ASFI Taxonomy alignment, and 10-year Baseline vs. SDG charts.</p>
-      </a>
-      <a class="card card-link" href="models.html">
-        <div class="card-meta blue">16 Worksheets</div>
-        <h3>Interactive Excel Explorer</h3>
-        <p>Inspect and filter every row across all three original Excel workbooks plus direct <code class="inline">.xlsx</code> downloads.</p>
+      <a class="card card-link" href="architecture.html">
+        <div class="card-meta">SME, OEM &amp; Engineers</div>
+        <h3>How It Works &amp; 3×2 Configurator</h3>
+        <p>Interactive bay configurator, CAD models, dimensional SVG, plus <code class="inline">PLINTH-STD-1X1</code> builder onboarding &amp; royalties.</p>
       </a>
       <a class="card card-link" href="documents.html">
-        <div class="card-meta blue">6 Source Specs</div>
-        <h3>Full Document Library</h3>
-        <p>Clean HTML readers with sticky TOC and search highlighting for every specification and business case, plus original <code class="inline">.docx</code> downloads.</p>
+        <div class="card-meta blue">Legal &amp; Technical Audit</div>
+        <h3>Full Specs, SDG &amp; WASM Lab</h3>
+        <p>All 6 source Word specs, 3 Excel workbooks, SDG flywheel, dual licence exclusions, and live <code class="inline">.q42</code> QualiaDB Lab.</p>
       </a>
     </div>
   </div>
 </section>
 """
-    return render_shell("Overview", "index.html", body, extra_scripts=["js/configurator.js"])
+    return render_shell("Overview", "index.html", body)
+
+
+def build_brief_page() -> str:
+    body = """
+<section class="page-banner no-print" style="padding:1.5rem 0;">
+  <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+    <div>
+      <p class="eyebrow">Parliamentary &amp; Executive Briefing Note</p>
+      <h1 style="font-size:1.7rem;">Two-Minute Brief: Universal Modular Rear-Tray Standard</h1>
+      <p>Plain-English briefing for Australian parliamentary staffers, ministerial advisers, council executives, and procurement officers.</p>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <button type="button" id="print-brief-btn" class="btn btn-primary">Print / Save as PDF</button>
+      <a class="btn btn-secondary" href="media.html">View 15-Slide Deck</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+    <article class="brief-sheet">
+      <div class="brief-meta">
+        <div>
+          <p class="eyebrow" style="color:var(--amber-dark);margin-bottom:0.25rem;">Briefing Note · Australia · December 2026</p>
+          <h1 style="margin:0;font-size:1.55rem;line-height:1.2;color:var(--slate);">One Truck, Many Missions: Open Modular Rear-Tray Rack &amp; Cartridge Ecosystem</h1>
+        </div>
+        <div style="text-align:right;font-size:0.78rem;color:var(--muted);font-family:var(--font-mono);">
+          Prepared for rapid policy review<br>
+          Read time: ~2 minutes<br>
+          Currency: AUD (ex. where noted)
+        </div>
+      </div>
+
+      <h2>1. Bottom Line Up Front (BLUF)</h2>
+      <div class="brief-bluf">
+        <ul>
+          <li><strong>The Problem:</strong> Governments, councils, fire brigades, and primary producers tie up billions in specialised single-purpose trucks that sit idle between seasons or emergencies, while Australia loses <strong>$38B/yr</strong> to natural disasters and <strong>$2.5B/yr</strong> to post-harvest food spoilage.</li>
+          <li><strong>The Solution:</strong> An OEM-agnostic <strong>&ldquo;USB-C for trucks&rdquo;</strong> mechanical &amp; safe <strong>48 V DC</strong> backplane standard (<span class="mono">1,000 × 920 mm</span> bay footprint) that lets <strong>6 modular trucks replace 10 single-purpose trucks</strong> and allows volunteer brigades, TAFEs, and regional SMEs to build interoperable mission pods for <strong>$20k–$30k NRE</strong> (down from ~$1.5M).</li>
+          <li><strong>The Taxpayer Case:</strong> Across six flagship public-interest deployments, the modelled portfolio delivers a <strong>3.55× Benefit-Cost Ratio (BCR)</strong>, <strong>$906,500 cheaper upfront capex</strong> than status-quo fleets (<strong>0.0-yr simple payback</strong>), and <strong>$9.64M in 10-year net present savings</strong> (7.0% real discount rate).</li>
+        </ul>
+      </div>
+
+      <h2>2. Why This Matters Now (Empirical 2025–2026 Australian Baseline)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Australian Benchmark</th><th class="num">Value</th><th>Source / Policy Relevance</th></tr></thead>
+          <tbody>
+            <tr><td>Registered Rigid Commercial Trucks</td><td class="num">655,000</td><td>BITRE (2025–26): 258k light + 397k heavy rigid stock</td></tr>
+            <tr><td>Addressable New Rigid Cab-Chassis</td><td class="num">30,500 / yr</td><td>TIC T-Mark (2025) &gt;3.5t excluding prime movers &amp; vans</td></tr>
+            <tr><td>Annual Natural Disaster Cost</td><td class="num">$38B / yr</td><td>NEMA / Deloitte (rising to $73B–$94B/yr by 2060)</td></tr>
+            <tr><td>Fire &amp; SES Emergency Incidents</td><td class="num">574,023 / yr</td><td>RoGS (2026): 472,361 fire + 101,662 storm/flood events</td></tr>
+            <tr><td>On-Farm Horticulture Produce Loss</td><td class="num">$2.5B / yr</td><td>Hort Innovation / AAP (Apr 2026): 1,000,000 tonnes/yr</td></tr>
+            <tr><td>Local Government &amp; Protected Parks</td><td class="num">537 / 715</td><td>ALGA councils &amp; CAPAD National Parks (37M ha)</td></tr>
+            <tr><td>10c CDS Container Refund Pool</td><td class="num">7.8B / yr</td><td>National CDS benchmark (~$780M/yr refund pool)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. The Standard in Plain English</h2>
+      <p>Instead of permanently welding a water tank, dental clinic, or cold-room onto a truck frame, the rear tray uses a repeatable <strong>five-layer modular frame</strong> bolted onto standard chassis rails without cutting or welding the OEM truck frame. Mission pods slide onto a central <strong>floating 48 V DC Extra-Low-Voltage spine</strong> (below the 60 V DC shock ceiling, avoiding hazardous inter-bay AC mains cables). When an old truck reaches end-of-life, the mission pods lift off and mount straight onto the replacement truck &mdash; of <em>any</em> brand.</p>
+      <figure class="brief-figure">
+        <img src="assets/slides/slide-03.jpg" alt="Exploded 5-layer mechanical architecture diagram showing chassis adapters, subframe, utility spine, 3x2 rack cage, and active crown" loading="lazy">
+        <figcaption>Exploded 5-layer architecture (Slide 3 of 15) — see <a href="media.html">media.html</a> for the full illustrated deck and <a href="architecture.html">architecture.html</a> for the interactive 3×2 bay configurator.</figcaption>
+      </figure>
+
+      <h2>4. Public Benefit-Cost Ratios (10-Year DCF at 7.0% Real Discount Rate, AUD)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Flagship Public / Sector Deployment</th>
+              <th class="num">Status-Quo Capex</th>
+              <th class="num">Modular Cost</th>
+              <th class="num">Upfront (Saving)</th>
+              <th class="num">Payback</th>
+              <th class="num">10-Yr NPV Savings</th>
+              <th class="num">BCR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Off-Grid Campground + Brigade CDS (15 camps)</td><td class="num">$680,000</td><td class="num">$415,000</td><td class="num">($265,000)</td><td class="num">0.0 yrs</td><td class="num">$1,711,858</td><td class="num"><strong>5.12×</strong></td></tr>
+            <tr><td>2. Regional Shire Fleet (6 modular vs 10 trucks)</td><td class="num">$3,200,000</td><td class="num">$2,450,000</td><td class="num">($750,000)</td><td class="num">0.0 yrs</td><td class="num">$3,454,079</td><td class="num"><strong>2.41×</strong></td></tr>
+            <tr><td>3. Horticulture Cold-Chain Loop (1 truck + 6 pods)</td><td class="num">$180,000</td><td class="num">$395,000</td><td class="num">$215,000</td><td class="num">0.8 yrs</td><td class="num">$1,625,178</td><td class="num"><strong>5.11×</strong></td></tr>
+            <tr><td>4. Rural Outreach Dental &amp; Primary Health</td><td class="num">$620,000</td><td class="num">$385,000</td><td class="num">($235,000)</td><td class="num">0.0 yrs</td><td class="num">$1,520,315</td><td class="num"><strong>4.95×</strong></td></tr>
+            <tr><td>5. Sacrificial Connector &amp; R2R Seal Kit (50 trucks)</td><td class="num">&mdash;</td><td class="num">$18,500</td><td class="num">$18,500</td><td class="num">0.2 yrs</td><td class="num">$768,141</td><td class="num"><strong>42.52×</strong></td></tr>
+            <tr><td>6. Warranty &amp; Custody Demarcation (100-pod pool)</td><td class="num">&mdash;</td><td class="num">$110,000</td><td class="num">$110,000</td><td class="num">1.2 yrs</td><td class="num">$557,240</td><td class="num"><strong>6.07×</strong></td></tr>
+            <tr style="background:#e9f4ef;font-weight:700;"><td>Portfolio Total / Weighted BCR</td><td class="num">$4,680,000</td><td class="num">$3,773,500</td><td class="num">($906,500)</td><td class="num">0.0 yrs</td><td class="num">$9,636,812</td><td class="num"><strong>3.55×</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">Source: <span class="mono">4_Risk_Mitigation_BCR</span> worksheet (available in <a href="models.html">Interactive Excel Explorer</a>). Simple Payback = 0.0 yrs when Modular Capex is lower than Status-Quo Capex.</p>
+
+      <h2>5. Practical Policy &amp; Co-Procurement Levers (No Megaproject Required)</h2>
+      <ol style="padding-left:1.3rem;">
+        <li><strong>Anchor Consortium Pre-Orders (34–47 Trucks):</strong> Aggregating orders across 3–5 councils, national park authorities, and emergency agencies clears the commercial Track B break-even threshold (<strong>47 trucks</strong> at 10-pod launch, or <strong>34 trucks</strong> at 15-pod council/campground circuit, post 43.5% R&amp;DTI).</li>
+        <li><strong>Standardised Heavy-Vehicle Approval Pathway:</strong> Aligns with existing <strong>NHVR VSB6</strong> (including Code R1 lifting systems) and the <strong>August 2026 HVNL</strong> framework &mdash; avoiding bespoke state-by-state truck modifications.</li>
+        <li><strong>Existing Federal R&amp;D &amp; Green Finance Programs:</strong> Eligible under existing <strong>43.5% refundable AU R&amp;DTI</strong> (&lt;$20M turnover), optional <strong>$750k CRC-P</strong> collaborative grant, and Australia&rsquo;s <strong>$18.7B Green Treasury Bonds / ASFI Taxonomy</strong> (~45 bps concessional &ldquo;greenium&rdquo;, modelled $194.4M 7-yr interest savings).</li>
+        <li><strong>Zero-Royalty Volunteer &amp; Education Commons:</strong> Natural persons, volunteer RFS/SES brigades, Landcare/Coastcare groups, and TAFE/university cohorts participate under <strong>Tier M0 ($0 royalty)</strong>. Regional SME and First Nations fabricators build certified pods under Tier M1 (~2% royalty).</li>
+      </ol>
+
+      <h2>6. Commercial Governance &amp; Strict IP Boundaries</h2>
+      <p>Copyright &copy; 2026 Timothy Charles Holborn. The Transport Cassettes specification is available under <strong>either</strong> verbatim <a href="LICENSE">CC BY-NC-ND 4.0</a> (for evaluation, public inspection, and non-commercial use) <strong>or</strong> a separate written commercial licence priced on the reconciled 2027&ndash;2036 NPV / Stage-Gate <code class="inline">rNPV</code> model (<strong>$25.55M AUD</strong> Day-0 <code class="inline">rNPV</code>; <strong>$108.98M AUD</strong> executed Base 10-Yr NPV @ 10% WACC &mdash; see <a href="LICENSE-COMMERCIAL.md">LICENSE-COMMERCIAL.md</a>).</p>
+      <p><strong>Explicit Background IP Exclusion:</strong> QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet, Hypermedia-Production, QAP Compiler, the <code class="inline">.q42</code>/<code class="inline">.10d</code>/<code class="inline">.hmc</code>/<code class="inline">.qap</code>/<code class="inline">.qar</code> engines, and bundled demonstration WASM runtimes are <strong>explicitly excluded</strong> from any Transport Cassettes commercial licence or buyout. They remain separately owned and licensed.</p>
+
+      <div class="no-print" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:0.55rem;">
+        <a class="btn btn-dark btn-sm" href="models.html">Explore 16 Excel Sheets</a>
+        <a class="btn btn-outline btn-sm" href="economics.html">Economics &amp; NPV Simulator</a>
+        <a class="btn btn-outline btn-sm" href="sdg-impact.html">UN SDG Flywheel</a>
+        <a class="btn btn-outline btn-sm" href="onboarding.html">SME &amp; Builder Kit</a>
+        <a class="btn btn-outline btn-sm" href="documents.html">All 6 Word Specs</a>
+        <a class="btn btn-outline btn-sm" href="downloads/Universal_Modular_Truck_Architecture.pdf" download>Download 15-Slide PDF</a>
+      </div>
+    </article>
+  </div>
+</section>
+"""
+    return render_shell("2-Min Parliamentary Brief", "brief.html", body)
 
 
 def build_architecture_page() -> str:
@@ -748,11 +845,61 @@ def build_architecture_page() -> str:
   </div>
   <div class="container" style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
     <a class="btn btn-dark" href="docs/rack-system-specification.html">Read Complete Rack System Specification →</a>
+    <a class="btn btn-outline" href="onboarding.html">SME / OEM Onboarding &amp; Gate 4 SHACL →</a>
     <a class="btn btn-outline" href="assets/cad/transport-cassettes.hmc" download>Download Sealed HMC Package (59 KB)</a>
   </div>
 </section>
+
+<section class="section" id="bay-configurator">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Interactive 3×2 Modular Bay Configurator</h2>
+        <p>Click any bay slot (<span class="mono">B1-L</span> to <span class="mono">B3-R</span>) to assign a certified cartridge SKU. Computes live dry/wet mass, 48 V DC electrical draw, longitudinal/lateral centre-of-gravity offset, and W3C WoT JSON-LD / N3 manifest.</p>
+      </div>
+      <div class="chip-row" style="margin:0;">
+        <button type="button" class="btn btn-outline btn-sm" data-preset="resilience">Disaster Resilience</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="outreach">Remote Health</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="council">Council Works</button>
+      </div>
+    </div>
+
+    <div class="configurator-grid">
+      <div>
+        <div class="rack-diagram">
+          <div class="rack-header">
+            <span>CAB ← FORWARD (-X)</span>
+            <span>REF-PLT-01 · 3,300 × 2,160 mm</span>
+            <span>AFT (+X) →</span>
+          </div>
+          <div id="cfg-rack-grid" class="rack-rows"></div>
+        </div>
+        <div class="stat-grid" style="margin-top:0.9rem;">
+          <div class="stat-tile"><div class="k">Bays Filled</div><div class="v" id="cfg-filled">—</div></div>
+          <div class="stat-tile"><div class="k">Dry Mass</div><div class="v" id="cfg-dry">—</div></div>
+          <div class="stat-tile"><div class="k">Wet Max Mass</div><div class="v" id="cfg-wet">—</div></div>
+          <div class="stat-tile"><div class="k">48 V DC Load</div><div class="v" id="cfg-power">—</div></div>
+          <div class="stat-tile" style="grid-column:span 2;"><div class="k">Payload CG Offset <span id="cfg-balance-badge" class="badge badge-green" style="margin-left:0.4rem;">—</span></div><div class="v" id="cfg-cg">—</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="field-label" for="cfg-sku-select">Assign cartridge to bay <span id="cfg-selected-bay" class="badge badge-amber">B1-L</span></label>
+        <select id="cfg-sku-select"></select>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.9rem;gap:0.5rem;flex-wrap:wrap;">
+          <div class="chip-row" style="margin:0;">
+            <button type="button" class="tab-btn is-active" data-manifest-mode="jsonld">JSON-LD WoT</button>
+            <button type="button" class="tab-btn" data-manifest-mode="n3">N3 Graph</button>
+          </div>
+          <button type="button" id="cfg-copy-btn" class="btn btn-outline btn-sm">Copy manifest</button>
+        </div>
+        <pre id="cfg-manifest" style="max-height:265px;overflow:auto;"></pre>
+      </div>
+    </div>
+  </div>
+</section>
 """
-    return render_shell("Architecture & CAD", "architecture.html", body)
+    return render_shell("Architecture & CAD", "architecture.html", body, extra_scripts=["js/configurator.js"])
 
 
 def build_onboarding_page() -> str:
@@ -841,6 +988,7 @@ def build_onboarding_page() -> str:
     </div>
     <div style="margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
       <a class="btn btn-dark" href="docs/onboarding-kit-specification.html">Read Full Onboarding Kit Specification →</a>
+      <a class="btn btn-outline" href="sdg-impact.html">UN SDG Flywheel &amp; Tiers →</a>
       <a class="btn btn-outline" href="ontology/cartridge-shapes.ttl" download>Download cartridge-shapes.ttl</a>
     </div>
   </div>
@@ -853,9 +1001,48 @@ def build_economics_page() -> str:
     body = """
 <section class="page-banner">
   <div class="container">
-    <p class="eyebrow">Commercial Business Proposition · Dec 2026 ATO Rules (AUD)</p>
-    <h1>AU R&amp;DTI, Pre-Purchase Break-Even &amp; 10-Year NPV</h1>
-    <p>Evaluating asset-light IP stewardship (Track A), recommended hybrid co-manufacturing JV (Track B), and full in-house scale (Track C / C+ with CRC-P grant) with live VibeScript WASM (<code class="inline">CompiledCell</code>) computation.</p>
+    <p class="eyebrow">Public Benefit-Cost Ratios · Commercial Business Proposition (AUD)</p>
+    <h1>Economics, Taxpayer BCR, AU R&amp;DTI &amp; NPV</h1>
+    <p>Combining public-interest 10-year Benefit-Cost Ratios (7.0% real discount rate) with commercial Track A/B/C/C+ break-even and Day-0 Stage-Gate <code class="inline">rNPV</code> valuation under December 2026 ATO rules.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Public Risk-Mitigation Benefit-Cost Ratios (7.0% Real Discount Rate)</h2>
+        <p>Exact figures from the <span class="mono">4_Risk_Mitigation_BCR</span> worksheet across six flagship Australian deployments.</p>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <a class="btn btn-outline btn-sm" href="brief.html">2-Min Parliamentary Brief →</a>
+        <a class="btn btn-outline btn-sm" href="sdg-impact.html">UN SDG Flywheel →</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Flagship Deployment</th>
+            <th class="num">Status-Quo Capex</th>
+            <th class="num">Modular Cost</th>
+            <th class="num">Upfront (Saving)</th>
+            <th class="num">Payback</th>
+            <th class="num">10-Yr NPV Savings</th>
+            <th class="num">BCR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Off-Grid Campground + Brigade CDS (15 camps)</td><td class="num">$680,000</td><td class="num">$415,000</td><td class="num">($265,000)</td><td class="num">0.0 yrs</td><td class="num">$1,711,858</td><td class="num"><strong>5.12×</strong></td></tr>
+          <tr><td>2. Regional Shire Fleet (6 modular vs 10 trucks)</td><td class="num">$3,200,000</td><td class="num">$2,450,000</td><td class="num">($750,000)</td><td class="num">0.0 yrs</td><td class="num">$3,454,079</td><td class="num"><strong>2.41×</strong></td></tr>
+          <tr><td>3. Horticulture Cold-Chain Loop (1 truck + 6 pods)</td><td class="num">$180,000</td><td class="num">$395,000</td><td class="num">$215,000</td><td class="num">0.8 yrs</td><td class="num">$1,625,178</td><td class="num"><strong>5.11×</strong></td></tr>
+          <tr><td>4. Rural Outreach Dental &amp; Primary Health</td><td class="num">$620,000</td><td class="num">$385,000</td><td class="num">($235,000)</td><td class="num">0.0 yrs</td><td class="num">$1,520,315</td><td class="num"><strong>4.95×</strong></td></tr>
+          <tr><td>5. Sacrificial Connector &amp; R2R Seal Kit (50 trucks)</td><td class="num">&mdash;</td><td class="num">$18,500</td><td class="num">$18,500</td><td class="num">0.2 yrs</td><td class="num">$768,141</td><td class="num"><strong>42.52×</strong></td></tr>
+          <tr><td>6. Warranty &amp; Custody Demarcation (100-pod pool)</td><td class="num">&mdash;</td><td class="num">$110,000</td><td class="num">$110,000</td><td class="num">1.2 yrs</td><td class="num">$557,240</td><td class="num"><strong>6.07×</strong></td></tr>
+          <tr style="background:#e9f4ef;font-weight:700;"><td>Portfolio Total / Weighted BCR</td><td class="num">$4,680,000</td><td class="num">$3,773,500</td><td class="num">($906,500)</td><td class="num">0.0 yrs</td><td class="num">$9,636,812</td><td class="num"><strong>3.55×</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -1232,6 +1419,8 @@ def build_documents_page(docs: list[dict]) -> str:
     <div class="callout slate" style="margin-top:1.4rem;">
       <strong>Archive Transparency Note:</strong> The repository root also preserves an earlier 221 KB draft file (<span class="mono">{html.escape(EMPTY_ARCHIVE_DOC)}</span>) whose XML body contains 0 paragraphs (embedded fonts only). It is retained untouched in version control for completeness and excluded from the reader library above so no blank page is served.
       <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.2rem;">
+        <a class="btn btn-dark btn-sm" href="models.html">Open Excel Explorer (16 Sheets) →</a>
+        <a class="btn btn-outline btn-sm" href="brief.html">Read 2-Min Parliamentary Brief →</a>
         <a class="btn btn-outline btn-sm" href="media.html">Open 15-Slide Deck &amp; Videos →</a>
         <a class="btn btn-outline btn-sm" href="downloads/Universal_Modular_Truck_Architecture.pdf" download>Download Presentation PDF (17.2 MB)</a>
       </div>
@@ -1629,6 +1818,7 @@ def build() -> None:
 
     # 4. Generate all HTML pages
     (OUT / "index.html").write_text(build_index_page(), encoding="utf-8")
+    (OUT / "brief.html").write_text(build_brief_page(), encoding="utf-8")
     (OUT / "architecture.html").write_text(build_architecture_page(), encoding="utf-8")
     (OUT / "media.html").write_text(build_media_page(), encoding="utf-8")
     (OUT / "onboarding.html").write_text(build_onboarding_page(), encoding="utf-8")
