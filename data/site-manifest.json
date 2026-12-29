@@ -1,0 +1,51 @@
+{
+  "schema": "transport-cassettes.site-manifest/v1",
+  "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+  "license": "CC-BY-NC-ND-4.0",
+  "commonsTier": "Tier-M0",
+  "documentCount": 6,
+  "workbookCount": 3,
+  "worksheetCount": 16,
+  "artifacts": {
+    "data/transport-cassettes.q42": {
+      "bytes": 27415,
+      "sha256": "2cc94f4b0a3d6b2b6be58b5a676bd585d96c297275b8277d75faa7e61f3115e2"
+    },
+    "ontology/transport-cassettes.n3": {
+      "bytes": 18059,
+      "sha256": "69d5e4bbc1c5c4ca32b4cd9bf6f5570c8d8976808ac4fe31478ce4d760e0a448"
+    },
+    "ontology/cartridge-shapes.ttl": {
+      "bytes": 2288,
+      "sha256": "8980f97376968b18f0269ea384fcf234ab47a8e0bdeb2f97db1baf798c36f07c"
+    },
+    "manifest.q42.yaml": {
+      "bytes": 3479,
+      "sha256": "755d966d35f6f6dd87f50c9de9d1b9b0cbf7eeecacff7d0df4e3fa3ba01929f7"
+    },
+    "assets/cad/modular-rack-3x2.10d": {
+      "bytes": 17984,
+      "sha256": "a3da5ae545bc839092e97498be5767c8913cf8ef0733f9c770ae63c7e54e65e9"
+    },
+    "assets/cad/plinth-std-1x1.10d": {
+      "bytes": 11712,
+      "sha256": "deefbce18ecdca6f20ff0ed2d489ab9ea4a0f8387a997e78313727bf16ed02c6"
+    },
+    "assets/cad/transport-cassettes.hmc": {
+      "bytes": 59075,
+      "sha256": "9cffc7aee766a90a8be6443e04188cb5ce3ec83c60b37d81674696e18f3ff699"
+    },
+    "assets/cad/modular-rack-3x2.png": {
+      "bytes": 42830,
+      "sha256": "79fd8d573d4506255279da3dc8e9401e7d1f7ef90dac4107d8de6a9713102b46"
+    },
+    "assets/cad/plinth-std-1x1.png": {
+      "bytes": 31098,
+      "sha256": "3648e5d0a1df0fab17fa1c0fa20b8a389cc6c8e6eee6a20452342b922644a953"
+    },
+    "downloads/Universal_Modular_Truck_Architecture.pdf": {
+      "bytes": 17979626,
+      "sha256": "28e7ddf7f6f78c1692db384281e46d96972c893ee23dada7d72d76d184a0b698"
+    }
+  }
+}

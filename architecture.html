@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture &amp; CAD · Modular Rack &amp; Cartridge Ecosystem</title>
+  <meta name="description" content="OEM-Agnostic Universal Modular Rear-Tray Rack, 48 V DC Utility Backplane &amp; Cartridge Ecosystem — QualiaDB (.q42), Synth (.10d) &amp; Interactive Specification Portal">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">3×2</span>
+        <span>Modular Rack &amp; Cartridge<span class="brand-sub">OEM-Agnostic 48 V DC ICD · QualiaDB .q42</span></span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a><a href="brief.html">2-Min Brief</a><a href="media.html">Slides &amp; Videos</a><a href="architecture.html" class="is-active">How It Works</a><a href="economics.html">Economics &amp; BCR</a><a href="documents.html">Documents</a><a href="qualia-lab.html">QualiaDB Lab</a>
+      </nav>
+    </div>
+  </header>
+  <div class="status-strip">
+    <div class="status-inner">
+      <span><strong>Copyright © 2026 Timothy Charles Holborn</strong> · <a href="LICENSE">CC BY-NC-ND 4.0</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a></span>
+      <a href="qualia-lab.html" id="vault-status-pill" class="vault-pill" aria-live="polite"><span class="dot" aria-hidden="true"></span>Loading .q42 vault…</a>
+    </div>
+  </div>
+  <main id="main-content" tabindex="-1">
+    
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">Interface Control Document · L0–L4 Mechanical &amp; Electrical Stack</p>
+    <h1>Rack Architecture, 48 V DC Utility Backplane &amp; CAD Assets</h1>
+    <p>Anchored on reference profile <strong style="color:#fff;">REF-PLT-01 (Isuzu NQS 80-175 4×4 Crew, 8.0 t GVM)</strong> while remaining strictly OEM-agnostic via Layer-0 chassis rail adapters and repeatable 1,070 mm bay slices.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <figure class="cad-figure">
+      <img src="assets/cad/modular-rack-3x2.png" alt="3x2 modular rear-tray rack isometric diagram" width="1200" height="760">
+      <figcaption>
+        <span><strong>modular-rack-3x2.10d</strong> · 1,022 tris · 497 verts · CRC-32C pass</span>
+        <a class="btn btn-outline btn-sm" href="assets/cad/modular-rack-3x2.10d" download>Download .10d</a>
+      </figcaption>
+    </figure>
+    <figure class="cad-figure">
+      <img src="assets/cad/plinth-std-1x1.png" alt="PLINTH-STD-1X1 universal 2U base plinth isometric diagram" width="1200" height="760">
+      <figcaption>
+        <span><strong>plinth-std-1x1.10d</strong> · 318 tris · 161 verts · CRC-32C pass</span>
+        <a class="btn btn-outline btn-sm" href="assets/cad/plinth-std-1x1.10d" download>Download .10d</a>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="container" style="margin-top:0.9rem;">
+    <div class="callout slate">
+      <strong>Synth Rendering Note:</strong> Both <code class="inline">.10d</code> v2 holographic containers and <code class="inline">transport-cassettes.hmc</code> (59,075 B) passed <code class="inline">synth_verify_outputs</code> (<code class="inline">crc32c_valid: true</code>, <code class="inline">strict_replay_verified: true</code>). Previews above are z-buffered isometric renders projected from the exact parametric geometry in <code class="inline">recipes/modular_rack_3x2.vibe</code>; the installed Synth native Vulkan offscreen previewer currently reports <code class="inline">EXPERIMENTAL_RAY_QUERY</code> on RTX 5070 hardware.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Dimensional Plan Drawing — 3×2 Bay Grid &amp; Central Spine</h2>
+        <p>Plan view coordinates (mm) for the 1,000 × 920 mm bay footprint, 1,070 mm longitudinal bay-slice pitch, and 220 mm floating 48 V DC ELV utility spine.</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <svg viewBox="0 0 920 340" role="img" aria-label="Dimensional plan view of the 3x2 modular rear-tray rack">
+        <rect x="0" y="0" width="920" height="340" fill="#f7f9f8"/>
+        <!-- Outer Deck -->
+        <rect x="110" y="55" width="660" height="230" fill="#e6ecef" stroke="#10202e" stroke-width="2.5"/>
+        <!-- Central Spine -->
+        <rect x="122" y="156" width="636" height="28" fill="#d97706" stroke="#10202e" stroke-width="1.5"/>
+        <text x="440" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fff">LAYER 2 · CENTRAL 48 V DC ELV UTILITY SPINE (220 mm · Y = -110 to +110 mm)</text>
+        <!-- Left Bays -->
+        <rect x="130" y="68" width="194" height="80" fill="#e4f3ec" stroke="#1f6f50" stroke-width="2"/>
+        <text x="227" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B1-L</text>
+        <text x="227" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">1,000 × 920 mm</text>
+        <rect x="343" y="68" width="194" height="80" fill="#ffffff" stroke="#10202e" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="440" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B2-L</text>
+        <text x="440" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">Over-axle mid-bay</text>
+        <rect x="556" y="68" width="194" height="80" fill="#e6f0fa" stroke="#1d5d9b" stroke-width="2"/>
+        <text x="653" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B3-L</text>
+        <text x="653" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">1,000 × 920 mm</text>
+        <!-- Right Bays -->
+        <rect x="130" y="192" width="194" height="80" fill="#ffffff" stroke="#10202e" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="227" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B1-R</text>
+        <text x="227" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">1,000 × 920 mm</text>
+        <rect x="343" y="192" width="194" height="80" fill="#fceceb" stroke="#a63428" stroke-width="2"/>
+        <text x="440" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B2-R</text>
+        <text x="440" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">Over-axle mid-bay</text>
+        <rect x="556" y="192" width="194" height="80" fill="#ffffff" stroke="#10202e" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="653" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#10202e">B3-R</text>
+        <text x="653" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">1,000 × 920 mm</text>
+        <!-- Dimension lines -->
+        <line x1="110" y1="32" x2="770" y2="32" stroke="#10202e" stroke-width="1.5"/>
+        <line x1="110" y1="24" x2="110" y2="48" stroke="#10202e" stroke-width="1.2"/>
+        <line x1="770" y1="24" x2="770" y2="48" stroke="#10202e" stroke-width="1.2"/>
+        <text x="440" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#10202e">3,300 mm TOTAL DECK LENGTH (3 × 1,070 mm bay-slice pitch)</text>
+        <line x1="802" y1="55" x2="802" y2="285" stroke="#10202e" stroke-width="1.5"/>
+        <line x1="785" y1="55" x2="812" y2="55" stroke="#10202e" stroke-width="1.2"/>
+        <line x1="785" y1="285" x2="812" y2="285" stroke="#10202e" stroke-width="1.2"/>
+        <text x="845" y="170" text-anchor="middle" transform="rotate(90 845 170)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#10202e">2,160 mm WIDTH</text>
+        <text x="60" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#10202e">CAB ←</text>
+        <text x="440" y="318" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#435666">Bottom-center optical fiducial &amp; ZIF keep-alive datum: (500, 460, 0) mm  |  1U vertical slot pitch = 50 mm  |  24 mm hardened shear pins</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <div class="card">
+      <div class="card-meta">Layer-0 Adapter Classes</div>
+      <h3>Multi-OEM Chassis Rail Compatibility</h3>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Class</th><th>Rail Width</th><th>Target Platforms</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">CA-750</td><td>690–760 mm</td><td>Light urban / narrow 4×2 &amp; AWD (narrow N-Series, Canter, Daily)</td></tr>
+            <tr><td class="mono">CA-850</td><td>835–865 mm</td><td>REF-PLT-01 NQS 80-175 4×4, F/FX/FY, Hino 500, Fighter (5 mm shim)</td></tr>
+            <tr><td class="mono">CA-900</td><td>866–920 mm</td><td>Heavy European / off-highway 6×6 &amp; 8×8 vocational straight-rails</td></tr>
+            <tr><td class="mono">CA-ISO</td><td>ISO 668</td><td>Straight-rail intermodal, container-deck &amp; defence platforms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-meta">Layer-2 Safety &amp; Electrical</div>
+      <h3>48 V DC ELV Backplane &amp; Interlocks</h3>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead><tr><th>Parameter</th><th>Specification</th></tr></thead>
+          <tbody>
+            <tr><td>Primary Bus</td><td class="mono">51.2 V nom (44–58 V DC, &lt;60 V ELV)</td></tr>
+            <tr><td>Fault Interruption</td><td class="mono">&gt;20 kA AIC + capacitive pre-charge</td></tr>
+            <tr><td>Clamping Stroke</td><td class="mono">25 mm active over-center cam-clamp</td></tr>
+            <tr><td>Cold-Switch Pilot</td><td class="mono">Make-last / break-first (&le;2 ms disconnect)</td></tr>
+            <tr><td>Safety Loop</td><td class="mono">Dual-channel ISO 13849-1 PL d</td></tr>
+            <tr><td>Regulatory Mapping</td><td>NHVR VSB6 (incl. Code R1) &amp; Aug 2026 HVNL</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+    <a class="btn btn-dark" href="docs/rack-system-specification.html">Read Complete Rack System Specification →</a>
+    <a class="btn btn-outline" href="onboarding.html">SME / OEM Onboarding &amp; Gate 4 SHACL →</a>
+    <a class="btn btn-outline" href="assets/cad/transport-cassettes.hmc" download>Download Sealed HMC Package (59 KB)</a>
+  </div>
+</section>
+
+<section class="section" id="bay-configurator">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Interactive 3×2 Modular Bay Configurator</h2>
+        <p>Click any bay slot (<span class="mono">B1-L</span> to <span class="mono">B3-R</span>) to assign a certified cartridge SKU. Computes live dry/wet mass, 48 V DC electrical draw, longitudinal/lateral centre-of-gravity offset, and W3C WoT JSON-LD / N3 manifest.</p>
+      </div>
+      <div class="chip-row" style="margin:0;">
+        <button type="button" class="btn btn-outline btn-sm" data-preset="resilience">Disaster Resilience</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="outreach">Remote Health</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="council">Council Works</button>
+      </div>
+    </div>
+
+    <div class="configurator-grid">
+      <div>
+        <div class="rack-diagram">
+          <div class="rack-header">
+            <span>CAB ← FORWARD (-X)</span>
+            <span>REF-PLT-01 · 3,300 × 2,160 mm</span>
+            <span>AFT (+X) →</span>
+          </div>
+          <div id="cfg-rack-grid" class="rack-rows"></div>
+        </div>
+        <div class="stat-grid" style="margin-top:0.9rem;">
+          <div class="stat-tile"><div class="k">Bays Filled</div><div class="v" id="cfg-filled">—</div></div>
+          <div class="stat-tile"><div class="k">Dry Mass</div><div class="v" id="cfg-dry">—</div></div>
+          <div class="stat-tile"><div class="k">Wet Max Mass</div><div class="v" id="cfg-wet">—</div></div>
+          <div class="stat-tile"><div class="k">48 V DC Load</div><div class="v" id="cfg-power">—</div></div>
+          <div class="stat-tile" style="grid-column:span 2;"><div class="k">Payload CG Offset <span id="cfg-balance-badge" class="badge badge-green" style="margin-left:0.4rem;">—</span></div><div class="v" id="cfg-cg">—</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="field-label" for="cfg-sku-select">Assign cartridge to bay <span id="cfg-selected-bay" class="badge badge-amber">B1-L</span></label>
+        <select id="cfg-sku-select"></select>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.9rem;gap:0.5rem;flex-wrap:wrap;">
+          <div class="chip-row" style="margin:0;">
+            <button type="button" class="tab-btn is-active" data-manifest-mode="jsonld">JSON-LD WoT</button>
+            <button type="button" class="tab-btn" data-manifest-mode="n3">N3 Graph</button>
+          </div>
+          <button type="button" id="cfg-copy-btn" class="btn btn-outline btn-sm">Copy manifest</button>
+        </div>
+        <pre id="cfg-manifest" style="max-height:265px;overflow:auto;"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Modular Rack &amp; Cartridge Ecosystem</h3>
+          <p>OEM-agnostic 1,000 × 920 mm mechanical Interface Control Document (ICD), unified floating 48 V DC ELV backplane, PLINTH-STD-1X1 onboarding kit, and QualiaDB <code class="inline">.q42</code> provenance architecture.</p>
+          <p style="margin-top:0.5rem;">Consistent with UDHR Article 27(2) and ICESCR Article 15(1)(a)–(c) moral and material interests of the author. Natural persons, volunteer rural fire / SES brigades, Landcare/Coastcare, and TAFE/university cohorts participate under Tier M0 Commons ($0 royalty).</p>
+        </div>
+        <div>
+          <h3>Portal Sections</h3>
+          <ul>
+            <li><a href="architecture.html">5-Layer Rack Architecture &amp; CAD</a></li>
+            <li><a href="media.html">Illustrated Deck (15 Slides) &amp; Videos</a></li>
+            <li><a href="onboarding.html">PLINTH-STD-1X1 &amp; Gate 4 SHACL</a></li>
+            <li><a href="economics.html">Business Case &amp; NPV Valuation</a></li>
+            <li><a href="sdg-impact.html">UN SDG Flywheel &amp; Blended Finance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data &amp; Source</h3>
+          <ul>
+            <li><a href="models.html">Excel Financial Models (3 workbooks)</a></li>
+            <li><a href="documents.html">Full Specification Library (6 docs)</a></li>
+            <li><a href="qualia-lab.html">Live QualiaDB &amp; VibeScript Lab</a></li>
+            <li><a href="https://github.com/mediaprophet/transport-cassettes" rel="noopener">GitHub Repository ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Dual Licence: <a href="LICENSE">CC BY-NC-ND 4.0 (QualiaDB verbatim)</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a> (Transport Cassettes hardware/ICD only — excludes QualiaDB/Webizen/VibeScript) · <a href="manifest.q42.yaml">manifest.q42.yaml</a></span>
+        <span>Built with QualiaDB (.q42 / WASM), VibeScript (WASM) &amp; Webizen AI Synth (.10d v2)</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="js/app.js"></script><script type="module" src="js/configurator.js"></script>
+</body>
+</html>

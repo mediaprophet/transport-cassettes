@@ -1,0 +1,422 @@
+@prefix crg: <https://ns.webcivics.net/modular-rack/cartridge#> .
+@prefix rck: <https://ns.webcivics.net/modular-rack/rack#> .
+@prefix q42: <https://ns.webcivics.net/qualiadb/q42#> .
+@prefix sdg: <https://ns.webcivics.net/modular-rack/sdg#> .
+@prefix econ: <https://ns.webcivics.net/modular-rack/economics#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ==============================================================================
+# Universal Modular Rear-Tray Rack, Utility Backplane & Cartridge Ecosystem
+# Canonical QualiaDB Knowledge Graph (.n3 -> .q42)
+# Copyright (c) 2026 Timothy Charles Holborn | CC BY-NC-ND 4.0 + Tier M0 Commons
+# ==============================================================================
+
+rck:ModularRackStandard a rck:InterfaceControlStandard ;
+    rdfs:label "Universal Modular Rear-Tray Rack & 48 V DC Backplane ICD" ;
+    rck:copyrightHolder "Timothy Charles Holborn" ;
+    rck:licenseSpdx "CC-BY-NC-ND-4.0" ;
+    rck:commercialLicenseBasis "NPV / Stage-Gate rNPV (LICENSE-COMMERCIAL.md)" ;
+    rck:excludedBackgroundIp "QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet, Hypermedia-Production, .q42/.10d/.hmc engines and bundled WASM runtimes — separately governed and NOT included in Transport Cassettes NPV / commercial licensing or buyout" ;
+    rck:commonsExemptionTier "Tier-M0" ;
+    rck:footprintLengthMm 1000 ;
+    rck:footprintWidthMm 920 ;
+    rck:rackUnitPitchMm 50 ;
+    rck:gridLayout "3x2" ;
+    rck:bayCount 6 ;
+    rck:baySlicePitchMm 1070 ;
+    rck:spineWidthMm 220 ;
+    rck:busVoltageNominalVdc 51.2 ;
+    rck:busVoltageMinVdc 44.0 ;
+    rck:busVoltageMaxVdc 58.0 ;
+    rck:busSafetyClass "ELV-Under-60V-DC" ;
+    rck:camClampStrokeMm 25 ;
+    rck:shearPinDiameterMm 24 ;
+    rck:safetyChainStandard "ISO 13849-1 PL d" ;
+    rck:coldSwitchDisconnectMs 2 ;
+    rck:batteryFaultInterruptKa 20 ;
+    rck:datumZifBottomCenter "500,460,0" ;
+    rck:provenanceStore ".q42/NQuin48" .
+
+# Five-Layer Mechanical & Electrical Stack
+rck:Layer0 a rck:ArchitectureLayer ;
+    rdfs:label "Layer 0 — Multi-OEM Chassis Adapter Brackets" ;
+    rck:layerIndex 0 ;
+    rck:adapterClasses "CA-750, CA-850, CA-900, CA-ISO" ;
+    rck:description "Bolt-on web-shear adapter brackets abstracting light, medium, heavy, and ISO straight-rail cab-chassis platforms." .
+
+rck:Layer1 a rck:ArchitectureLayer ;
+    rdfs:label "Layer 1 — Chassis-Isolated Subframe & Tray Deck" ;
+    rck:layerIndex 1 ;
+    rck:baySlicePitchMm 1070 ;
+    rck:description "Repeatable 1-bay longitudinal structural slices with elastomer torsional flex mounts isolating road articulation from the rack cage." .
+
+rck:Layer2 a rck:ArchitectureLayer ;
+    rdfs:label "Layer 2 — Central Service Spine (48 V DC Utility Bus)" ;
+    rck:layerIndex 2 ;
+    rck:spineWidthMm 220 ;
+    rck:couplerTiers "TierU1_DryPowerData, TierU2_SanitaryThermalWet, TierU3_HighFlowProcess" ;
+    rck:description "Unified floating 48 V DC ELV backplane (44-58 V DC), dual-channel ISO 13849-1 PL d safety loop, 25 mm active over-center cam-clamp stroke, and IOT-RCK-CORD sentinel." .
+
+rck:Layer3 a rck:ArchitectureLayer ;
+    rdfs:label "Layer 3 — Modular Rack Cage (6 Standardized Bays)" ;
+    rck:layerIndex 3 ;
+    rck:bayIdentifiers "B1-L, B1-R, B2-L, B2-R, B3-L, B3-R" ;
+    rck:description "Three-longitudinal by two-transverse bay grid accepting 1x1, 2x1, and multi-bay spanning cartridges built on PLINTH-STD-1X1." .
+
+rck:Layer4 a rck:ArchitectureLayer ;
+    rdfs:label "Layer 4 — Active Crown, Roofing & Gantry Systems" ;
+    rck:layerIndex 4 ;
+    rck:optionalSystems "ROF-SOL-01, ROF-SPR-01, CRN-GAP-01, CRN-GNT-01, IND-CRN-01, CYC-GAT-AFT" ;
+    rck:description "Modular top-crown twist-lock utility bus supporting gullwing solar/shade arrays, ember-deluge spray manifolds, and crane/gantry deployment without blocking vertical drops." .
+
+# Layer-0 Chassis Rail Classes
+rck:CA-750 a rck:ChassisAdapterClass ;
+    rdfs:label "CA-750 Narrow Light (690-760 mm rails)" ;
+    rck:railMinMm 690 ;
+    rck:railMaxMm 760 .
+
+rck:CA-850 a rck:ChassisAdapterClass ;
+    rdfs:label "CA-850 Medium & 4x4 Standard (835-865 mm rails)" ;
+    rck:railMinMm 835 ;
+    rck:railMaxMm 865 .
+
+rck:CA-900 a rck:ChassisAdapterClass ;
+    rdfs:label "CA-900 Heavy European / Off-Highway (866-920 mm rails)" ;
+    rck:railMinMm 866 ;
+    rck:railMaxMm 920 .
+
+rck:CA-ISO a rck:ChassisAdapterClass ;
+    rdfs:label "CA-ISO Straight-Rail Intermodal & Defence" ;
+    rck:adapterStandard "ISO-668" .
+
+# Reference Chassis Baseline
+rck:REF-PLT-01 a rck:ReferenceChassisProfile ;
+    rdfs:label "Isuzu NQS 80-175 4x4 Crew (Reference Profile)" ;
+    rck:gvmTonnes 8.0 ;
+    rck:driveConfig "4x4 Crew" ;
+    rck:adapterClass rck:CA-850 ;
+    rck:regulatoryFramework "NHVR VSB6 & August 2026 HVNL" ;
+    rck:vehiclePassThroughAud 135000 ;
+    rck:rackSpineAspAud 48000 ;
+    rck:sentinelMarginAud 1650 .
+
+# Reference Base Plinth & Edge Controller
+crg:PLINTH-STD-1X1 a crg:BasePlinth ;
+    rdfs:label "Reference Base Plinth 1x1 (2U Marine Alloy / 316L SS)" ;
+    crg:lengthMm 1000 ;
+    crg:widthMm 920 ;
+    crg:heightMm 100 ;
+    crg:heightRackUnits 2 ;
+    crg:inspectionJig "JIG-PLN-1X1" ;
+    crg:materials "5083-H116 / 6061-T6 marine alloy or 316L stainless steel" ;
+    crg:weldingStandard "AS/NZS 1665 Cat B/A or AS/NZS 1554.1 SP" ;
+    crg:shearPinDiameterMm 24 ;
+    crg:breakAwayStudKn "1.5-3.0" ;
+    crg:edgeController crg:IOT-CRG-NODE ;
+    crg:nreReductionFromAud 1500000 ;
+    crg:nreReductionToAud 25000 .
+
+crg:IOT-CRG-NODE a crg:EdgeController ;
+    rdfs:label "Universal Cartridge WoT Edge Controller & PQ Secure Element" ;
+    crg:firmware "Bare-metal Rust (#![no_std])" ;
+    crg:busInterface "Dual CAN-FD + 10BASE-T1S PHY" ;
+    crg:wirelessInterface "BLE 5.4 / Wi-Fi HaLow / NFC Type-5" ;
+    crg:algorithmSuite "ML-DSA-65+secp256k1" ;
+    crg:storageFormat ".q42 SuperBlocks (FRAM H1/H2/H3)" ;
+    crg:quinSizeBytes 48 .
+
+# 6 Cartridge Functional Families (Base Case Mix = 100%)
+crg:FamilyCampgroundCDS a crg:CartridgeFamily ;
+    rdfs:label "Campground, Septic & Brigade CDS Pods" ;
+    crg:codePrefixes "CMP-*, TNK-WST-*" ;
+    crg:baseMixPct 24.0 ;
+    crg:primarySector "Parks & Community" .
+
+crg:FamilyColdChainIntermodal a crg:CartridgeFamily ;
+    rdfs:label "Cold-Chain & Air/Sea Intermodal" ;
+    crg:codePrefixes "CLD-*, INT-*" ;
+    crg:baseMixPct 22.0 ;
+    crg:primarySector "Horticulture & Logistics" .
+
+crg:FamilyUtilityPlinths a crg:CartridgeFamily ;
+    rdfs:label "Baffled Water, Fuel & 48V Power Plinths" ;
+    crg:codePrefixes "TNK-*, PWR-*" ;
+    crg:baseMixPct 20.0 ;
+    crg:primarySector "Utilities & Multi-Sector" .
+
+crg:FamilyEmergencyForestry a crg:CartridgeFamily ;
+    rdfs:label "Bushfire, SES Flood & Forestry" ;
+    crg:codePrefixes "FIR-*, FOR-*, MAR-FLD" ;
+    crg:baseMixPct 14.0 ;
+    crg:primarySector "Emergency & Forestry" .
+
+crg:FamilyCivilGridMining a crg:CartridgeFamily ;
+    rdfs:label "Municipal Civil, Grid, Mining & Trades" ;
+    crg:codePrefixes "RD-*, PIP-*, GRD-*, MIN-*, WRK-*" ;
+    crg:baseMixPct 12.0 ;
+    crg:primarySector "Councils & Infrastructure" .
+
+crg:FamilyClinicalEdge a crg:CartridgeFamily ;
+    rdfs:label "Clinical, Dental, Volatile & Edge Compute" ;
+    crg:codePrefixes "MED-*, VOL-*, COM-*, CIV-*" ;
+    crg:baseMixPct 8.0 ;
+    crg:primarySector "Health & Specialist" .
+
+# Concrete Certified Cartridge Instances (including exact §5.1 Onboarding Kit example)
+crg:SDG-WTR-ATM a crg:Cartridge ;
+    rdfs:label "Solar & 48V Atmospheric Water Generation Pod" ;
+    crg:skuDesignator "SDG-WTR-ATM" ;
+    crg:family crg:FamilyUtilityPlinths ;
+    crg:mobilityWeightClass "MOB-W2" ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:dryMassKg 215.0 ;
+    crg:wetMaxMassKg 560.0 ;
+    crg:heightRackUnits 20 ;
+    crg:environmentalClass "ClassB" ;
+    crg:powerDrawWatts 1800 ;
+    crg:usesAdhesiveFreeSealChannel true ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:hostsOfflineServiceManualManifest true ;
+    crg:sdgGoal "SDG-6 Clean Water & Sanitation" .
+
+crg:FIR-PMP-01 a crg:Cartridge ;
+    rdfs:label "48V Rapid-Attack Bushfire Pump & Foam Pod" ;
+    crg:skuDesignator "FIR-PMP-01" ;
+    crg:family crg:FamilyEmergencyForestry ;
+    crg:mobilityWeightClass "MOB-W2" ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:dryMassKg 260.0 ;
+    crg:wetMaxMassKg 820.0 ;
+    crg:heightRackUnits 18 ;
+    crg:environmentalClass "ClassA" ;
+    crg:powerDrawWatts 2400 ;
+    crg:usesAdhesiveFreeSealChannel true ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:hostsOfflineServiceManualManifest true ;
+    crg:sdgGoal "SDG-13 Climate Action" .
+
+crg:CLD-HRT-01 a crg:Cartridge ;
+    rdfs:label "Point-of-Harvest Cold-Chain Reefer Pod" ;
+    crg:skuDesignator "CLD-HRT-01" ;
+    crg:family crg:FamilyColdChainIntermodal ;
+    crg:mobilityWeightClass "MOB-W2" ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:heightRackUnits 22 ;
+    crg:environmentalClass "ClassB" ;
+    crg:powerDrawWatts 1200 ;
+    crg:usesAdhesiveFreeSealChannel true ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:hostsOfflineServiceManualManifest true ;
+    crg:sdgGoal "SDG-2 Zero Hunger" .
+
+crg:CMP-CDS-STN a crg:Cartridge ;
+    rdfs:label "Brigade 10c CDS Collection & Recycling Station Pod" ;
+    crg:skuDesignator "CMP-CDS-STN" ;
+    crg:family crg:FamilyCampgroundCDS ;
+    crg:mobilityWeightClass "MOB-W1" ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:dryMassKg 185.0 ;
+    crg:wetMaxMassKg 420.0 ;
+    crg:heightRackUnits 18 ;
+    crg:environmentalClass "ClassB" ;
+    crg:powerDrawWatts 450 ;
+    crg:usesAdhesiveFreeSealChannel true ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:hostsOfflineServiceManualManifest true ;
+    crg:sdgGoal "SDG-12 Responsible Consumption" .
+
+crg:PWR-BAT-01 a crg:Cartridge ;
+    rdfs:label "16S LiFePO4 48V Micro-Grid Battery Plinth" ;
+    crg:skuDesignator "PWR-BAT-01" ;
+    crg:family crg:FamilyUtilityPlinths ;
+    crg:mobilityWeightClass "MOB-W2" ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:dryMassKg 240.0 ;
+    crg:wetMaxMassKg 240.0 ;
+    crg:heightRackUnits 10 ;
+    crg:environmentalClass "ClassA" ;
+    crg:powerDrawWatts 0 ;
+    crg:usesAdhesiveFreeSealChannel true ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:hostsOfflineServiceManualManifest true ;
+    crg:sdgGoal "SDG-7 Affordable & Clean Energy" .
+
+crg:MED-POD-01 a crg:Cartridge ;
+    rdfs:label "Mobile Outreach Clinical & Cold-Vaccine Pod" ;
+    crg:skuDesignator "MED-POD-01" ;
+    crg:family crg:FamilyClinicalEdge ;
+    crg:mobilityWeightClass "MOB-W2" ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:heightRackUnits 24 ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:powerDrawWatts 1500 ;
+    crg:usesAdhesiveFreeSealChannel true ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:hostsOfflineServiceManualManifest true ;
+    crg:sdgGoal "SDG-3 Good Health & Well-being" .
+
+crg:WRK-TLS-01 a crg:Cartridge ;
+    rdfs:label "Municipal Civil Workshop & 48V Power-Tool Bay" ;
+    crg:skuDesignator "WRK-TLS-01" ;
+    crg:family crg:FamilyCivilGridMining ;
+    crg:mobilityWeightClass "MOB-W1" ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:heightRackUnits 16 ;
+    crg:environmentalClass "ClassB" ;
+    crg:powerDrawWatts 900 ;
+    crg:usesAdhesiveFreeSealChannel true ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:hostsOfflineServiceManualManifest true ;
+    crg:sdgGoal "SDG-9 Industry & Infrastructure" .
+
+crg:SDG-COM-MSH a crg:Cartridge ;
+    rdfs:label "Open-RAN & Wi-Fi HaLow Disaster Comms Mesh Pod" ;
+    crg:skuDesignator "SDG-COM-MSH" ;
+    crg:family crg:FamilyClinicalEdge ;
+    crg:mobilityWeightClass "MOB-W1" ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:dryMassKg 160.0 ;
+    crg:wetMaxMassKg 160.0 ;
+    crg:heightRackUnits 14 ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:powerDrawWatts 650 ;
+    crg:usesAdhesiveFreeSealChannel true ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:hostsOfflineServiceManualManifest true ;
+    crg:sdgGoal "SDG-9 Industry & Infrastructure" .
+
+# Four-Tier Manufacturer Onboarding Architecture
+sdg:TierM0 a sdg:ManufacturerTier ;
+    rdfs:label "Tier M0 — Community Commons, Volunteer Brigades & Natural Persons" ;
+    sdg:royaltyPct 0.0 ;
+    sdg:licenseBasis "CC BY-NC-ND 4.0 + Zero-Royalty Commons Exemption (ICESCR Art. 15)" ;
+    sdg:baseCommonsSharePct 15.0 ;
+    sdg:sdgCommonsSharePct 20.0 .
+
+sdg:TierM1 a sdg:ManufacturerTier ;
+    rdfs:label "Tier M1 — Regional SME & First Nations Certified Fabricators" ;
+    sdg:royaltyPct 2.0 ;
+    sdg:licenseBasis "Flat Onboarding Kit + ~2.0% Commercial Royalty" .
+
+sdg:TierM2 a sdg:ManufacturerTier ;
+    rdfs:label "Tier M2 — Domain-Specialist Equipment OEMs" ;
+    sdg:royaltyPct 2.75 ;
+    sdg:licenseBasis "Turnkey Cartridges, ~2.5%-3.0% ICD Royalty" .
+
+sdg:TierM3 a sdg:ManufacturerTier ;
+    rdfs:label "Tier M3 — Commercial Cab-Chassis OEMs & Heavy Body Builders" ;
+    sdg:royaltyPct 3.5 ;
+    sdg:licenseBasis "Rack/Spine Integration, ~3.0%-4.0% Royalty" .
+
+# Four-Gate Bench Certification Protocol
+crg:Gate1 a crg:CertificationGate ;
+    rdfs:label "Gate 1 — Mechanical Jig & Mass/CG Audit (JIG-PLN-1X1)" ;
+    crg:gateIndex 1 ;
+    crg:criteria "4-pin 24 mm seating, 25 mm cam-clamp draw-in, |CG_offset| <= 40 mm for AIR-HEL-*, 1.5-3.0 kN break-away studs." .
+
+crg:Gate2 a crg:CertificationGate ;
+    rdfs:label "Gate 2 — 48 V DC Electrical Isolation, Pre-Charge & Cold-Switch Test" ;
+    crg:gateIndex 2 ;
+    crg:criteria "500 V DC insulation > 5.0 MOhm dry (> 1.0 MOhm damp), PE bond < 0.1 Ohm, <= 2 ms pilot cold-switch disconnect." .
+
+crg:Gate3 a crg:CertificationGate ;
+    rdfs:label "Gate 3 — Built-In WoT Probity-by-Physics Self-Test" ;
+    crg:gateIndex 3 ;
+    crg:criteria "runSealIntegrityCheck <= 15 Pa/min, 6 bar water / 10 bar air 15-min hold < 0.5% loss, zero drip in 5 mL drain." .
+
+crg:Gate4 a crg:CertificationGate ;
+    rdfs:label "Gate 4 — QualiaDB verify-graph & SHACL / N3Logic Sentinel Validation" ;
+    crg:gateIndex 4 ;
+    crg:criteria "Strict RDFC verification, enforcesProprietaryPartsPairingDrm == false, complete SubsystemWarrantyDomain bindings." .
+
+# Empirical Australian Macro & Fleet Benchmarks (2025-2026)
+econ:AUFleetBaseline a econ:MacroBaseline ;
+    rdfs:label "Australian Empirical Fleet Baseline (2025-2026)" ;
+    econ:totalRegisteredVehicles 22770000 ;
+    econ:lightRigidTrucks 258000 ;
+    econ:heavyRigidTrucks 397000 ;
+    econ:totalRigidTrucks 655000 ;
+    econ:newHeavyVehiclesPerYr 48617 ;
+    econ:addressableNewRigidPerYr 30500 ;
+    econ:isuzuAnnualSales2025 12420 ;
+    econ:localGovCouncils 537 ;
+    econ:nationalParks 715 ;
+    econ:protectedReserves 14575 ;
+    econ:fireIncidentsPerYr 472361 ;
+    econ:sesIncidentsPerYr 101662 ;
+    econ:annualDisasterCostAud 38000000000 ;
+    econ:annualHorticultureLossAud 2500000000 ;
+    econ:annualCdsContainers 7800000000 .
+
+# Commercial Scenarios & Break-Even Benchmarks
+econ:BaseCase10Yr a econ:ScenarioModel ;
+    rdfs:label "Vocational Base Case (10-Year)" ;
+    econ:auSamTrucks 64686 ;
+    econ:auSamGmvAud 28138410000 ;
+    econ:equippedTrucks 16400 ;
+    econ:cassettesDeployed 295200 ;
+    econ:ecosystemGmvAud 7204992000 ;
+    econ:ipStewardRev10YrAud 427123384 ;
+    econ:npvAt10PctWaccAud 109945073 ;
+    econ:postTaxIrrPct 112.2 ;
+    econ:discountedPaybackYrs 2.10 ;
+    econ:avgPodsPerTruck 18.0 ;
+    econ:blendedRackAspAud 48000 ;
+    econ:blendedCartridgeAspAud 21500 .
+
+econ:SDGExpansion10Yr a econ:ScenarioModel ;
+    rdfs:label "UN SDG Open-Manufacturer Expansion (10-Year)" ;
+    econ:equippedTrucks 26400 ;
+    econ:cassettesDeployed 603625 ;
+    econ:accreditedBuilders 188 ;
+    econ:ecosystemGmvAud 14357841500 ;
+    econ:ipStewardRev10YrAud 781150215 ;
+    econ:npvAt10PctWaccAud 230264861 ;
+    econ:postTaxIrrPct 149.6 ;
+    econ:discountedPaybackYrs 1.54 ;
+    econ:cassetteUpliftPct 104.5 ;
+    econ:greeniumSpreadBps 45 .
+
+econ:TrackBPilotBreakEven a econ:BreakEvenThreshold ;
+    rdfs:label "Track B Turnkey Co-Manufacturing JV (Recommended)" ;
+    econ:grossCapitalAud 4300000 ;
+    econ:rdtiOffsetRatePct 43.5 ;
+    econ:crcpGrantOptionAud 750000 ;
+    econ:pilotOverhead18MoAud 780000 ;
+    econ:be6PodTrucksAfterRdti 69 ;
+    econ:be10PodTrucksAfterRdti 47 ;
+    econ:be15PodTrucksAfterRdti 34 ;
+    econ:be18PodTrucksAfterRdti 29 ;
+    econ:be10PodTrackAGrossTrucks 209 .
+
+# Reconciled 2027-2036 Commercial Licensing NPV & Stage-Gate rNPV Basis
+econ:Day0IdeaRNPV a econ:ValuationBasis ;
+    rdfs:label "Day-0 Pre-Prototype Idea rNPV & Stage-Gate Valuation Basis (10% WACC)" ;
+    econ:cumulativeLaunchProbPct 26.81 ;
+    econ:gate0PassProbPct 75.0 ;
+    econ:gate1PassProbPct 65.0 ;
+    econ:gate2PassProbPct 55.0 ;
+    econ:expectedStagedRdPvAud 1684470 ;
+    econ:unstagedRdPvAud 2372684 ;
+    econ:day0RnpvAud 25551771 ;
+    econ:postGate0RnpvAud 34535695 ;
+    econ:postGate1RnpvAud 55660863 ;
+    econ:postGate2NpvAud 101201570 ;
+    econ:baseCase10YrOperatingNpvAud 108983775 ;
+    econ:conservative10YrOperatingNpvAud 44593313 ;
+    econ:sdgExpansion10YrOperatingNpvAud 215517865 ;
+    econ:baseCaseEnterpriseNpvWithTvAud 381690000 ;
+    econ:conservativeEnterpriseNpvWithTvAud 150780000 ;
+    econ:sdgEnterpriseNpvWithTvAud 805250000 ;
+    econ:venture30PctWaccBase10YrNpvAud 33694318 ;
+    econ:terminalGrowthPct 2.5 ;
+    rck:excludedBackgroundIp "QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet, Hypermedia-Production, .q42/.10d/.hmc engines and bundled WASM runtimes — separately governed and NOT included in Transport Cassettes NPV / commercial licensing or buyout" .
+

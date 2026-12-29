@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QualiaDB Lab · Modular Rack &amp; Cartridge Ecosystem</title>
+  <meta name="description" content="OEM-Agnostic Universal Modular Rear-Tray Rack, 48 V DC Utility Backplane &amp; Cartridge Ecosystem — QualiaDB (.q42), Synth (.10d) &amp; Interactive Specification Portal">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">3×2</span>
+        <span>Modular Rack &amp; Cartridge<span class="brand-sub">OEM-Agnostic 48 V DC ICD · QualiaDB .q42</span></span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a><a href="brief.html">2-Min Brief</a><a href="media.html">Slides &amp; Videos</a><a href="architecture.html">How It Works</a><a href="economics.html">Economics &amp; BCR</a><a href="documents.html">Documents</a><a href="qualia-lab.html" class="is-active">QualiaDB Lab</a>
+      </nav>
+    </div>
+  </header>
+  <div class="status-strip">
+    <div class="status-inner">
+      <span><strong>Copyright © 2026 Timothy Charles Holborn</strong> · <a href="LICENSE">CC BY-NC-ND 4.0</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a></span>
+      <a href="qualia-lab.html" id="vault-status-pill" class="vault-pill" aria-live="polite"><span class="dot" aria-hidden="true"></span>Loading .q42 vault…</a>
+    </div>
+  </div>
+  <main id="main-content" tabindex="-1">
+    
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow">Client-Side Static WASM · Zero Backend Required</p>
+    <h1>QualiaDB (.q42) &amp; VibeScript Interactive Lab</h1>
+    <p>Live verification directly in your browser using <code class="inline">qualia_webcivics_bg.wasm</code>, <code class="inline">vibe_wasm_bg.wasm</code>, and <code class="inline">vfs.js</code> reading the sealed <code class="inline">data/transport-cassettes.q42</code> v4 vault (364 NQuin48 triples, 447 lexicon terms).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="callout" style="margin-bottom:1.25rem;">
+      <strong>Separate Platform IP Notice:</strong> The <strong>QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet, Hypermedia-Production, and QAP Compiler</strong> engines, the <code class="inline">.q42</code>/<code class="inline">.10d</code>/<code class="inline">.hmc</code>/<code class="inline">.qap</code>/<code class="inline">.qar</code> architectures, and the bundled WASM/JS runtimes powering this lab (<code class="inline">site/pkg/webcivics/</code>, <code class="inline">site/pkg/vibe/</code>, <code class="inline">site/js/vendor/</code>) are <strong>explicitly excluded</strong> from any Transport Cassettes NPV / commercial licensing or buyout scope. They remain separately owned by Timothy Charles Holborn under independent <code class="inline">CC BY-NC-ND 4.0</code> licences and require separate written commercial agreements. See <a href="LICENSE-COMMERCIAL.md">LICENSE-COMMERCIAL.md</a>.
+    </div>
+    <div class="lab-panel">
+      <div class="section-head" style="margin-bottom:0.8rem;">
+        <div>
+          <h2 style="font-size:1.25rem;">1. Sealed .q42 Vault Telemetry &amp; Cryptographic Digests</h2>
+          <p>Decoded client-side via <code class="inline">vfs.js</code> (<code class="inline">parseQ42Header</code> + <code class="inline">flattenUnifiedVolumeQuins</code>) and hashed in WASM (<code class="inline">crypto_blake3</code>, <code class="inline">crypto_sha256</code>).</p>
+        </div>
+      </div>
+      <div id="vault-stats" class="stat-grid">
+        <div class="stat-tile"><div class="k">Status</div><div class="v">Loading .q42…</div></div>
+      </div>
+      <div style="margin-top:0.85rem;">
+        <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--muted);">Sample Packed 48-Byte NQuin Records (<code class="inline">sample_packed_quins_wasm</code>)</div>
+        <pre id="q-quin-sample" style="margin-top:0.3rem;">Loading…</pre>
+      </div>
+    </div>
+
+    <div class="lab-panel">
+      <div class="section-head" style="margin-bottom:0.8rem;">
+        <div>
+          <h2 style="font-size:1.25rem;">2. QualiaDB Webizen VM Query Runner</h2>
+          <p>Compiles your triple pattern via <code class="inline">compile_query_to_json</code> and executes <code class="inline">execute_ntriples_query</code> across all 364 packed 48-byte NQuins in browser memory, reporting exact VM cycles and lexicon lookups.</p>
+        </div>
+      </div>
+      <div class="chip-row" style="margin-top:0;">
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="crg:SDG-WTR-ATM ?p ?o">crg:SDG-WTR-ATM (15 hits)</button>
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="rck:ModularRackStandard ?p ?o">rck:ModularRackStandard</button>
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="econ:Day0IdeaRNPV ?p ?o">econ:Day0IdeaRNPV</button>
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="econ:BaseCase10Yr ?p ?o">econ:BaseCase10Yr</button>
+        <button type="button" class="btn btn-outline btn-sm" data-query-preset="sdg:TierM0 ?p ?o">sdg:TierM0</button>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <input type="text" id="q-input" value="crg:SDG-WTR-ATM ?p ?o" style="flex:1;min-width:220px;font-family:var(--font-mono);">
+        <button type="button" class="btn btn-dark" id="q-run-btn">Run Query</button>
+      </div>
+      <div id="q-output" style="margin-top:0.85rem;"></div>
+      <details style="margin-top:0.6rem;">
+        <summary style="cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--slate-soft);">Inspect compiled Webizen VM bytecode</summary>
+        <pre id="q-compile"></pre>
+      </details>
+    </div>
+
+    <div class="lab-panel">
+      <div class="section-head" style="margin-bottom:0.8rem;">
+        <div>
+          <h2 style="font-size:1.25rem;">3. Gate 4 Cartridge SHACL Validator</h2>
+          <p>Runs <code class="inline">validate_shacl_json_wasm</code> against the 7 Gate 4 certification constraints derived from <code class="inline">ontology/cartridge-shapes.ttl</code>.</p>
+        </div>
+        <span id="shacl-ttl-status" class="badge badge-blue">Compiling cartridge-shapes.ttl…</span>
+      </div>
+      <div class="chip-row" style="margin-top:0;">
+        <button type="button" class="btn btn-green btn-sm" data-shacl-preset="pass">PASS: SDG-WTR-ATM</button>
+        <button type="button" class="btn btn-outline btn-sm" data-shacl-preset="fail">FAIL: 5 Violations</button>
+        <button type="button" class="btn btn-dark btn-sm" id="shacl-run-btn">Validate</button>
+      </div>
+      <textarea id="shacl-input" class="code-input" spellcheck="false"></textarea>
+      <div id="shacl-output" style="margin-top:0.85rem;"></div>
+    </div>
+
+    <div class="lab-panel">
+      <div class="section-head" style="margin-bottom:0.8rem;">
+        <div>
+          <h2 style="font-size:1.25rem;">4. VibeScript <code class="inline">CompiledCell</code> Evaluator</h2>
+          <p>Checks, compiles to VBC1 bytecode, executes, and disassembles live rack &amp; financial formulas using <code class="inline">vibe_wasm_bg.wasm</code>.</p>
+        </div>
+      </div>
+      <div class="chip-row" style="margin-top:0;">
+        <button type="button" class="btn btn-outline btn-sm" data-vibe-preset="= 47 * 87196 - (4300000 - 1035300 + 780000)">Track B 47-truck surplus</button>
+        <button type="button" class="btn btn-outline btn-sm" data-vibe-preset="= 3 * 1070 + 90">Rack deck length (mm)</button>
+        <button type="button" class="btn btn-outline btn-sm" data-vibe-preset="= 16400 * 18">Base 10-yr cassettes</button>
+        <button type="button" class="btn btn-outline btn-sm" data-vibe-preset="= 26400 * 48000">SDG rack GMV (AUD)</button>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <input type="text" id="vibe-cell-input" value="= 47 * 87196 - (4300000 - 1035300 + 780000)" style="flex:1;min-width:240px;font-family:var(--font-mono);">
+        <button type="button" class="btn btn-dark" id="vibe-run-btn">Compile &amp; Run</button>
+      </div>
+      <div id="vibe-output" style="margin-top:0.75rem;font-size:0.95rem;"></div>
+      <pre id="vibe-disasm" style="margin-top:0.65rem;"></pre>
+    </div>
+
+    <div class="lab-panel">
+      <h2 style="font-size:1.25rem;margin-top:0;">5. Download Machine-Readable Artefacts</h2>
+      <div class="chip-row">
+        <a class="btn btn-dark btn-sm" href="data/transport-cassettes.q42" download>data/transport-cassettes.q42</a>
+        <a class="btn btn-outline btn-sm" href="ontology/transport-cassettes.n3" download>ontology/transport-cassettes.n3</a>
+        <a class="btn btn-outline btn-sm" href="ontology/cartridge-shapes.ttl" download>ontology/cartridge-shapes.ttl</a>
+        <a class="btn btn-outline btn-sm" href="manifest.q42.yaml" download>manifest.q42.yaml</a>
+        <a class="btn btn-outline btn-sm" href="assets/cad/modular-rack-3x2.10d" download>modular-rack-3x2.10d</a>
+        <a class="btn btn-outline btn-sm" href="assets/cad/plinth-std-1x1.10d" download>plinth-std-1x1.10d</a>
+        <a class="btn btn-outline btn-sm" href="data/site-manifest.json" download>data/site-manifest.json</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Modular Rack &amp; Cartridge Ecosystem</h3>
+          <p>OEM-agnostic 1,000 × 920 mm mechanical Interface Control Document (ICD), unified floating 48 V DC ELV backplane, PLINTH-STD-1X1 onboarding kit, and QualiaDB <code class="inline">.q42</code> provenance architecture.</p>
+          <p style="margin-top:0.5rem;">Consistent with UDHR Article 27(2) and ICESCR Article 15(1)(a)–(c) moral and material interests of the author. Natural persons, volunteer rural fire / SES brigades, Landcare/Coastcare, and TAFE/university cohorts participate under Tier M0 Commons ($0 royalty).</p>
+        </div>
+        <div>
+          <h3>Portal Sections</h3>
+          <ul>
+            <li><a href="architecture.html">5-Layer Rack Architecture &amp; CAD</a></li>
+            <li><a href="media.html">Illustrated Deck (15 Slides) &amp; Videos</a></li>
+            <li><a href="onboarding.html">PLINTH-STD-1X1 &amp; Gate 4 SHACL</a></li>
+            <li><a href="economics.html">Business Case &amp; NPV Valuation</a></li>
+            <li><a href="sdg-impact.html">UN SDG Flywheel &amp; Blended Finance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data &amp; Source</h3>
+          <ul>
+            <li><a href="models.html">Excel Financial Models (3 workbooks)</a></li>
+            <li><a href="documents.html">Full Specification Library (6 docs)</a></li>
+            <li><a href="qualia-lab.html">Live QualiaDB &amp; VibeScript Lab</a></li>
+            <li><a href="https://github.com/mediaprophet/transport-cassettes" rel="noopener">GitHub Repository ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Dual Licence: <a href="LICENSE">CC BY-NC-ND 4.0 (QualiaDB verbatim)</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a> (Transport Cassettes hardware/ICD only — excludes QualiaDB/Webizen/VibeScript) · <a href="manifest.q42.yaml">manifest.q42.yaml</a></span>
+        <span>Built with QualiaDB (.q42 / WASM), VibeScript (WASM) &amp; Webizen AI Synth (.10d v2)</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="js/app.js"></script><script type="module" src="js/qualia-lab.js"></script>
+</body>
+</html>

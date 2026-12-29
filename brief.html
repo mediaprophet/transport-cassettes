@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2-Min Parliamentary Brief · Modular Rack &amp; Cartridge Ecosystem</title>
+  <meta name="description" content="OEM-Agnostic Universal Modular Rear-Tray Rack, 48 V DC Utility Backplane &amp; Cartridge Ecosystem — QualiaDB (.q42), Synth (.10d) &amp; Interactive Specification Portal">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">3×2</span>
+        <span>Modular Rack &amp; Cartridge<span class="brand-sub">OEM-Agnostic 48 V DC ICD · QualiaDB .q42</span></span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a><a href="brief.html" class="is-active">2-Min Brief</a><a href="media.html">Slides &amp; Videos</a><a href="architecture.html">How It Works</a><a href="economics.html">Economics &amp; BCR</a><a href="documents.html">Documents</a><a href="qualia-lab.html">QualiaDB Lab</a>
+      </nav>
+    </div>
+  </header>
+  <div class="status-strip">
+    <div class="status-inner">
+      <span><strong>Copyright © 2026 Timothy Charles Holborn</strong> · <a href="LICENSE">CC BY-NC-ND 4.0</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a></span>
+      <a href="qualia-lab.html" id="vault-status-pill" class="vault-pill" aria-live="polite"><span class="dot" aria-hidden="true"></span>Loading .q42 vault…</a>
+    </div>
+  </div>
+  <main id="main-content" tabindex="-1">
+    
+<section class="page-banner no-print" style="padding:1.5rem 0;">
+  <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+    <div>
+      <p class="eyebrow">Parliamentary &amp; Executive Briefing Note</p>
+      <h1 style="font-size:1.7rem;">Two-Minute Brief: Universal Modular Rear-Tray Standard</h1>
+      <p>Plain-English briefing for Australian parliamentary staffers, ministerial advisers, council executives, and procurement officers.</p>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <button type="button" id="print-brief-btn" class="btn btn-primary">Print / Save as PDF</button>
+      <a class="btn btn-secondary" href="media.html">View 15-Slide Deck</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+    <article class="brief-sheet">
+      <div class="brief-meta">
+        <div>
+          <p class="eyebrow" style="color:var(--amber-dark);margin-bottom:0.25rem;">Briefing Note · Australia · December 2026</p>
+          <h1 style="margin:0;font-size:1.55rem;line-height:1.2;color:var(--slate);">One Truck, Many Missions: Open Modular Rear-Tray Rack &amp; Cartridge Ecosystem</h1>
+        </div>
+        <div style="text-align:right;font-size:0.78rem;color:var(--muted);font-family:var(--font-mono);">
+          Prepared for rapid policy review<br>
+          Read time: ~2 minutes<br>
+          Currency: AUD (ex. where noted)
+        </div>
+      </div>
+
+      <h2>1. Bottom Line Up Front (BLUF)</h2>
+      <div class="brief-bluf">
+        <ul>
+          <li><strong>The Problem:</strong> Governments, councils, fire brigades, and primary producers tie up billions in specialised single-purpose trucks that sit idle between seasons or emergencies, while Australia loses <strong>$38B/yr</strong> to natural disasters and <strong>$2.5B/yr</strong> to post-harvest food spoilage.</li>
+          <li><strong>The Solution:</strong> An OEM-agnostic <strong>&ldquo;USB-C for trucks&rdquo;</strong> mechanical &amp; safe <strong>48 V DC</strong> backplane standard (<span class="mono">1,000 × 920 mm</span> bay footprint) that lets <strong>6 modular trucks replace 10 single-purpose trucks</strong> and allows volunteer brigades, TAFEs, and regional SMEs to build interoperable mission pods for <strong>$20k–$30k NRE</strong> (down from ~$1.5M).</li>
+          <li><strong>The Taxpayer Case:</strong> Across six flagship public-interest deployments, the modelled portfolio delivers a <strong>3.55× Benefit-Cost Ratio (BCR)</strong>, <strong>$906,500 cheaper upfront capex</strong> than status-quo fleets (<strong>0.0-yr simple payback</strong>), and <strong>$9.64M in 10-year net present savings</strong> (7.0% real discount rate).</li>
+        </ul>
+      </div>
+
+      <h2>2. Why This Matters Now (Empirical 2025–2026 Australian Baseline)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Australian Benchmark</th><th class="num">Value</th><th>Source / Policy Relevance</th></tr></thead>
+          <tbody>
+            <tr><td>Registered Rigid Commercial Trucks</td><td class="num">655,000</td><td>BITRE (2025–26): 258k light + 397k heavy rigid stock</td></tr>
+            <tr><td>Addressable New Rigid Cab-Chassis</td><td class="num">30,500 / yr</td><td>TIC T-Mark (2025) &gt;3.5t excluding prime movers &amp; vans</td></tr>
+            <tr><td>Annual Natural Disaster Cost</td><td class="num">$38B / yr</td><td>NEMA / Deloitte (rising to $73B–$94B/yr by 2060)</td></tr>
+            <tr><td>Fire &amp; SES Emergency Incidents</td><td class="num">574,023 / yr</td><td>RoGS (2026): 472,361 fire + 101,662 storm/flood events</td></tr>
+            <tr><td>On-Farm Horticulture Produce Loss</td><td class="num">$2.5B / yr</td><td>Hort Innovation / AAP (Apr 2026): 1,000,000 tonnes/yr</td></tr>
+            <tr><td>Local Government &amp; Protected Parks</td><td class="num">537 / 715</td><td>ALGA councils &amp; CAPAD National Parks (37M ha)</td></tr>
+            <tr><td>10c CDS Container Refund Pool</td><td class="num">7.8B / yr</td><td>National CDS benchmark (~$780M/yr refund pool)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. The Standard in Plain English</h2>
+      <p>Instead of permanently welding a water tank, dental clinic, or cold-room onto a truck frame, the rear tray uses a repeatable <strong>five-layer modular frame</strong> bolted onto standard chassis rails without cutting or welding the OEM truck frame. Mission pods slide onto a central <strong>floating 48 V DC Extra-Low-Voltage spine</strong> (below the 60 V DC shock ceiling, avoiding hazardous inter-bay AC mains cables). When an old truck reaches end-of-life, the mission pods lift off and mount straight onto the replacement truck &mdash; of <em>any</em> brand.</p>
+      <figure class="brief-figure">
+        <img src="assets/slides/slide-03.jpg" alt="Exploded 5-layer mechanical architecture diagram showing chassis adapters, subframe, utility spine, 3x2 rack cage, and active crown" loading="lazy">
+        <figcaption>Exploded 5-layer architecture (Slide 3 of 15) — see <a href="media.html">media.html</a> for the full illustrated deck and <a href="architecture.html">architecture.html</a> for the interactive 3×2 bay configurator.</figcaption>
+      </figure>
+
+      <h2>4. Public Benefit-Cost Ratios (10-Year DCF at 7.0% Real Discount Rate, AUD)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Flagship Public / Sector Deployment</th>
+              <th class="num">Status-Quo Capex</th>
+              <th class="num">Modular Cost</th>
+              <th class="num">Upfront (Saving)</th>
+              <th class="num">Payback</th>
+              <th class="num">10-Yr NPV Savings</th>
+              <th class="num">BCR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Off-Grid Campground + Brigade CDS (15 camps)</td><td class="num">$680,000</td><td class="num">$415,000</td><td class="num">($265,000)</td><td class="num">0.0 yrs</td><td class="num">$1,711,858</td><td class="num"><strong>5.12×</strong></td></tr>
+            <tr><td>2. Regional Shire Fleet (6 modular vs 10 trucks)</td><td class="num">$3,200,000</td><td class="num">$2,450,000</td><td class="num">($750,000)</td><td class="num">0.0 yrs</td><td class="num">$3,454,079</td><td class="num"><strong>2.41×</strong></td></tr>
+            <tr><td>3. Horticulture Cold-Chain Loop (1 truck + 6 pods)</td><td class="num">$180,000</td><td class="num">$395,000</td><td class="num">$215,000</td><td class="num">0.8 yrs</td><td class="num">$1,625,178</td><td class="num"><strong>5.11×</strong></td></tr>
+            <tr><td>4. Rural Outreach Dental &amp; Primary Health</td><td class="num">$620,000</td><td class="num">$385,000</td><td class="num">($235,000)</td><td class="num">0.0 yrs</td><td class="num">$1,520,315</td><td class="num"><strong>4.95×</strong></td></tr>
+            <tr><td>5. Sacrificial Connector &amp; R2R Seal Kit (50 trucks)</td><td class="num">&mdash;</td><td class="num">$18,500</td><td class="num">$18,500</td><td class="num">0.2 yrs</td><td class="num">$768,141</td><td class="num"><strong>42.52×</strong></td></tr>
+            <tr><td>6. Warranty &amp; Custody Demarcation (100-pod pool)</td><td class="num">&mdash;</td><td class="num">$110,000</td><td class="num">$110,000</td><td class="num">1.2 yrs</td><td class="num">$557,240</td><td class="num"><strong>6.07×</strong></td></tr>
+            <tr style="background:#e9f4ef;font-weight:700;"><td>Portfolio Total / Weighted BCR</td><td class="num">$4,680,000</td><td class="num">$3,773,500</td><td class="num">($906,500)</td><td class="num">0.0 yrs</td><td class="num">$9,636,812</td><td class="num"><strong>3.55×</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">Source: <span class="mono">4_Risk_Mitigation_BCR</span> worksheet (available in <a href="models.html">Interactive Excel Explorer</a>). Simple Payback = 0.0 yrs when Modular Capex is lower than Status-Quo Capex.</p>
+
+      <h2>5. Practical Policy &amp; Co-Procurement Levers (No Megaproject Required)</h2>
+      <ol style="padding-left:1.3rem;">
+        <li><strong>Anchor Consortium Pre-Orders (34–47 Trucks):</strong> Aggregating orders across 3–5 councils, national park authorities, and emergency agencies clears the commercial Track B break-even threshold (<strong>47 trucks</strong> at 10-pod launch, or <strong>34 trucks</strong> at 15-pod council/campground circuit, post 43.5% R&amp;DTI).</li>
+        <li><strong>Standardised Heavy-Vehicle Approval Pathway:</strong> Aligns with existing <strong>NHVR VSB6</strong> (including Code R1 lifting systems) and the <strong>August 2026 HVNL</strong> framework &mdash; avoiding bespoke state-by-state truck modifications.</li>
+        <li><strong>Existing Federal R&amp;D &amp; Green Finance Programs:</strong> Eligible under existing <strong>43.5% refundable AU R&amp;DTI</strong> (&lt;$20M turnover), optional <strong>$750k CRC-P</strong> collaborative grant, and Australia&rsquo;s <strong>$18.7B Green Treasury Bonds / ASFI Taxonomy</strong> (~45 bps concessional &ldquo;greenium&rdquo;, modelled $194.4M 7-yr interest savings).</li>
+        <li><strong>Zero-Royalty Volunteer &amp; Education Commons:</strong> Natural persons, volunteer RFS/SES brigades, Landcare/Coastcare groups, and TAFE/university cohorts participate under <strong>Tier M0 ($0 royalty)</strong>. Regional SME and First Nations fabricators build certified pods under Tier M1 (~2% royalty).</li>
+      </ol>
+
+      <h2>6. Commercial Governance &amp; Strict IP Boundaries</h2>
+      <p>Copyright &copy; 2026 Timothy Charles Holborn. The Transport Cassettes specification is available under <strong>either</strong> verbatim <a href="LICENSE">CC BY-NC-ND 4.0</a> (for evaluation, public inspection, and non-commercial use) <strong>or</strong> a separate written commercial licence priced on the reconciled 2027&ndash;2036 NPV / Stage-Gate <code class="inline">rNPV</code> model (<strong>$25.55M AUD</strong> Day-0 <code class="inline">rNPV</code>; <strong>$108.98M AUD</strong> executed Base 10-Yr NPV @ 10% WACC &mdash; see <a href="LICENSE-COMMERCIAL.md">LICENSE-COMMERCIAL.md</a>).</p>
+      <p><strong>Explicit Background IP Exclusion:</strong> QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet, Hypermedia-Production, QAP Compiler, the <code class="inline">.q42</code>/<code class="inline">.10d</code>/<code class="inline">.hmc</code>/<code class="inline">.qap</code>/<code class="inline">.qar</code> engines, and bundled demonstration WASM runtimes are <strong>explicitly excluded</strong> from any Transport Cassettes commercial licence or buyout. They remain separately owned and licensed.</p>
+
+      <div class="no-print" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:0.55rem;">
+        <a class="btn btn-dark btn-sm" href="models.html">Explore 16 Excel Sheets</a>
+        <a class="btn btn-outline btn-sm" href="economics.html">Economics &amp; NPV Simulator</a>
+        <a class="btn btn-outline btn-sm" href="sdg-impact.html">UN SDG Flywheel</a>
+        <a class="btn btn-outline btn-sm" href="onboarding.html">SME &amp; Builder Kit</a>
+        <a class="btn btn-outline btn-sm" href="documents.html">All 6 Word Specs</a>
+        <a class="btn btn-outline btn-sm" href="downloads/Universal_Modular_Truck_Architecture.pdf" download>Download 15-Slide PDF</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Modular Rack &amp; Cartridge Ecosystem</h3>
+          <p>OEM-agnostic 1,000 × 920 mm mechanical Interface Control Document (ICD), unified floating 48 V DC ELV backplane, PLINTH-STD-1X1 onboarding kit, and QualiaDB <code class="inline">.q42</code> provenance architecture.</p>
+          <p style="margin-top:0.5rem;">Consistent with UDHR Article 27(2) and ICESCR Article 15(1)(a)–(c) moral and material interests of the author. Natural persons, volunteer rural fire / SES brigades, Landcare/Coastcare, and TAFE/university cohorts participate under Tier M0 Commons ($0 royalty).</p>
+        </div>
+        <div>
+          <h3>Portal Sections</h3>
+          <ul>
+            <li><a href="architecture.html">5-Layer Rack Architecture &amp; CAD</a></li>
+            <li><a href="media.html">Illustrated Deck (15 Slides) &amp; Videos</a></li>
+            <li><a href="onboarding.html">PLINTH-STD-1X1 &amp; Gate 4 SHACL</a></li>
+            <li><a href="economics.html">Business Case &amp; NPV Valuation</a></li>
+            <li><a href="sdg-impact.html">UN SDG Flywheel &amp; Blended Finance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data &amp; Source</h3>
+          <ul>
+            <li><a href="models.html">Excel Financial Models (3 workbooks)</a></li>
+            <li><a href="documents.html">Full Specification Library (6 docs)</a></li>
+            <li><a href="qualia-lab.html">Live QualiaDB &amp; VibeScript Lab</a></li>
+            <li><a href="https://github.com/mediaprophet/transport-cassettes" rel="noopener">GitHub Repository ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Dual Licence: <a href="LICENSE">CC BY-NC-ND 4.0 (QualiaDB verbatim)</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a> (Transport Cassettes hardware/ICD only — excludes QualiaDB/Webizen/VibeScript) · <a href="manifest.q42.yaml">manifest.q42.yaml</a></span>
+        <span>Built with QualiaDB (.q42 / WASM), VibeScript (WASM) &amp; Webizen AI Synth (.10d v2)</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
