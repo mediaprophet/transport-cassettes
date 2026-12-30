@@ -1,0 +1,3094 @@
+@prefix crg: <https://ns.webcivics.net/modular-rack/cartridge#> .
+@prefix rck: <https://ns.webcivics.net/modular-rack/rack#> .
+@prefix job: <https://ns.webcivics.net/modular-rack/job#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Transport Cassettes Game Catalogue (All 194+ System Spec SKUs + 5 Racks + 5 Jobs)
+# Copyright (c) 2026 Timothy Charles Holborn | CC BY-NC-ND 4.0 + Tier M0 Commons
+
+rck:GameCatalogue a rck:CatalogueManifest ;
+    rdfs:label "Transport Cassettes Pure-QualiaDB Game Catalogue" ;
+    rck:copyrightHolder "Timothy Charles Holborn" ;
+    rck:licenseSpdx "CC-BY-NC-ND-4.0" ;
+    rck:formatPolicy "Pure .10d v2 / .hmc / .q42 (zero GLB, max 2K textures)" ;
+    rck:excludedBackgroundIp "QualiaDB, Webizen, VibeScript, Etalon, Synth, Aether, Poet, WASM runtimes" ;
+    rck:skuCount 187 .
+
+rck:RACK-N45 a rck:RackFormFactor ;
+    rdfs:label "Urban Light (RACK-N45)" ;
+    rck:adapterClass "CA-750" ;
+    rck:bayCount 4 ;
+    rck:gvmKg 5500 ;
+    rck:rackTareKg 470 ;
+    rck:netPayloadKg 2280 ;
+    rck:assetArchetype "rack-n45-2x2" .
+
+rck:RACK-N80-S a rck:RackFormFactor ;
+    rdfs:label "Tactical 4×4 Crew (RACK-N80-S)" ;
+    rck:adapterClass "CA-850" ;
+    rck:bayCount 6 ;
+    rck:gvmKg 8000 ;
+    rck:rackTareKg 1020 ;
+    rck:netPayloadKg 3360 ;
+    rck:assetArchetype "rack-n80-3x2" .
+
+rck:RACK-F140-M a rck:RackFormFactor ;
+    rdfs:label "Medium Vocational (RACK-F140-M)" ;
+    rck:adapterClass "CA-850" ;
+    rck:bayCount 8 ;
+    rck:gvmKg 14000 ;
+    rck:rackTareKg 1380 ;
+    rck:netPayloadKg 7420 ;
+    rck:assetArchetype "rack-f140-4x2" .
+
+rck:RACK-F240-L a rck:RackFormFactor ;
+    rdfs:label "Heavy Intermodal ISO-20ft (RACK-F240-L)" ;
+    rck:adapterClass "CA-ISO" ;
+    rck:bayCount 12 ;
+    rck:gvmKg 24000 ;
+    rck:rackTareKg 2100 ;
+    rck:netPayloadKg 14000 ;
+    rck:assetArchetype "rack-f240-6x2" .
+
+rck:RACK-FY320-XL a rck:RackFormFactor ;
+    rdfs:label "Twin-Steer Flagship (RACK-FY320-XL)" ;
+    rck:adapterClass "CA-900" ;
+    rck:bayCount 16 ;
+    rck:gvmKg 32000 ;
+    rck:rackTareKg 2950 ;
+    rck:netPayloadKg 18850 ;
+    rck:assetArchetype "rack-fy320-8x2" .
+
+crg:CMP-CDS-STN a crg:Cartridge ;
+    rdfs:label "Zero-Power Off-Grid CDS Can, Glass & Bottle Fundraising Drop-Pod" ;
+    crg:skuDesignator "CMP-CDS-STN" ;
+    crg:familyLabel "Campground & CDS" ;
+    crg:assetArchetype "pod-cds-recycling" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 185.0 ;
+    crg:wetMaxMassKg 420.0 ;
+    crg:powerDrawWatts 450 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CMP-MOW-01 a crg:Cartridge ;
+    rdfs:label "Autonomous RTK/LiDAR Robotic Slope & Campground Mower Garage" ;
+    crg:skuDesignator "CMP-MOW-01" ;
+    crg:familyLabel "Campground & CDS" ;
+    crg:assetArchetype "pod-amr-ugv" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 125.0 ;
+    crg:wetMaxMassKg 165.0 ;
+    crg:powerDrawWatts 400 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CMP-VAC-01 a crg:Cartridge ;
+    rdfs:label "Self-Contained Septic & Vault-Toilet Vacuum Pump-Out Skid" ;
+    crg:skuDesignator "CMP-VAC-01" ;
+    crg:familyLabel "Campground & CDS" ;
+    crg:assetArchetype "pod-vacuum-septic" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 270.0 ;
+    crg:wetMaxMassKg 780.0 ;
+    crg:powerDrawWatts 1400 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:GRD-EVB-01 a crg:Cartridge ;
+    rdfs:label "Mobile DC Fast-Charge Rescue & Grid-Buffer Skid" ;
+    crg:skuDesignator "GRD-EVB-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-battery" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 240.0 ;
+    crg:wetMaxMassKg 240.0 ;
+    crg:powerDrawWatts -2400 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table28" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PIP-VAC-01 a crg:Cartridge ;
+    rdfs:label "Compact Hydro-Excavation (NDD) Vacuum & Spoil Pod" ;
+    crg:skuDesignator "PIP-VAC-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-vacuum-septic" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 26 ;
+    crg:dryMassKg 270.0 ;
+    crg:wetMaxMassKg 780.0 ;
+    crg:powerDrawWatts 1400 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table29" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:WRK-TLS-01 a crg:Cartridge ;
+    rdfs:label "Master Mechanic Tool Chest" ;
+    crg:skuDesignator "WRK-TLS-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table22" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COM-UAV-01 a crg:Cartridge ;
+    rdfs:label "Autonomous UAV Hangar & Drone Recharge Deck" ;
+    crg:skuDesignator "COM-UAV-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-comms-mast" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 160.0 ;
+    crg:wetMaxMassKg 190.0 ;
+    crg:powerDrawWatts 650 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table24" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-POD-01 a crg:Cartridge ;
+    rdfs:label "Field Clinical Workspace" ;
+    crg:skuDesignator "MED-POD-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 26 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table21" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:SDG-COM-MSH a crg:Cartridge ;
+    rdfs:label "Open-RAN & Wi-Fi HaLow Disaster Comms Mesh Pod" ;
+    crg:skuDesignator "SDG-COM-MSH" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-comms-mast" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 14 ;
+    crg:dryMassKg 160.0 ;
+    crg:wetMaxMassKg 160.0 ;
+    crg:powerDrawWatts 650 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "ontology:transport-cassettes.n3" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:WEL-CAT-01 a crg:Cartridge ;
+    rdfs:label "Community Relief Catering & Larder Cartridge" ;
+    crg:skuDesignator "WEL-CAT-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table25" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:WEL-WTR-01 a crg:Cartridge ;
+    rdfs:label "Surface-to-Potable Water Treatment Plant" ;
+    crg:skuDesignator "WEL-WTR-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table25" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-FSH-01 a crg:Cartridge ;
+    rdfs:label "Fisheries Ice-Slurry, Flake-Ice & Finfish Super-Chill Pod" ;
+    crg:skuDesignator "CLD-FSH-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table34" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-HRT-01 a crg:Cartridge ;
+    rdfs:label "Berry, Stonefruit & Horticulture Forced-Air Precooler Pod" ;
+    crg:skuDesignator "CLD-HRT-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table34" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-ISO-20R a crg:Cartridge ;
+    rdfs:label "Specialized 20-ft Container Side/End-Load Internal Rack Liner" ;
+    crg:skuDesignator "INT-ISO-20R" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table35" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-MAR-DCK a crg:Cartridge ;
+    rdfs:label "Trawler & Workboat Deck Twist-Lock Mounting Cradle" ;
+    crg:skuDesignator "INT-MAR-DCK" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table36" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-ULD-PMC a crg:Cartridge ;
+    rdfs:label "IATA PMC / PAG Aircraft Pallet Quick-Lock Adapter Frame" ;
+    crg:skuDesignator "INT-ULD-PMC" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table35" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:FIR-PMP-01 a crg:Cartridge ;
+    rdfs:label "Ultra-High-Pressure Attack" ;
+    crg:skuDesignator "FIR-PMP-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-fire-pump" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 260.0 ;
+    crg:wetMaxMassKg 820.0 ;
+    crg:powerDrawWatts 2400 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table17" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:VOL-BAT-QRN a crg:Cartridge ;
+    rdfs:label "Damaged / Thermal-Runaway Li-Ion Battery Quarantine & Inerting Pod" ;
+    crg:skuDesignator "VOL-BAT-QRN" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-volatile-vault" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 285.0 ;
+    crg:wetMaxMassKg 520.0 ;
+    crg:powerDrawWatts 300 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassD_EX" ;
+    crg:sourceReference "SystemSpec:Table41" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:VOL-FLM-01 a crg:Cartridge ;
+    rdfs:label "IECEx Zone-Rated Volatile Solvents, Paints & Class 3 Chemical Vault" ;
+    crg:skuDesignator "VOL-FLM-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-volatile-vault" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 285.0 ;
+    crg:wetMaxMassKg 520.0 ;
+    crg:powerDrawWatts 300 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassD_EX" ;
+    crg:sourceReference "SystemSpec:Table41" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PWR-APU-01 a crg:Cartridge ;
+    rdfs:label "Truck-Fuel Integrated 48V DC & Hydronic Diesel APU" ;
+    crg:skuDesignator "PWR-APU-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts -3600 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PWR-BAT-01 a crg:Cartridge ;
+    rdfs:label "LiFePO4 Energy Bank" ;
+    crg:skuDesignator "PWR-BAT-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-battery" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 240.0 ;
+    crg:wetMaxMassKg 240.0 ;
+    crg:powerDrawWatts -2400 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:SDG-WTR-ATM a crg:Cartridge ;
+    rdfs:label "Solar & 48V Atmospheric Water Generation Pod" ;
+    crg:skuDesignator "SDG-WTR-ATM" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 215.0 ;
+    crg:wetMaxMassKg 560.0 ;
+    crg:powerDrawWatts 1800 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "ontology:transport-cassettes.n3" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-FUE-DSL a crg:Cartridge ;
+    rdfs:label "Auxiliary Diesel Plinth / Belly Tank" ;
+    crg:skuDesignator "TNK-FUE-DSL" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 8 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table14" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WTR-RAW a crg:Cartridge ;
+    rdfs:label "Raw / Fire & Washdown Water Module" ;
+    crg:skuDesignator "TNK-WTR-RAW" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku true ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table13" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CMP-CDS-PRC a crg:Cartridge ;
+    rdfs:label "On-Truck 48V CDS Can Crusher, Optical Counter & Wheelie-Bin Lifter" ;
+    crg:skuDesignator "CMP-CDS-PRC" ;
+    crg:familyLabel "Campground & CDS" ;
+    crg:assetArchetype "pod-cds-recycling" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 185.0 ;
+    crg:wetMaxMassKg 420.0 ;
+    crg:powerDrawWatts 450 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CMP-FIR-01 a crg:Cartridge ;
+    rdfs:label "Fire-Pit Ash Vacuum, Spark-Quenched Char Vault & Split-Firewood Pod" ;
+    crg:skuDesignator "CMP-FIR-01" ;
+    crg:familyLabel "Campground & CDS" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CMP-SAN-01 a crg:Cartridge ;
+    rdfs:label "Amenity Block Hot-Wash, Bio-Enzyme Deodorizer & Consumables Pod" ;
+    crg:skuDesignator "CMP-SAN-01" ;
+    crg:familyLabel "Campground & CDS" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CMP-TRL-01 a crg:Cartridge ;
+    rdfs:label "Track, Boardwalk, Solar-Bollard & Fencing Field Repair Pod" ;
+    crg:skuDesignator "CMP-TRL-01" ;
+    crg:familyLabel "Campground & CDS" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CMP-WST-CMP a crg:Cartridge ;
+    rdfs:label "Sealed General Camp Rubbish Compactor & Wheelie-Tipper Pod" ;
+    crg:skuDesignator "CMP-WST-CMP" ;
+    crg:familyLabel "Campground & CDS" ;
+    crg:assetArchetype "pod-cds-recycling" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 185.0 ;
+    crg:wetMaxMassKg 420.0 ;
+    crg:powerDrawWatts 450 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:AGR-LAB-01 a crg:Cartridge ;
+    rdfs:label "Soil, Agronomy & Environmental Assay Lab" ;
+    crg:skuDesignator "AGR-LAB-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table26" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:AGR-VET-01 a crg:Cartridge ;
+    rdfs:label "Mobile Veterinary Triage & Livestock Surgery" ;
+    crg:skuDesignator "AGR-VET-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table26" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:GRD-HV-01 a crg:Cartridge ;
+    rdfs:label "Dehumidified Live-Line Hot-Stick & HV PPE Vault" ;
+    crg:skuDesignator "GRD-HV-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table28" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:GRD-RAL-01 a crg:Cartridge ;
+    rdfs:label "Rail Track Maintenance, Thermite Welding & Catenary Kit" ;
+    crg:skuDesignator "GRD-RAL-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table28" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:GRD-SF6-01 a crg:Cartridge ;
+    rdfs:label "Dielectric Oil & Insulating Gas Service Module" ;
+    crg:skuDesignator "GRD-SF6-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table28" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:IND-CRN-01 a crg:Cartridge ;
+    rdfs:label "Electro-Hydraulic Davit Crane & Cartridge Loader" ;
+    crg:skuDesignator "IND-CRN-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table26" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:IND-FAB-01 a crg:Cartridge ;
+    rdfs:label "Digital Field Fabrication & CNC Synthesis Pod" ;
+    crg:skuDesignator "IND-FAB-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table26" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MIN-EXP-01 a crg:Cartridge ;
+    rdfs:label "Segregated Shotfirer & Detonator Magazine Vault" ;
+    crg:skuDesignator "MIN-EXP-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 14 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassD_EX" ;
+    crg:sourceReference "SystemSpec:Table27" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MIN-GEO-01 a crg:Cartridge ;
+    rdfs:label "Geological Core Logging, Splitting & Assay Prep Bay" ;
+    crg:skuDesignator "MIN-GEO-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table27" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MIN-LUB-01 a crg:Cartridge ;
+    rdfs:label "Multi-Grade Pressurized Grease & Fleet Service Skid" ;
+    crg:skuDesignator "MIN-LUB-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table27" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MIN-NDT-01 a crg:Cartridge ;
+    rdfs:label "Non-Destructive Testing (NDT) & Asset Integrity Vault" ;
+    crg:skuDesignator "MIN-NDT-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table27" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MIN-RSC-01 a crg:Cartridge ;
+    rdfs:label "Confined-Space & Mine Rescue Breathing Support Pod" ;
+    crg:skuDesignator "MIN-RSC-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table27" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PIP-CTV-01 a crg:Cartridge ;
+    rdfs:label "Pipeline CCTV Crawler, Sonar & Coding Studio" ;
+    crg:skuDesignator "PIP-CTV-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table29" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PIP-JET-01 a crg:Cartridge ;
+    rdfs:label "High-Pressure Drain & Culvert Hydro-Jetting Skid" ;
+    crg:skuDesignator "PIP-JET-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table29" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PIP-VLV-01 a crg:Cartridge ;
+    rdfs:label "Hydraulic Mains Valve Exerciser & Leak Acoustics Bay" ;
+    crg:skuDesignator "PIP-VLV-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table29" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RD-CMP-01 a crg:Cartridge ;
+    rdfs:label "Plate Compactor / Tool Carrier" ;
+    crg:skuDesignator "RD-CMP-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table18" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RD-PAT-01 a crg:Cartridge ;
+    rdfs:label "Cold-Patch Asphalt Carrier" ;
+    crg:skuDesignator "RD-PAT-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table18" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RD-SUR-01 a crg:Cartridge ;
+    rdfs:label "Pavement Core & Survey Gear" ;
+    crg:skuDesignator "RD-SUR-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table18" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RD-TRF-01 a crg:Cartridge ;
+    rdfs:label "Traffic Cone & Signage Rack" ;
+    crg:skuDesignator "RD-TRF-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table18" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:REL-COM-01 a crg:Cartridge ;
+    rdfs:label "Tactical Fiber & Comms Mast" ;
+    crg:skuDesignator "REL-COM-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table16" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:REL-HOS-01 a crg:Cartridge ;
+    rdfs:label "Dual High-Pressure Hose Reel" ;
+    crg:skuDesignator "REL-HOS-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table16" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:REL-PIP-01 a crg:Cartridge ;
+    rdfs:label "Lay-Flat Deployment Reel" ;
+    crg:skuDesignator "REL-PIP-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table16" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:REL-PWR-01 a crg:Cartridge ;
+    rdfs:label "Heavy Electric Cable Reel" ;
+    crg:skuDesignator "REL-PWR-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table16" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:WRK-ELC-01 a crg:Cartridge ;
+    rdfs:label "Electronics Diagnostic Bench" ;
+    crg:skuDesignator "WRK-ELC-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table22" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:WRK-WLD-01 a crg:Cartridge ;
+    rdfs:label "On-Site Welding & Fab Skid" ;
+    crg:skuDesignator "WRK-WLD-01" ;
+    crg:familyLabel "Civil, Grid & Mining" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table22" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CIV-BRD-01 a crg:Cartridge ;
+    rdfs:label "Outside Broadcast, Cinema Grip & Acoustic Control Pod" ;
+    crg:skuDesignator "CIV-BRD-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 26 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table31" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CIV-CAP-01 a crg:Cartridge ;
+    rdfs:label "Multi-Spectral Spatial, LiDAR & Acoustic Field Capture Lab" ;
+    crg:skuDesignator "CIV-CAP-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table31" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CIV-EDU-01 a crg:Cartridge ;
+    rdfs:label "Mobile STEM, Trades & Digital Classroom Cartridge" ;
+    crg:skuDesignator "CIV-EDU-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table31" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CIV-SVC-01 a crg:Cartridge ;
+    rdfs:label "Community Civic Records, Library & Public Service Kiosk" ;
+    crg:skuDesignator "CIV-SVC-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table31" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COM-CMD-01 a crg:Cartridge ;
+    rdfs:label "Field Incident Command & Briefing Station" ;
+    crg:skuDesignator "COM-CMD-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-comms-mast" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 160.0 ;
+    crg:wetMaxMassKg 190.0 ;
+    crg:powerDrawWatts 650 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table24" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COM-CMP-01 a crg:Cartridge ;
+    rdfs:label "Ruggedized -48V DC Edge Compute & Storage Vault" ;
+    crg:skuDesignator "COM-CMP-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-comms-mast" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 160.0 ;
+    crg:wetMaxMassKg 190.0 ;
+    crg:powerDrawWatts 650 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table24" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COM-SAT-01 a crg:Cartridge ;
+    rdfs:label "Multi-Orbit LEO Satcom & Tactical RF Gateway" ;
+    crg:skuDesignator "COM-SAT-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-comms-mast" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 14 ;
+    crg:dryMassKg 160.0 ;
+    crg:wetMaxMassKg 190.0 ;
+    crg:powerDrawWatts 650 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table24" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COM-SNS-01 a crg:Cartridge ;
+    rdfs:label "Spectral, Acoustic & Meteorological Observatory" ;
+    crg:skuDesignator "COM-SNS-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-comms-mast" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 160.0 ;
+    crg:wetMaxMassKg 190.0 ;
+    crg:powerDrawWatts 650 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table24" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:IOT-CRG-NODE a crg:Cartridge ;
+    rdfs:label "Universal Cartridge WoT Edge Module (Embedded Standard)" ;
+    crg:skuDesignator "IOT-CRG-NODE" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table39" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:IOT-RCK-CORD a crg:Cartridge ;
+    rdfs:label "Rack Spine WoT Coordinator & FMS Isolation Gateway" ;
+    crg:skuDesignator "IOT-RCK-CORD" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table39" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:IOT-UMB-01 a crg:Cartridge ;
+    rdfs:label "Multi-Protocol Physical Inter-Vehicle Umbilical Box (J1939 / ISO 11992 / ISOBUS / NMEA 2000)" ;
+    crg:skuDesignator "IOT-UMB-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table39" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:IOT-V2V-OBD a crg:Cartridge ;
+    rdfs:label "Peer-Vehicle Portable CAN / J1939 / OBD-II Wireless Mesh Dongle" ;
+    crg:skuDesignator "IOT-V2V-OBD" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table39" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-AIR-01 a crg:Cartridge ;
+    rdfs:label "Clinical Scrub, Airlock & Staff Decon Entry" ;
+    crg:skuDesignator "MED-AIR-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 26 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table23" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-BIO-01 a crg:Cartridge ;
+    rdfs:label "Clinical Waste & Bio-Hazard" ;
+    crg:skuDesignator "MED-BIO-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table21" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-CLD-01 a crg:Cartridge ;
+    rdfs:label "Vaccine & Cold Chain Pod" ;
+    crg:skuDesignator "MED-CLD-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 14 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table21" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-DNT-01 a crg:Cartridge ;
+    rdfs:label "Mobile Dental Operatory Cartridge" ;
+    crg:skuDesignator "MED-DNT-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 26 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table23" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-GAS-01 a crg:Cartridge ;
+    rdfs:label "Medical Oxygen Concentrator & Gas Manifold" ;
+    crg:skuDesignator "MED-GAS-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table23" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-IMG-01 a crg:Cartridge ;
+    rdfs:label "Digital Radiography & Ultrasound Vault" ;
+    crg:skuDesignator "MED-IMG-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table23" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-LAB-01 a crg:Cartridge ;
+    rdfs:label "Point-of-Care Pathology & Hematology Lab" ;
+    crg:skuDesignator "MED-LAB-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassD_BIO" ;
+    crg:sourceReference "SystemSpec:Table23" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-SRG-01 a crg:Cartridge ;
+    rdfs:label "Ambulatory Minor-Procedure & Surgical Pod" ;
+    crg:skuDesignator "MED-SRG-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 28 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table23" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-STR-01 a crg:Cartridge ;
+    rdfs:label "Autoclave & Sterilization" ;
+    crg:skuDesignator "MED-STR-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table21" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MED-TRM-01 a crg:Cartridge ;
+    rdfs:label "Critical Trauma Equipment" ;
+    crg:skuDesignator "MED-TRM-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table21" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:WEL-DSL-01 a crg:Cartridge ;
+    rdfs:label "Vacuum Flash Thermal Desalination & Distilled Water Recovery Skid" ;
+    crg:skuDesignator "WEL-DSL-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:WEL-GRD-01 a crg:Cartridge ;
+    rdfs:label "Community Microgrid & Device Charging Kiosk" ;
+    crg:skuDesignator "WEL-GRD-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table25" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:WEL-LND-01 a crg:Cartridge ;
+    rdfs:label "High-Efficiency Field Laundry & Drying Pod" ;
+    crg:skuDesignator "WEL-LND-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table25" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:WEL-SAN-01 a crg:Cartridge ;
+    rdfs:label "Accessible Field Shower & Sanitary Restroom Pod" ;
+    crg:skuDesignator "WEL-SAN-01" ;
+    crg:familyLabel "Clinical, Comms & Edge" ;
+    crg:assetArchetype "pod-clinical" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 28 ;
+    crg:dryMassKg 310.0 ;
+    crg:wetMaxMassKg 460.0 ;
+    crg:powerDrawWatts 1500 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table25" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:AIR-HEL-FIR a crg:Cartridge ;
+    rdfs:label "Helicopter Underslung Bushfire Pump, Foam & Lay-Flat Pod" ;
+    crg:skuDesignator "AIR-HEL-FIR" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table37" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:AIR-HEL-RES a crg:Cartridge ;
+    rdfs:label "Helicopter Underslung Remote Resupply & Aeromedical Pod" ;
+    crg:skuDesignator "AIR-HEL-RES" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table37" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-ABT-01 a crg:Cartridge ;
+    rdfs:label "Abattoir & Wild-Game Hanging Carcass Chiller / Freezer Pod" ;
+    crg:skuDesignator "CLD-ABT-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 26 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table34" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-ADS-01 a crg:Cartridge ;
+    rdfs:label "Solid-Desiccant Silica-Gel / Zeolite Adsorption Chiller Cartridge" ;
+    crg:skuDesignator "CLD-ADS-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-BLT-01 a crg:Cartridge ;
+    rdfs:label "Field Blast-Freezer & Eutectic Plate Rapid Pull-Down Vault" ;
+    crg:skuDesignator "CLD-BLT-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table34" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-DRY-01 a crg:Cartridge ;
+    rdfs:label "Raw Milk, Artisan Dairy & Liquid Food Bulk Vat Cartridge" ;
+    crg:skuDesignator "CLD-DRY-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table34" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-PLT-01 a crg:Cartridge ;
+    rdfs:label "Central Multi-Temp Refrigeration & Glycol/CO2 Chiller Plant" ;
+    crg:skuDesignator "CLD-PLT-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table34" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-SAN-01 a crg:Cartridge ;
+    rdfs:label "Food-Safety Foaming CIP, Hot-Wash & ATP Hygiene Skid" ;
+    crg:skuDesignator "CLD-SAN-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table34" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-SHL-01 a crg:Cartridge ;
+    rdfs:label "Live Shellfish, Crustacean & Bivalve Depuration / Mist Vault" ;
+    crg:skuDesignator "CLD-SHL-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table34" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CLD-UNI-01 a crg:Cartridge ;
+    rdfs:label "Programmable Dual-Mode Chiller / Deep-Freezer Cartridge" ;
+    crg:skuDesignator "CLD-UNI-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table34" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COML-CLD-01 a crg:Cartridge ;
+    rdfs:label "Multi-Zone Commercial Cold-Room & Perishables Pod" ;
+    crg:skuDesignator "COML-CLD-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-reefer" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 26 ;
+    crg:dryMassKg 290.0 ;
+    crg:wetMaxMassKg 740.0 ;
+    crg:powerDrawWatts 1200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table33" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COML-GLZ-01 a crg:Cartridge ;
+    rdfs:label "Glazing, Sheet-Goods A-Frame & Vacuum Lifter Module" ;
+    crg:skuDesignator "COML-GLZ-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table33" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COML-GSE-01 a crg:Cartridge ;
+    rdfs:label "Regional Aviation Ground Support (28V DC / 400 Hz & N2)" ;
+    crg:skuDesignator "COML-GSE-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table33" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COML-HVC-01 a crg:Cartridge ;
+    rdfs:label "HVAC-R Refrigerant Recovery, Vacuum & Nitrogen Skid" ;
+    crg:skuDesignator "COML-HVC-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table33" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:COML-MRT-01 a crg:Cartridge ;
+    rdfs:label "Disaster-Response Dignified Refrigerated Custody Unit" ;
+    crg:skuDesignator "COML-MRT-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table33" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-ABT-SW1 a crg:Cartridge ;
+    rdfs:label "Abattoir Overhead Meat-Rail Docking Bridge & Switch Latch" ;
+    crg:skuDesignator "INT-ABT-SW1" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table36" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-BIO-AIR a crg:Cartridge ;
+    rdfs:label "Biopharma, Organ, Vaccine & High-Value Live Seafood Air Vault" ;
+    crg:skuDesignator "INT-BIO-AIR" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table35" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-CLD-AIR a crg:Cartridge ;
+    rdfs:label "Air-Intermodal Lightweight VIP/Eutectic Insulated Pod" ;
+    crg:skuDesignator "INT-CLD-AIR" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table35" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-DRY-AIR a crg:Cartridge ;
+    rdfs:label "Lightweight Expedition, Disaster-Relief & Avionics Air-Drop Pod" ;
+    crg:skuDesignator "INT-DRY-AIR" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table35" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-HEL-BRD a crg:Cartridge ;
+    rdfs:label "Certified 4-Point Rotary-Wing Swivel Bridle, Drogue & Static Wand" ;
+    crg:skuDesignator "INT-HEL-BRD" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table37" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-HRT-HDR a crg:Cartridge ;
+    rdfs:label "Packhouse Forced-Air & Hydro-Precooling Docking Manifold" ;
+    crg:skuDesignator "INT-HRT-HDR" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table36" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-ISO-40H a crg:Cartridge ;
+    rdfs:label "Specialized 40-ft High-Cube Multi-Temp Cartridge Liner" ;
+    crg:skuDesignator "INT-ISO-40H" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table35" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-MAR-BRG a crg:Cartridge ;
+    rdfs:label "20-ft Barge & Landing-Craft ISO-to-Cartridge Marine Deck Grid" ;
+    crg:skuDesignator "INT-MAR-BRG" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table37" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-ORC-SLD a crg:Cartridge ;
+    rdfs:label "Narrow-Row Orchard & Berry Harvest 2-Bay Slave Sled" ;
+    crg:skuDesignator "INT-ORC-SLD" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table36" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-RAL-20F a crg:Cartridge ;
+    rdfs:label "Heavy 4g Rail-Wagon Skeletal Cartridge Flatrack (20-ft ISO)" ;
+    crg:skuDesignator "INT-RAL-20F" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table37" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-RAL-XFR a crg:Cartridge ;
+    rdfs:label "Siding-to-Wagon Cant-Compensating Transverse Roller Bridge" ;
+    crg:skuDesignator "INT-RAL-XFR" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table37" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-SAC-ELC a crg:Cartridge ;
+    rdfs:label "Field-Replaceable Sacrificial Electrical & Data ZIF Sub-Plate" ;
+    crg:skuDesignator "INT-SAC-ELC" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table39" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-SAC-FLD a crg:Cartridge ;
+    rdfs:label "Field-Replaceable Sacrificial Fluid, Glycol & Air Dry-Break Sub-Plate" ;
+    crg:skuDesignator "INT-SAC-FLD" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table39" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-SAC-SPN a crg:Cartridge ;
+    rdfs:label "Truck Spine Bay-Side Sacrificial Receiver Kit (Complete Bay Pack)" ;
+    crg:skuDesignator "INT-SAC-SPN" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table39" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-SPR-01 a crg:Cartridge ;
+    rdfs:label "Self-Aligning 4-Point Spreader Frame & Wharf Crane Bridle" ;
+    crg:skuDesignator "INT-SPR-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table36" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-STD-SAN a crg:Cartridge ;
+    rdfs:label "High-Care Abattoir & Packhouse Sanitary Washdown Stand" ;
+    crg:skuDesignator "INT-STD-SAN" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table36" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:INT-XFR-01 a crg:Cartridge ;
+    rdfs:label "Field Roller-Bed Transfer Table & Scissor-Dock Skid" ;
+    crg:skuDesignator "INT-XFR-01" ;
+    crg:familyLabel "Cold-Chain & Intermodal" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 14 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table35" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:DEP-ASR-CELL a crg:Cartridge ;
+    rdfs:label "Standardized AS/RS Dark-Store Smart Rack Cell & Blind-Mate Backplane" ;
+    crg:skuDesignator "DEP-ASR-CELL" ;
+    crg:familyLabel "Depot & Robotics" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table38" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:DEP-CHG-01 a crg:Cartridge ;
+    rdfs:label "Automated Multi-Voltage Battery, Shore-Power & Eutectic Regen Dock" ;
+    crg:skuDesignator "DEP-CHG-01" ;
+    crg:familyLabel "Depot & Robotics" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table38" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:DEP-CIP-01 a crg:Cartridge ;
+    rdfs:label "Automated Depot Turnaround CIP Wash, Effluent Extraction & Drying Cell" ;
+    crg:skuDesignator "DEP-CIP-01" ;
+    crg:familyLabel "Depot & Robotics" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table38" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:DEP-LVL-01 a crg:Cartridge ;
+    rdfs:label "Drive-Through Apron Optical Fiducial & Suspension-Leveling Dock Pad" ;
+    crg:skuDesignator "DEP-LVL-01" ;
+    crg:familyLabel "Depot & Robotics" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table38" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:DEP-SHT-01 a crg:Cartridge ;
+    rdfs:label "Automated Truck-to-Rack AS/RS Gantry & Apron Shuttle Loader" ;
+    crg:skuDesignator "DEP-SHT-01" ;
+    crg:familyLabel "Depot & Robotics" ;
+    crg:assetArchetype "pod-amr-ugv" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 125.0 ;
+    crg:wetMaxMassKg 165.0 ;
+    crg:powerDrawWatts 400 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table38" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MOB-AMR-UND a crg:Cartridge ;
+    rdfs:label "Autonomous Under-Ride Warehouse AMR Cartridge Carrier" ;
+    crg:skuDesignator "MOB-AMR-UND" ;
+    crg:familyLabel "Depot & Robotics" ;
+    crg:assetArchetype "pod-amr-ugv" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 125.0 ;
+    crg:wetMaxMassKg 165.0 ;
+    crg:powerDrawWatts 400 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table43" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MOB-DLY-01 a crg:Cartridge ;
+    rdfs:label "Customer-Owned Passive Wheeled Cartridge Mobility Plinth" ;
+    crg:skuDesignator "MOB-DLY-01" ;
+    crg:familyLabel "Depot & Robotics" ;
+    crg:assetArchetype "pod-amr-ugv" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 125.0 ;
+    crg:wetMaxMassKg 165.0 ;
+    crg:powerDrawWatts 400 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table43" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MOB-UGV-4X4 a crg:Cartridge ;
+    rdfs:label "Outdoor Rough-Terrain Autonomous Cartridge Delivery UGV" ;
+    crg:skuDesignator "MOB-UGV-4X4" ;
+    crg:familyLabel "Depot & Robotics" ;
+    crg:assetArchetype "pod-amr-ugv" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 125.0 ;
+    crg:wetMaxMassKg 165.0 ;
+    crg:powerDrawWatts 400 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table43" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:FIR-ATK-01 a crg:Cartridge ;
+    rdfs:label "First-Attack Skid Interface" ;
+    crg:skuDesignator "FIR-ATK-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-fire-pump" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 260.0 ;
+    crg:wetMaxMassKg 820.0 ;
+    crg:powerDrawWatts 2400 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table17" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:FIR-FOM-01 a crg:Cartridge ;
+    rdfs:label "Compressed Air Foam (CAFS)" ;
+    crg:skuDesignator "FIR-FOM-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-fire-pump" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 260.0 ;
+    crg:wetMaxMassKg 820.0 ;
+    crg:powerDrawWatts 2400 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table17" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:FIR-PPE-01 a crg:Cartridge ;
+    rdfs:label "Turnout Gear & SCBA Lockers" ;
+    crg:skuDesignator "FIR-PPE-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 24 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table17" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:FOR-BIO-01 a crg:Cartridge ;
+    rdfs:label "Biosecurity Washdown Pod" ;
+    crg:skuDesignator "FOR-BIO-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table19" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:FOR-RIG-01 a crg:Cartridge ;
+    rdfs:label "Arborist Rigging & Winch" ;
+    crg:skuDesignator "FOR-RIG-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table19" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:FOR-SAW-01 a crg:Cartridge ;
+    rdfs:label "Chainsaw & Bar Station" ;
+    crg:skuDesignator "FOR-SAW-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table19" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:FOR-SPR-01 a crg:Cartridge ;
+    rdfs:label "Noxious Weed Spray Rig" ;
+    crg:skuDesignator "FOR-SPR-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table19" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:HAZ-SPL-01 a crg:Cartridge ;
+    rdfs:label "Hazchem Spill Response Pod" ;
+    crg:skuDesignator "HAZ-SPL-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-volatile-vault" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 285.0 ;
+    crg:wetMaxMassKg 520.0 ;
+    crg:powerDrawWatts 300 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table22" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MAR-AQU-01 a crg:Cartridge ;
+    rdfs:label "Live-Aquatic Transport, Oxygenation & Assay Pod" ;
+    crg:skuDesignator "MAR-AQU-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table30" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MAR-DIV-01 a crg:Cartridge ;
+    rdfs:label "Grade-E High-Pressure Breathing Air & Dive Panel Skid" ;
+    crg:skuDesignator "MAR-DIV-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table30" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:MAR-FLD-01 a crg:Cartridge ;
+    rdfs:label "High-Volume Flood Dewatering & Solids Trash-Pump Skid" ;
+    crg:skuDesignator "MAR-FLD-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-fire-pump" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 260.0 ;
+    crg:wetMaxMassKg 820.0 ;
+    crg:powerDrawWatts 2400 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table30" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:REC-HW-01 a crg:Cartridge ;
+    rdfs:label "Hot Water & Shower Station" ;
+    crg:skuDesignator "REC-HW-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table20" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:REC-KIT-01 a crg:Cartridge ;
+    rdfs:label "Slide-Out Field Kitchen" ;
+    crg:skuDesignator "REC-KIT-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table20" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:REC-RCV-01 a crg:Cartridge ;
+    rdfs:label "Off-Road Recovery & Sand Pod" ;
+    crg:skuDesignator "REC-RCV-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 14 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table20" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:REC-SHL-01 a crg:Cartridge ;
+    rdfs:label "Rapid Expedition Awning Pod" ;
+    crg:skuDesignator "REC-SHL-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table20" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:SEC-CBR-01 a crg:Cartridge ;
+    rdfs:label "CBRNe Atmospheric Assay & Negative-Pressure Glovebox" ;
+    crg:skuDesignator "SEC-CBR-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table32" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:SEC-FOR-01 a crg:Cartridge ;
+    rdfs:label "Forensic Evidence Chain-of-Custody & Metrology Vault" ;
+    crg:skuDesignator "SEC-FOR-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table32" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:SEC-ROV-01 a crg:Cartridge ;
+    rdfs:label "Tracked UGV / Inspection Robot Garage & Ramp Bay" ;
+    crg:skuDesignator "SEC-ROV-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-amr-ugv" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 125.0 ;
+    crg:wetMaxMassKg 165.0 ;
+    crg:powerDrawWatts 400 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table32" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:SEC-WLD-01 a crg:Cartridge ;
+    rdfs:label "Wildlife Rescue, Triage & Climate-Buffered Rehab Pod" ;
+    crg:skuDesignator "SEC-WLD-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 22 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassAPlus" ;
+    crg:sourceReference "SystemSpec:Table32" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:VOL-BIO-BSL a crg:Cartridge ;
+    rdfs:label "Category A/B Infectious Substance & Outbreak Biosecurity Vault" ;
+    crg:skuDesignator "VOL-BIO-BSL" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-volatile-vault" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 285.0 ;
+    crg:wetMaxMassKg 520.0 ;
+    crg:powerDrawWatts 300 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassD_EX" ;
+    crg:sourceReference "SystemSpec:Table41" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:VOL-GAS-01 a crg:Cartridge ;
+    rdfs:label "Segregated Flammable & Oxidizer Compressed Gas Cylinder Matrix" ;
+    crg:skuDesignator "VOL-GAS-01" ;
+    crg:familyLabel "Emergency & Forestry" ;
+    crg:assetArchetype "pod-volatile-vault" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 285.0 ;
+    crg:wetMaxMassKg 520.0 ;
+    crg:powerDrawWatts 300 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassD_EX" ;
+    crg:sourceReference "SystemSpec:Table41" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:ADP-CH-UNI a crg:Cartridge ;
+    rdfs:label "Layer-0 Multi-OEM Slotted Web-Shear Chassis Adapter Kit (CA-750/850/900/ISO)" ;
+    crg:skuDesignator "ADP-CH-UNI" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table42" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CRN-GAP-01 a crg:Cartridge ;
+    rdfs:label "Chassis-Gap / Tail-Mount PTO Knuckle-Boom Cartridge Loader" ;
+    crg:skuDesignator "CRN-GAP-01" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table42" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CRN-GNT-01 a crg:Cartridge ;
+    rdfs:label "Layer-4 Overhead Telescopic Outrigger Bridge Gantry Hoist" ;
+    crg:skuDesignator "CRN-GNT-01" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table42" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CYC-ELV-1X1 a crg:Cartridge ;
+    rdfs:label "Single-Bay Vertical CG-Settling Elevator Insert" ;
+    crg:skuDesignator "CYC-ELV-1X1" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 28 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table43" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CYC-FIF-01 a crg:Cartridge ;
+    rdfs:label "Damped Gravity & Escapement FIFO Flow-Track Kit" ;
+    crg:skuDesignator "CYC-FIF-01" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table43" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CYC-GAT-AFT a crg:Cartridge ;
+    rdfs:label "Aft U-Frame \"Straddle\" Escrow & Ground Drop-Gate" ;
+    crg:skuDesignator "CYC-GAT-AFT" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table43" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CYC-GRD-XY a crg:Cartridge ;
+    rdfs:label "Flush Sub-Deck Spine 2D X-Y Orthogonal Puzzle Deck" ;
+    crg:skuDesignator "CYC-GRD-XY" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table43" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CYC-LOP-XZ a crg:Cartridge ;
+    rdfs:label "Longitudinal Over/Under X-Z Side-Bank Cycler" ;
+    crg:skuDesignator "CYC-LOP-XZ" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 28 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table43" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:CYC-MAT-XYZ a crg:Cartridge ;
+    rdfs:label "Two-Tier 3D X-Y-Z Intelligent Puzzle-Rack Matrix" ;
+    crg:skuDesignator "CYC-MAT-XYZ" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 28 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table43" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:ROF-CAN-01 a crg:Cartridge ;
+    rdfs:label "Aerodynamic Weather Gullwing Canopy, Scene-Light & Radome Deck" ;
+    crg:skuDesignator "ROF-CAN-01" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table42" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:ROF-SOL-01 a crg:Cartridge ;
+    rdfs:label "Bifurcated Gullwing Solar & Convective Thermal-Shade Roof" ;
+    crg:skuDesignator "ROF-SOL-01" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table42" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:ROF-SPR-01 a crg:Cartridge ;
+    rdfs:label "Bushfire Ember-Deluge, Dust-Suppression & Ag-Spray Crown" ;
+    crg:skuDesignator "ROF-SPR-01" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-intermodal-frame" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 190.0 ;
+    crg:wetMaxMassKg 510.0 ;
+    crg:powerDrawWatts 200 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table42" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RPR-BMP-SKD a crg:Cartridge ;
+    rdfs:label "Cartridge Corner Impact Bumper, Roller & Crush-Skid Pack" ;
+    crg:skuDesignator "RPR-BMP-SKD" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table40" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RPR-SEL-FKM a crg:Cartridge ;
+    rdfs:label "Chemical, Fuel & Vacuum Manway Viton (FKM) Seal Kit" ;
+    crg:skuDesignator "RPR-SEL-FKM" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table40" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RPR-SEL-SIL a crg:Cartridge ;
+    rdfs:label "Sanitary Cold-Chain & Clinical Silicone T-Slot Seal Roll" ;
+    crg:skuDesignator "RPR-SEL-SIL" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table40" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RPR-SLD-KIT a crg:Cartridge ;
+    rdfs:label "Cartridge Bay UHMW-PE Slide Rail & 24mm Shear-Bush Pack" ;
+    crg:skuDesignator "RPR-SLD-KIT" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table40" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RPR-SPN-SEG a crg:Cartridge ;
+    rdfs:label "Per-Bay Modular Spine Utility Manifold Segment" ;
+    crg:skuDesignator "RPR-SPN-SEG" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table40" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RPR-UPR-01 a crg:Cartridge ;
+    rdfs:label "Bolt-In Slotted Rack Upright Post & Crown Gusset Kit" ;
+    crg:skuDesignator "RPR-UPR-01" ;
+    crg:familyLabel "Rack, Crown & Handling" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table40" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:NRG-ORC-01 a crg:Cartridge ;
+    rdfs:label "Micro-Organic Rankine Cycle (ORC) Waste-Heat-to-48V Skid" ;
+    crg:skuDesignator "NRG-ORC-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 14 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:NRG-STR-01 a crg:Cartridge ;
+    rdfs:label "Free-Piston Stirling / Thermoacoustic Waste-Heat Linear Generator (R&D)" ;
+    crg:skuDesignator "NRG-STR-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 14 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:NRG-SYN-01 a crg:Cartridge ;
+    rdfs:label "Bio-Fuel / Synthetic Diesel Polishing & Blending Skid" ;
+    crg:skuDesignator "NRG-SYN-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table26" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:NRG-TEG-01 a crg:Cartridge ;
+    rdfs:label "Downstream Exhaust Heat-Exchanger & Solid-State TEG Collar Kit" ;
+    crg:skuDesignator "NRG-TEG-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PMP-TRN-01 a crg:Cartridge ;
+    rdfs:label "Multi-Fluid Transfer & Metering Skid" ;
+    crg:skuDesignator "PMP-TRN-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table15" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PWR-APU-BEL a crg:Cartridge ;
+    rdfs:label "Sub-Deck Belly Compact 48V DC Range-Extender APU" ;
+    crg:skuDesignator "PWR-APU-BEL" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PWR-GEN-01 a crg:Cartridge ;
+    rdfs:label "Diesel Aux Generator" ;
+    crg:skuDesignator "PWR-GEN-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 20 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PWR-GWY-2448 a crg:Cartridge ;
+    rdfs:label "Headboard Bidirectional Chassis-to-48V DC Isolation Gateway" ;
+    crg:skuDesignator "PWR-GWY-2448" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-battery" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 240.0 ;
+    crg:wetMaxMassKg 240.0 ;
+    crg:powerDrawWatts -2400 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PWR-INV-01 a crg:Cartridge ;
+    rdfs:label "Outboard AC Export Inverter & Solar MPPT Station" ;
+    crg:skuDesignator "PWR-INV-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-battery" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 240.0 ;
+    crg:wetMaxMassKg 240.0 ;
+    crg:powerDrawWatts -2400 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PWR-SHOR-48 a crg:Cartridge ;
+    rdfs:label "Multi-Phase Shore-Power to 48V DC Active PFC Rectifier Inlet" ;
+    crg:skuDesignator "PWR-SHOR-48" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-battery" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 240.0 ;
+    crg:wetMaxMassKg 240.0 ;
+    crg:powerDrawWatts -2400 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:PWR-SOL-01 a crg:Cartridge ;
+    rdfs:label "Solar Deployment Cassette" ;
+    crg:skuDesignator "PWR-SOL-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 8 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassA" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:RAL-HIR-01 a crg:Cartridge ;
+    rdfs:label "Hi-Rail Track Fastener, Ballast Tamping & Catenary Safe-Height Pod" ;
+    crg:skuDesignator "RAL-HIR-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 18 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table37" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:THM-PCM-01 a crg:Cartridge ;
+    rdfs:label "Dual-Grade PCM Thermal Battery & Overboard Bypass Radiator Module" ;
+    crg:skuDesignator "THM-PCM-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-vacuum-septic" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 10 ;
+    crg:dryMassKg 270.0 ;
+    crg:wetMaxMassKg 780.0 ;
+    crg:powerDrawWatts 1400 ;
+    crg:requiredCouplerTier "TierU3_HighFlowProcess" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table44" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-FUE-JET a crg:Cartridge ;
+    rdfs:label "Jet-A1 / Aviation Turbine Plinth" ;
+    crg:skuDesignator "TNK-FUE-JET" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 8 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table14" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-FUE-SYN a crg:Cartridge ;
+    rdfs:label "Synthetic / HVO / Bio-Diesel Plinth" ;
+    crg:skuDesignator "TNK-FUE-SYN" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 8 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table14" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-FUE-ULP a crg:Cartridge ;
+    rdfs:label "Unleaded Petrol Small-Plant Vault" ;
+    crg:skuDesignator "TNK-FUE-ULP" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-volatile-vault" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 285.0 ;
+    crg:wetMaxMassKg 520.0 ;
+    crg:powerDrawWatts 300 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassD_EX" ;
+    crg:sourceReference "SystemSpec:Table14" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-OIL-HYD a crg:Cartridge ;
+    rdfs:label "Fresh Hydraulic & Lube Oil Split Plinth" ;
+    crg:skuDesignator "TNK-OIL-HYD" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table14" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WST-BIO a crg:Cartridge ;
+    rdfs:label "Clinical & Dental Bio-Effluent Vault" ;
+    crg:skuDesignator "TNK-WST-BIO" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table15" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WST-CHM a crg:Cartridge ;
+    rdfs:label "Hazmat / Decon / Foam Washdown Recovery Tank" ;
+    crg:skuDesignator "TNK-WST-CHM" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 8 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table15" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WST-FOD a crg:Cartridge ;
+    rdfs:label "Food Purge, Blood, Dairy & Salt-Brine Meltwater Tank" ;
+    crg:skuDesignator "TNK-WST-FOD" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table15" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WST-GRY a crg:Cartridge ;
+    rdfs:label "Greywater Holding & Pump-Out Tank" ;
+    crg:skuDesignator "TNK-WST-GRY" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table15" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WST-OIL a crg:Cartridge ;
+    rdfs:label "Waste Oil, Coolant & Bilge Recovery Tank" ;
+    crg:skuDesignator "TNK-WST-OIL" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table15" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WST-SEW a crg:Cartridge ;
+    rdfs:label "Sewage / Blackwater Pump-Out Tank" ;
+    crg:skuDesignator "TNK-WST-SEW" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 8 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table15" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WTR-CLN a crg:Cartridge ;
+    rdfs:label "Clinical RO / Distilled Water Plinth" ;
+    crg:skuDesignator "TNK-WTR-CLN" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 6 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table13" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WTR-POT a crg:Cartridge ;
+    rdfs:label "Potable Drinking Water Plinth" ;
+    crg:skuDesignator "TNK-WTR-POT" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 8 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table13" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:TNK-WTR-THM a crg:Cartridge ;
+    rdfs:label "Thermal Buffer & Heat-Recovery Water Plinth" ;
+    crg:skuDesignator "TNK-WTR-THM" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-tank" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 8 ;
+    crg:dryMassKg 180.0 ;
+    crg:wetMaxMassKg 720.0 ;
+    crg:powerDrawWatts 350 ;
+    crg:requiredCouplerTier "TierU2_SanitaryThermalWet" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table13" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:UTIL-AIR-01 a crg:Cartridge ;
+    rdfs:label "High-Volume Air Compressor" ;
+    crg:skuDesignator "UTIL-AIR-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 14 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+crg:UTIL-HYD-01 a crg:Cartridge ;
+    rdfs:label "Electro-Hydraulic Power Unit" ;
+    crg:skuDesignator "UTIL-HYD-01" ;
+    crg:familyLabel "Utility & Power" ;
+    crg:assetArchetype "pod-workshop" ;
+    crg:isHeroSku false ;
+    crg:heightRackUnits 16 ;
+    crg:dryMassKg 195.0 ;
+    crg:wetMaxMassKg 390.0 ;
+    crg:powerDrawWatts 900 ;
+    crg:requiredCouplerTier "TierU1_DryPowerData" ;
+    crg:environmentalClass "ClassB" ;
+    crg:sourceReference "SystemSpec:Table12" ;
+    crg:enforcesProprietaryPartsPairingDrm false ;
+    crg:usesAdhesiveFreeSealChannel true .
+
+job:job-warehouse-rerole a job:MissionContract ;
+    rdfs:label "Smart Warehouse Rapid Re-Role" ;
+    job:environment "warehouse" ;
+    job:recommendedRack "RACK-N80-S" ;
+    job:requiredSkus "WRK-TLS-01, PWR-BAT-01, CLD-HRT-01" ;
+    job:rewardAud 1850 ;
+    job:utilisationTargetPct 88 .
+
+job:job-port-coldchain a job:MissionContract ;
+    rdfs:label "Port & Wharf Cold-Chain Transfer" ;
+    job:environment "port" ;
+    job:recommendedRack "RACK-F240-L" ;
+    job:requiredSkus "CLD-HRT-01, CLD-FSH-01, PWR-BAT-01" ;
+    job:rewardAud 3400 ;
+    job:utilisationTargetPct 92 .
+
+job:job-campground-singlepass a job:MissionContract ;
+    rdfs:label "National Park Single-Pass Mission (Slide 13)" ;
+    job:environment "campground" ;
+    job:recommendedRack "RACK-N80-S" ;
+    job:requiredSkus "CMP-VAC-01, CMP-CDS-STN, CMP-MOW-01, PWR-BAT-01" ;
+    job:rewardAud 2600 ;
+    job:utilisationTargetPct 91 .
+
+job:job-bushfire-rapid a job:MissionContract ;
+    rdfs:label "Rural Fire Shed 5-Min Rapid Re-Role" ;
+    job:environment "fireground" ;
+    job:recommendedRack "RACK-N80-S" ;
+    job:requiredSkus "FIR-PMP-01, TNK-WTR-RAW, SDG-COM-MSH, PWR-BAT-01" ;
+    job:rewardAud 4200 ;
+    job:utilisationTargetPct 94 .
+
+job:job-outback-microgrid a job:MissionContract ;
+    rdfs:label "Outback Water & Clinical Relief" ;
+    job:environment "fireground" ;
+    job:recommendedRack "RACK-F140-M" ;
+    job:requiredSkus "SDG-WTR-ATM, MED-POD-01, PWR-BAT-01, WEL-WTR-01" ;
+    job:rewardAud 3950 ;
+    job:utilisationTargetPct 89 .

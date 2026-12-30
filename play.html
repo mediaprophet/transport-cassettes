@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Modular Truck &amp; Cassette Sandbox · Modular Rack &amp; Cartridge Ecosystem</title>
+  <meta name="description" content="Interactive pure-QualiaDB (.10d v2 / .q42) WebGPU &amp; WebGL2 3D sandbox showcasing all 5 truck rack classes, 187 cartridge SKUs, smart warehouse, port, campground, and emergency missions.">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">3×2</span>
+        <span>Modular Rack &amp; Cartridge<span class="brand-sub">OEM-Agnostic 48 V DC ICD · QualiaDB .q42</span></span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a><a href="play.html" class="is-active">3D Sandbox</a><a href="brief.html">2-Min Brief</a><a href="media.html">Slides &amp; Videos</a><a href="architecture.html">How It Works</a><a href="economics.html">Economics &amp; BCR</a><a href="documents.html">Documents</a><a href="qualia-lab.html">QualiaDB Lab</a>
+      </nav>
+    </div>
+  </header>
+  <div class="status-strip">
+    <div class="status-inner">
+      <span><strong>Copyright © 2026 Timothy Charles Holborn</strong> · <a href="LICENSE">CC BY-NC-ND 4.0</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a></span>
+      <a href="qualia-lab.html" id="vault-status-pill" class="vault-pill" aria-live="polite"><span class="dot" aria-hidden="true"></span>Loading .q42 vault…</a>
+    </div>
+  </div>
+  <main id="main-content" tabindex="-1">
+    
+<div class="game-shell" aria-label="Interactive 3D Transport Cassettes Sandbox">
+  <!-- LEFT PANEL: Fleet, 187-SKU Warehouse & Jobs -->
+  <aside class="game-panel" aria-label="Trucks, Cassettes and Jobs">
+    <div class="game-tabs" role="tablist">
+      <button type="button" class="game-tab is-active" data-left-tab="fleet" role="tab">Truck &amp; Crown</button>
+      <button type="button" class="game-tab" data-left-tab="warehouse" role="tab">187 SKUs</button>
+      <button type="button" class="game-tab" data-left-tab="jobs" role="tab">Jobs (5)</button>
+    </div>
+
+    <div class="game-panel-body" data-left-pane="fleet" style="display:flex;">
+      <div>
+        <strong style="font-size:0.74rem;color:#f6c978;text-transform:uppercase;">Select Cab &amp; Rack Class</strong>
+        <div id="truck-list" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.35rem;"></div>
+      </div>
+      <div>
+        <strong style="font-size:0.74rem;color:#f6c978;text-transform:uppercase;">Layer-4 Crown &amp; Handling</strong>
+        <div id="crown-list" style="display:flex;flex-direction:column;gap:0.3rem;margin-top:0.35rem;"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+          <strong style="font-size:0.74rem;color:#f6c978;text-transform:uppercase;">Rack Bays</strong>
+          <button type="button" class="hud-btn" id="btn-clear-bays">Clear All</button>
+        </div>
+        <div id="bay-grid" class="bay-grid"></div>
+      </div>
+    </div>
+
+    <div class="game-panel-body" data-left-pane="warehouse" style="display:none;">
+      <input type="search" id="sku-search" class="game-input" placeholder="Search 187 SKUs (e.g. FIR, CLD, septic, water)…">
+      <select id="sku-family-filter" class="game-select" aria-label="Filter by family">
+        <option value="ALL">All 8 Families</option>
+      </select>
+      <label class="game-toggle">
+        <span>24 Hero Showcase Cassettes only</span>
+        <input type="checkbox" id="sku-hero-only" checked>
+      </label>
+      <div id="sku-count-label" style="font-size:0.68rem;color:#8aa3ba;"></div>
+      <div id="sku-list" class="sku-list"></div>
+    </div>
+
+    <div class="game-panel-body" data-left-pane="jobs" style="display:none;">
+      <p style="margin:0;font-size:0.72rem;color:#9fb4c8;">Pick a contract to test how one modular fleet transitions between warehouse, port, campground, fireground, and outback relief missions.</p>
+      <div id="job-list" style="display:flex;flex-direction:column;gap:0.38rem;"></div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Full-bleed QualiaPortal WebGPU / WebGL2 3D Canvas -->
+  <section class="game-viewport" aria-label="QualiaPortal 3D Viewport">
+    <div id="game-canvas-host">
+      <canvas id="qualia-game-canvas"></canvas>
+    </div>
+
+    <div class="hud-top-bar">
+      <div class="hud-group">
+        <span class="hud-pill ok" id="hud-backend-pill">Renderer: Booting…</span>
+        <span class="hud-pill" title="Zero GLB files — pure QualiaDB .10d v2, .hmc, and .q42 containers">Pure .10d v2 · 0 GLB</span>
+        <span class="hud-pill ok" id="hud-gate-pill">Gate 1–4: PASS</span>
+      </div>
+      <div class="hud-group">
+        <button type="button" class="hud-btn is-active" data-env-btn="warehouse">Warehouse</button>
+        <button type="button" class="hud-btn" data-env-btn="port">Port</button>
+        <button type="button" class="hud-btn" data-env-btn="campground">Campground</button>
+        <button type="button" class="hud-btn" data-env-btn="fireground">Fire / Outback</button>
+        <button type="button" class="hud-btn" id="hud-backend-toggle">Switch to WebGL2</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom-bar">
+      <div class="hud-toast" id="hud-toast">Loading QualiaPortal WASM runtime…</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.35rem;pointer-events:auto;">
+        <div class="hud-group">
+          <button type="button" class="hud-btn is-active" data-cam-mode="orbit">Orbit</button>
+          <button type="button" class="hud-btn" data-cam-mode="chase">Chase</button>
+          <button type="button" class="hud-btn" data-cam-mode="crane">Crane</button>
+        </div>
+        <div class="drive-pad" aria-label="On-screen driving controls">
+          <span></span>
+          <button type="button" data-drive-key="KeyW" title="Forward (W)">▲</button>
+          <span></span>
+          <button type="button" data-drive-key="KeyA" title="Steer Left (A)">◀</button>
+          <button type="button" data-drive-key="KeyS" title="Reverse (S)">▼</button>
+          <button type="button" data-drive-key="KeyD" title="Steer Right (D)">▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-loading" id="game-loading">
+      <strong style="font-size:1.05rem;color:#f6c978;">Booting QualiaPortal 3D Sandbox</strong>
+      <p id="game-loading-msg" style="margin:0;color:#b7c8d6;font-size:0.84rem;">Initialising WebGPU / WebGL2 WASM engine…</p>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL: Live IOT-RCK-CORD Telemetry & .q42 SHACL Gate 1–4 -->
+  <aside class="game-panel" aria-label="Live Telemetry and Gate 1-4 Compliance">
+    <div class="game-panel-head">
+      <h2>IOT-RCK-CORD Telemetry</h2>
+      <span style="font-size:0.65rem;color:#8aa3ba;">Live .q42</span>
+    </div>
+    <div class="game-panel-body" id="telemetry-body"></div>
+  </aside>
+</div>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Modular Rack &amp; Cartridge Ecosystem</h3>
+          <p>OEM-agnostic 1,000 × 920 mm mechanical Interface Control Document (ICD), unified floating 48 V DC ELV backplane, PLINTH-STD-1X1 onboarding kit, and QualiaDB <code class="inline">.q42</code> provenance architecture.</p>
+          <p style="margin-top:0.5rem;">Consistent with UDHR Article 27(2) and ICESCR Article 15(1)(a)–(c) moral and material interests of the author. Natural persons, volunteer rural fire / SES brigades, Landcare/Coastcare, and TAFE/university cohorts participate under Tier M0 Commons ($0 royalty).</p>
+        </div>
+        <div>
+          <h3>Portal Sections</h3>
+          <ul>
+            <li><a href="architecture.html">5-Layer Rack Architecture &amp; CAD</a></li>
+            <li><a href="media.html">Illustrated Deck (15 Slides) &amp; Videos</a></li>
+            <li><a href="onboarding.html">PLINTH-STD-1X1 &amp; Gate 4 SHACL</a></li>
+            <li><a href="economics.html">Business Case &amp; NPV Valuation</a></li>
+            <li><a href="sdg-impact.html">UN SDG Flywheel &amp; Blended Finance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data &amp; Source</h3>
+          <ul>
+            <li><a href="models.html">Excel Financial Models (3 workbooks)</a></li>
+            <li><a href="documents.html">Full Specification Library (6 docs)</a></li>
+            <li><a href="qualia-lab.html">Live QualiaDB &amp; VibeScript Lab</a></li>
+            <li><a href="https://github.com/mediaprophet/transport-cassettes" rel="noopener">GitHub Repository ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Dual Licence: <a href="LICENSE">CC BY-NC-ND 4.0 (QualiaDB verbatim)</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a> (Transport Cassettes hardware/ICD only — excludes QualiaDB/Webizen/VibeScript) · <a href="manifest.q42.yaml">manifest.q42.yaml</a></span>
+        <span>Built with QualiaDB (.q42 / WASM), VibeScript (WASM) &amp; Webizen AI Synth (.10d v2)</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="js/app.js"></script><script type="module" src="js/game-sandbox.js"></script>
+</body>
+</html>

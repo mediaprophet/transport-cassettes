@@ -11,6 +11,18 @@
       "bytes": 27415,
       "sha256": "2cc94f4b0a3d6b2b6be58b5a676bd585d96c297275b8277d75faa7e61f3115e2"
     },
+    "data/game-catalog.q42": {
+      "bytes": 85839,
+      "sha256": "9267af8ea9772b0da080ecf3da3f6dca75dd91112c8727d877a73168aaf10097"
+    },
+    "data/game-catalog.json": {
+      "bytes": 168979,
+      "sha256": "e115c763ce527508fc432a8ad7dbc4484dc872e50db1efed5b9f17e623f135fb"
+    },
+    "assets/game/asset-manifest.json": {
+      "bytes": 16088,
+      "sha256": "174c621c45ae3a0d5f691f529d0435b3845e9188afdab82b3b08f3ec2643e605"
+    },
     "ontology/transport-cassettes.n3": {
       "bytes": 18059,
       "sha256": "69d5e4bbc1c5c4ca32b4cd9bf6f5570c8d8976808ac4fe31478ce4d760e0a448"

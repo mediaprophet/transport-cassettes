@@ -1,0 +1,15 @@
+Background & Platform Ecosystem IP Notice (EXCLUDED from Transport Cassettes NPV Licensing)
+========================================================================================
+
+The files in this directory (`qualia.js`, `qualia_bg.wasm`) are compiled from the
+QualiaDB / Etalon / QualiaPortal WebGPU + WebGL2 runtime.
+
+Copyright (c) 2026 Timothy Charles Holborn
+https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
+License: Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+
+QualiaDB, Webizen, VibeScript, Etalon, Webizen AI Synth, Aether, Poet,
+Hypermedia-Production, QAP Compiler, and the `.q42` / `NQuin48` / `.10d` / `.hmc` /
+`.qap` / `.qar` engines and bundled WASM runtimes are separately governed Background
+and Platform Ecosystem IP. They are NOT included in any Transport Cassettes NPV
+valuation, commercial licence, or buyout under `LICENSE-COMMERCIAL.md`.
