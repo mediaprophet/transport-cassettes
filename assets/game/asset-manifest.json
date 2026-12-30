@@ -1,0 +1,678 @@
+{
+  "schema": "transport-cassettes.asset-manifest/v1",
+  "format": "pure-qualiadb-10d-v2",
+  "glbCount": 0,
+  "maxTextureDimension": 2048,
+  "prototypeCount": 37,
+  "totalTriangles": 36176,
+  "totalIndices": 108528,
+  "totalBytes": 1590016,
+  "prototypes": [
+    {
+      "id": "truck-cab-n45",
+      "path": "assets/game/truck-cab-n45.10d",
+      "kind": "cab",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 82176,
+      "sha256": "86c2139da58200aa95213241bbc380308818f832faf1ffce82a161e180d1ada8",
+      "vertices": 2036,
+      "triangles": 1152,
+      "materials": 46,
+      "firstIndex": 0,
+      "indexCount": 3456
+    },
+    {
+      "id": "truck-cab-n80",
+      "path": "assets/game/truck-cab-n80.10d",
+      "kind": "cab",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 81408,
+      "sha256": "41415ce454446fbe19fda2584bd1a521724fa783879cfa9d114924dfb8daa75f",
+      "vertices": 2154,
+      "triangles": 1224,
+      "materials": 49,
+      "firstIndex": 3456,
+      "indexCount": 3672
+    },
+    {
+      "id": "truck-cab-f140",
+      "path": "assets/game/truck-cab-f140.10d",
+      "kind": "cab",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 79808,
+      "sha256": "b1299395ec443ae198cca8766f831087e3b4e505cc9928946b7925474bac1e44",
+      "vertices": 2106,
+      "triangles": 1208,
+      "materials": 48,
+      "firstIndex": 7128,
+      "indexCount": 3624
+    },
+    {
+      "id": "truck-cab-f240",
+      "path": "assets/game/truck-cab-f240.10d",
+      "kind": "cab",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 95040,
+      "sha256": "2c22a82eee074a84cadd5389e66a58761b04a2f8ff911b999853582774095a48",
+      "vertices": 2378,
+      "triangles": 1568,
+      "materials": 56,
+      "firstIndex": 10752,
+      "indexCount": 4704
+    },
+    {
+      "id": "truck-cab-fy320",
+      "path": "assets/game/truck-cab-fy320.10d",
+      "kind": "cab",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 102720,
+      "sha256": "4568afb6257ed108130e0fda3c38182050a99df99f71763f57fa2cdb50a1c2b9",
+      "vertices": 2580,
+      "triangles": 1872,
+      "materials": 62,
+      "firstIndex": 15456,
+      "indexCount": 5616
+    },
+    {
+      "id": "rack-n45-2x2",
+      "path": "assets/game/rack-n45-2x2.10d",
+      "kind": "rack",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 29760,
+      "sha256": "4a93b6e6064d4abb2e2dbc01903bab8bad1bf4bec74d521f5164e2372abae5cc",
+      "vertices": 720,
+      "triangles": 240,
+      "materials": 15,
+      "firstIndex": 21072,
+      "indexCount": 720
+    },
+    {
+      "id": "rack-n80-3x2",
+      "path": "assets/game/rack-n80-3x2.10d",
+      "kind": "rack",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 32512,
+      "sha256": "547abbc707fd3e5df5fb76bdd47df13fac5a4492c01564f53cb66accc0a668aa",
+      "vertices": 816,
+      "triangles": 272,
+      "materials": 17,
+      "firstIndex": 21792,
+      "indexCount": 816
+    },
+    {
+      "id": "rack-f140-4x2",
+      "path": "assets/game/rack-f140-4x2.10d",
+      "kind": "rack",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 35392,
+      "sha256": "209b2b16554a31e563f916965652906a2e1866437d9aed1957f088c9dcf770cd",
+      "vertices": 912,
+      "triangles": 304,
+      "materials": 19,
+      "firstIndex": 22608,
+      "indexCount": 912
+    },
+    {
+      "id": "rack-f240-6x2",
+      "path": "assets/game/rack-f240-6x2.10d",
+      "kind": "rack",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 40896,
+      "sha256": "8d179106e47e96e45750b3604eef3dc8cb2bfd182c35862c426d0aac98165977",
+      "vertices": 1104,
+      "triangles": 368,
+      "materials": 23,
+      "firstIndex": 23520,
+      "indexCount": 1104
+    },
+    {
+      "id": "rack-fy320-8x2",
+      "path": "assets/game/rack-fy320-8x2.10d",
+      "kind": "rack",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 46592,
+      "sha256": "10cc1ff0184451dff8c7a831e10623f27bcdfc65d69038066d92ea2752e86b59",
+      "vertices": 1296,
+      "triangles": 432,
+      "materials": 27,
+      "firstIndex": 24624,
+      "indexCount": 1296
+    },
+    {
+      "id": "crown-solar",
+      "path": "assets/game/crown-solar.10d",
+      "kind": "crown",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 13248,
+      "sha256": "dd7d16f7417ab6445acb459cc735e5459a4911ad3e48225174d6d132927905a1",
+      "vertices": 144,
+      "triangles": 48,
+      "materials": 3,
+      "firstIndex": 25920,
+      "indexCount": 144
+    },
+    {
+      "id": "crown-crane",
+      "path": "assets/game/crown-crane.10d",
+      "kind": "crown",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 18368,
+      "sha256": "d6d5c5c940993027efcb1c88db69e9ca24180613804f519acddcb46673256433",
+      "vertices": 306,
+      "triangles": 128,
+      "materials": 7,
+      "firstIndex": 26064,
+      "indexCount": 384
+    },
+    {
+      "id": "crown-spray",
+      "path": "assets/game/crown-spray.10d",
+      "kind": "crown",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 22272,
+      "sha256": "b30baa1d87cc252a432d1de076aac503b3bac0fe677142aadbd34a9d26a04057",
+      "vertices": 218,
+      "triangles": 112,
+      "materials": 5,
+      "firstIndex": 26448,
+      "indexCount": 336
+    },
+    {
+      "id": "gate-straddle",
+      "path": "assets/game/gate-straddle.10d",
+      "kind": "crown",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 22720,
+      "sha256": "2d429b7b095b8fda5b3405e80b6d6f9254c7129122cd69bc82afe9f298673af6",
+      "vertices": 288,
+      "triangles": 96,
+      "materials": 6,
+      "firstIndex": 26784,
+      "indexCount": 288
+    },
+    {
+      "id": "pod-reefer",
+      "path": "assets/game/pod-reefer.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 25664,
+      "sha256": "727172c7918104024ba5dfae90f8b1ec2c20ce2ab8d932acdea2df5f7527501d",
+      "vertices": 576,
+      "triangles": 192,
+      "materials": 12,
+      "firstIndex": 27072,
+      "indexCount": 576
+    },
+    {
+      "id": "pod-tank",
+      "path": "assets/game/pod-tank.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 24256,
+      "sha256": "8b20081252ea18e24808ce3f640b3d9454b6120c841883d28d4cc98d766ca91d",
+      "vertices": 434,
+      "triangles": 368,
+      "materials": 11,
+      "firstIndex": 27648,
+      "indexCount": 1104
+    },
+    {
+      "id": "pod-fire-pump",
+      "path": "assets/game/pod-fire-pump.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 33600,
+      "sha256": "194e2a6dfbc14d8b002f49b609598b8f174d69d1d3d36900a7ee95d4f886dd7d",
+      "vertices": 776,
+      "triangles": 416,
+      "materials": 18,
+      "firstIndex": 28752,
+      "indexCount": 1248
+    },
+    {
+      "id": "pod-workshop",
+      "path": "assets/game/pod-workshop.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 27072,
+      "sha256": "dcc7df4fcd5f45cddfeeb3c7e66b86d9c6b0eb634dc660ff13735d105b734f8d",
+      "vertices": 624,
+      "triangles": 208,
+      "materials": 13,
+      "firstIndex": 30000,
+      "indexCount": 624
+    },
+    {
+      "id": "pod-clinical",
+      "path": "assets/game/pod-clinical.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 25792,
+      "sha256": "47bbb8bdbbf3f7bcbeb68c77d79ae9d15a532dfe6edb491b670b175359fb73eb",
+      "vertices": 576,
+      "triangles": 192,
+      "materials": 12,
+      "firstIndex": 30624,
+      "indexCount": 576
+    },
+    {
+      "id": "pod-battery",
+      "path": "assets/game/pod-battery.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 23936,
+      "sha256": "903492648c10454c2ab99878e959710a9930d7b57ce5216856095713b482c8d6",
+      "vertices": 476,
+      "triangles": 224,
+      "materials": 11,
+      "firstIndex": 31200,
+      "indexCount": 672
+    },
+    {
+      "id": "pod-comms-mast",
+      "path": "assets/game/pod-comms-mast.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 24128,
+      "sha256": "670df55eaa8280442bf47586a433fe741d29c6cc79856ebff94e2c86ee05bf2f",
+      "vertices": 466,
+      "triangles": 280,
+      "materials": 11,
+      "firstIndex": 31872,
+      "indexCount": 840
+    },
+    {
+      "id": "pod-cds-recycling",
+      "path": "assets/game/pod-cds-recycling.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 24640,
+      "sha256": "13ebc1aaee500e612c8d07b839bd26bc8efd969e0c1e0b2f3345eaec3cb01cdf",
+      "vertices": 528,
+      "triangles": 176,
+      "materials": 11,
+      "firstIndex": 32712,
+      "indexCount": 528
+    },
+    {
+      "id": "pod-vacuum-septic",
+      "path": "assets/game/pod-vacuum-septic.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 22912,
+      "sha256": "3f1827c90e1acd2ba792469e90c2351fb913f00afcfc9fd55cad4c0deaa7dba2",
+      "vertices": 440,
+      "triangles": 232,
+      "materials": 10,
+      "firstIndex": 33240,
+      "indexCount": 696
+    },
+    {
+      "id": "pod-volatile-vault",
+      "path": "assets/game/pod-volatile-vault.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 21440,
+      "sha256": "abe92848f73d0047028254e9a0a805f2a462c9c47ba2d1bf2b213287e813049b",
+      "vertices": 410,
+      "triangles": 176,
+      "materials": 9,
+      "firstIndex": 33936,
+      "indexCount": 528
+    },
+    {
+      "id": "pod-intermodal-frame",
+      "path": "assets/game/pod-intermodal-frame.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 29952,
+      "sha256": "d700574747b9e94a59ff1a1a3c00a9c31ee9ba164179b40bd8a097a5d9fc9ac6",
+      "vertices": 720,
+      "triangles": 240,
+      "materials": 15,
+      "firstIndex": 34464,
+      "indexCount": 720
+    },
+    {
+      "id": "pod-amr-ugv",
+      "path": "assets/game/pod-amr-ugv.10d",
+      "kind": "pod",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 35008,
+      "sha256": "ae263429badb82f8c7c8dc7e0c277ca130ace5d46af946154be0d42986042d08",
+      "vertices": 730,
+      "triangles": 704,
+      "materials": 18,
+      "firstIndex": 35184,
+      "indexCount": 2112
+    },
+    {
+      "id": "env-ground-pad",
+      "path": "assets/game/env-ground-pad.10d",
+      "kind": "env",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 14528,
+      "sha256": "86169ebe8b90448fa17298871cdd1479bf59fc9fc992c75634ae53b535375aa4",
+      "vertices": 192,
+      "triangles": 64,
+      "materials": 4,
+      "firstIndex": 37296,
+      "indexCount": 192
+    },
+    {
+      "id": "env-asr-rack",
+      "path": "assets/game/env-asr-rack.10d",
+      "kind": "env",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 26304,
+      "sha256": "3281bb5e79238962324985c2cffb50c81ea4a0861347da4096152847f03f9c7b",
+      "vertices": 480,
+      "triangles": 160,
+      "materials": 10,
+      "firstIndex": 37488,
+      "indexCount": 480
+    },
+    {
+      "id": "env-depot-gantry",
+      "path": "assets/game/env-depot-gantry.10d",
+      "kind": "env",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 20096,
+      "sha256": "a1a2c7540b1413a145dd663920aa4e165ddaf5df01db1931cdfe53458fbf71fb",
+      "vertices": 384,
+      "triangles": 128,
+      "materials": 8,
+      "firstIndex": 37968,
+      "indexCount": 384
+    },
+    {
+      "id": "env-port-quay",
+      "path": "assets/game/env-port-quay.10d",
+      "kind": "env",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 25344,
+      "sha256": "e01f5604b4a887499c7b0e0824e3825c3cf239d1cc483632b78a0ae54cd9078c",
+      "vertices": 494,
+      "triangles": 328,
+      "materials": 13,
+      "firstIndex": 38352,
+      "indexCount": 984
+    },
+    {
+      "id": "env-camp-pad",
+      "path": "assets/game/env-camp-pad.10d",
+      "kind": "env",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 38016,
+      "sha256": "0aef9b3de54d049b5a65d7f7fd879bfa26e4d8373865a8a7402038c73e8c7f06",
+      "vertices": 672,
+      "triangles": 656,
+      "materials": 20,
+      "firstIndex": 39336,
+      "indexCount": 1968
+    },
+    {
+      "id": "env-fire-pad",
+      "path": "assets/game/env-fire-pad.10d",
+      "kind": "env",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 28480,
+      "sha256": "7c2d5568d75e4575a746f870d14b0e63d68ae6bb69aac86946f28f013de9c7dc",
+      "vertices": 410,
+      "triangles": 464,
+      "materials": 13,
+      "firstIndex": 41304,
+      "indexCount": 1392
+    },
+    {
+      "id": "env-zone-beacon",
+      "path": "assets/game/env-zone-beacon.10d",
+      "kind": "env",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 12864,
+      "sha256": "fd4a45406365b343fb20c5e1959ffcfe4a88d57a2f0b9c2b66dd70ec5b66f9b4",
+      "vertices": 118,
+      "triangles": 72,
+      "materials": 3,
+      "firstIndex": 42696,
+      "indexCount": 216
+    },
+    {
+      "id": "lm-warehouse",
+      "path": "assets/game/landmarks/melbourne-goods-shed-docklands.10d",
+      "kind": "landmark",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 155840,
+      "sha256": "537bd5e755a421ad2fb616d97ec67ced1413c547fa7cf27ce1c104e4df688614",
+      "vertices": 4478,
+      "triangles": 8784,
+      "materials": 43,
+      "firstIndex": 42912,
+      "indexCount": 26352
+    },
+    {
+      "id": "lm-port",
+      "path": "assets/game/landmarks/cairns-reef-fleet-terminal-wharf.10d",
+      "kind": "landmark",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 123712,
+      "sha256": "1ae0c2ef9c56105138dad69ea7abc7c7d71f72081ffcac7dd2d7d68c97abfdea",
+      "vertices": 3498,
+      "triangles": 6864,
+      "materials": 33,
+      "firstIndex": 69264,
+      "indexCount": 20592
+    },
+    {
+      "id": "lm-campground",
+      "path": "assets/game/landmarks/campground-talbingo-jounama.10d",
+      "kind": "landmark",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 74688,
+      "sha256": "5299f4c1f4751cf2605e6602c2a13b33093f62fb4cc83959abb7f92a1e4fc291",
+      "vertices": 2028,
+      "triangles": 3984,
+      "materials": 18,
+      "firstIndex": 89856,
+      "indexCount": 11952
+    },
+    {
+      "id": "lm-fireshed",
+      "path": "assets/game/landmarks/cfs-rfs-rural-fire-shed.10d",
+      "kind": "landmark",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 48832,
+      "sha256": "89f08f931ed15334dccd800b324d74baf8f2ee88424c48119128f888bbccfeb1",
+      "vertices": 1148,
+      "triangles": 2240,
+      "materials": 14,
+      "firstIndex": 101808,
+      "indexCount": 6720
+    }
+  ]
+}

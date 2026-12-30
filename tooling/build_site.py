@@ -101,6 +101,7 @@ WORKBOOK_CATALOG = [
 
 NAV_ITEMS = [
     ("index.html", "Overview"),
+    ("play.html", "3D Sandbox"),
     ("brief.html", "2-Min Brief"),
     ("media.html", "Slides & Videos"),
     ("architecture.html", "How It Works"),
@@ -345,11 +346,14 @@ def extract_xlsx(path: Path, meta: dict) -> dict:
     }
 
 
-def render_shell(title: str, active: str, body_html: str, prefix: str = "", extra_scripts: list[str] | None = None, description: str = "OEM-Agnostic Universal Modular Rear-Tray Rack, 48 V DC Utility Backplane & Cartridge Ecosystem — QualiaDB (.q42), Synth (.10d) & Interactive Specification Portal") -> str:
+def render_shell(title: str, active: str, body_html: str, prefix: str = "", extra_scripts: list[str] | None = None, extra_styles: list[str] | None = None, description: str = "OEM-Agnostic Universal Modular Rear-Tray Rack, 48 V DC Utility Backplane & Cartridge Ecosystem — QualiaDB (.q42), Synth (.10d) & Interactive Specification Portal") -> str:
     nav_links = []
     for href, label in NAV_ITEMS:
         cls = ' class="is-active"' if href == active else ""
         nav_links.append(f'<a href="{prefix}{href}"{cls}>{html.escape(label)}</a>')
+    styles = [f'<link rel="stylesheet" href="{prefix}css/style.css">']
+    for st in (extra_styles or []):
+        styles.append(f'<link rel="stylesheet" href="{prefix}{st}">')
     scripts = [f'<script type="module" src="{prefix}js/app.js"></script>']
     for sc in (extra_scripts or []):
         scripts.append(f'<script type="module" src="{prefix}{sc}"></script>')
@@ -360,7 +364,7 @@ def render_shell(title: str, active: str, body_html: str, prefix: str = "", extr
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} · Modular Rack &amp; Cartridge Ecosystem</title>
   <meta name="description" content="{html.escape(description)}">
-  <link rel="stylesheet" href="{prefix}css/style.css">
+  {"".join(styles)}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -434,9 +438,9 @@ def build_index_page() -> str:
       <h1>One Truck, Many Missions: The USB-C Standard for Commercial Fleets</h1>
       <p class="hero-lead">Australian councils, fire brigades, national parks, and rural health services spend millions on single-purpose trucks that sit idle most of the year. This open standard lets any standard truck swap between bushfire attack, flood response, mobile clinics, cold-chain harvest, and civil works in minutes &mdash; cutting upfront fleet costs while keeping manufacturing jobs in regional Australia.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="brief.html">Read 2-Min Parliamentary Brief</a>
-        <a class="btn btn-secondary" href="media.html">Browse 15-Slide Deck</a>
-        <a class="btn btn-secondary" href="economics.html">Taxpayer BCR &amp; Economics</a>
+        <a class="btn btn-primary" href="play.html">Launch 3D Sandbox (WebGPU/WebGL2)</a>
+        <a class="btn btn-secondary" href="brief.html">Read 2-Min Brief</a>
+        <a class="btn btn-secondary" href="media.html">15-Slide Deck</a>
       </div>
     </div>
     <figure class="hero-visual" style="margin:0;">
@@ -1608,6 +1612,120 @@ def build_doc_reader_page(doc: dict) -> str:
     return render_shell(doc["shortTitle"], "documents.html", body, prefix="../")
 
 
+def build_play_page() -> str:
+    body = """
+<div class="game-shell" aria-label="Interactive 3D Transport Cassettes Sandbox">
+  <!-- LEFT PANEL: Fleet, 187-SKU Warehouse & Jobs -->
+  <aside class="game-panel" aria-label="Trucks, Cassettes and Jobs">
+    <div class="game-tabs" role="tablist">
+      <button type="button" class="game-tab is-active" data-left-tab="fleet" role="tab">Truck &amp; Crown</button>
+      <button type="button" class="game-tab" data-left-tab="warehouse" role="tab">187 SKUs</button>
+      <button type="button" class="game-tab" data-left-tab="jobs" role="tab">Jobs (5)</button>
+    </div>
+
+    <div class="game-panel-body" data-left-pane="fleet" style="display:flex;">
+      <div>
+        <strong style="font-size:0.74rem;color:#f6c978;text-transform:uppercase;">Select Cab &amp; Rack Class</strong>
+        <div id="truck-list" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.35rem;"></div>
+      </div>
+      <div>
+        <strong style="font-size:0.74rem;color:#f6c978;text-transform:uppercase;">Layer-4 Crown &amp; Handling</strong>
+        <div id="crown-list" style="display:flex;flex-direction:column;gap:0.3rem;margin-top:0.35rem;"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+          <strong style="font-size:0.74rem;color:#f6c978;text-transform:uppercase;">Rack Bays</strong>
+          <button type="button" class="hud-btn" id="btn-clear-bays">Clear All</button>
+        </div>
+        <div id="bay-grid" class="bay-grid"></div>
+      </div>
+    </div>
+
+    <div class="game-panel-body" data-left-pane="warehouse" style="display:none;">
+      <input type="search" id="sku-search" class="game-input" placeholder="Search 187 SKUs (e.g. FIR, CLD, septic, water)…">
+      <select id="sku-family-filter" class="game-select" aria-label="Filter by family">
+        <option value="ALL">All 8 Families</option>
+      </select>
+      <label class="game-toggle">
+        <span>24 Hero Showcase Cassettes only</span>
+        <input type="checkbox" id="sku-hero-only" checked>
+      </label>
+      <div id="sku-count-label" style="font-size:0.68rem;color:#8aa3ba;"></div>
+      <div id="sku-list" class="sku-list"></div>
+    </div>
+
+    <div class="game-panel-body" data-left-pane="jobs" style="display:none;">
+      <p style="margin:0;font-size:0.72rem;color:#9fb4c8;">Pick a contract to test how one modular fleet transitions between warehouse, port, campground, fireground, and outback relief missions.</p>
+      <div id="job-list" style="display:flex;flex-direction:column;gap:0.38rem;"></div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Full-bleed QualiaPortal WebGPU / WebGL2 3D Canvas -->
+  <section class="game-viewport" aria-label="QualiaPortal 3D Viewport">
+    <div id="game-canvas-host">
+      <canvas id="qualia-game-canvas"></canvas>
+    </div>
+
+    <div class="hud-top-bar">
+      <div class="hud-group">
+        <span class="hud-pill ok" id="hud-backend-pill">Renderer: Booting…</span>
+        <span class="hud-pill" title="Zero GLB files — pure QualiaDB .10d v2, .hmc, and .q42 containers">Pure .10d v2 · 0 GLB</span>
+        <span class="hud-pill ok" id="hud-gate-pill">Gate 1–4: PASS</span>
+      </div>
+      <div class="hud-group">
+        <button type="button" class="hud-btn is-active" data-env-btn="warehouse">Warehouse</button>
+        <button type="button" class="hud-btn" data-env-btn="port">Port</button>
+        <button type="button" class="hud-btn" data-env-btn="campground">Campground</button>
+        <button type="button" class="hud-btn" data-env-btn="fireground">Fire / Outback</button>
+        <button type="button" class="hud-btn" id="hud-backend-toggle">Switch to WebGL2</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom-bar">
+      <div class="hud-toast" id="hud-toast">Loading QualiaPortal WASM runtime…</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.35rem;pointer-events:auto;">
+        <div class="hud-group">
+          <button type="button" class="hud-btn is-active" data-cam-mode="orbit">Orbit</button>
+          <button type="button" class="hud-btn" data-cam-mode="chase">Chase</button>
+          <button type="button" class="hud-btn" data-cam-mode="crane">Crane</button>
+        </div>
+        <div class="drive-pad" aria-label="On-screen driving controls">
+          <span></span>
+          <button type="button" data-drive-key="KeyW" title="Forward (W)">▲</button>
+          <span></span>
+          <button type="button" data-drive-key="KeyA" title="Steer Left (A)">◀</button>
+          <button type="button" data-drive-key="KeyS" title="Reverse (S)">▼</button>
+          <button type="button" data-drive-key="KeyD" title="Steer Right (D)">▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-loading" id="game-loading">
+      <strong style="font-size:1.05rem;color:#f6c978;">Booting QualiaPortal 3D Sandbox</strong>
+      <p id="game-loading-msg" style="margin:0;color:#b7c8d6;font-size:0.84rem;">Initialising WebGPU / WebGL2 WASM engine…</p>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL: Live IOT-RCK-CORD Telemetry & .q42 SHACL Gate 1–4 -->
+  <aside class="game-panel" aria-label="Live Telemetry and Gate 1-4 Compliance">
+    <div class="game-panel-head">
+      <h2>IOT-RCK-CORD Telemetry</h2>
+      <span style="font-size:0.65rem;color:#8aa3ba;">Live .q42</span>
+    </div>
+    <div class="game-panel-body" id="telemetry-body"></div>
+  </aside>
+</div>
+"""
+    return render_shell(
+        "3D Modular Truck & Cassette Sandbox",
+        "play.html",
+        body,
+        extra_styles=["css/game.css"],
+        extra_scripts=["js/game-sandbox.js"],
+        description="Interactive pure-QualiaDB (.10d v2 / .q42) WebGPU & WebGL2 3D sandbox showcasing all 5 truck rack classes, 187 cartridge SKUs, smart warehouse, port, campground, and emergency missions.",
+    )
+
+
 def build_qualia_lab_page() -> str:
     body = """
 <section class="page-banner">
@@ -1818,6 +1936,7 @@ def build() -> None:
 
     # 4. Generate all HTML pages
     (OUT / "index.html").write_text(build_index_page(), encoding="utf-8")
+    (OUT / "play.html").write_text(build_play_page(), encoding="utf-8")
     (OUT / "brief.html").write_text(build_brief_page(), encoding="utf-8")
     (OUT / "architecture.html").write_text(build_architecture_page(), encoding="utf-8")
     (OUT / "media.html").write_text(build_media_page(), encoding="utf-8")
@@ -1833,6 +1952,9 @@ def build() -> None:
     # 5. Write data/site-manifest.json with SHA-256 digests of sealed artefacts
     manifest_files = [
         "data/transport-cassettes.q42",
+        "data/game-catalog.q42",
+        "data/game-catalog.json",
+        "assets/game/asset-manifest.json",
         "ontology/transport-cassettes.n3",
         "ontology/cartridge-shapes.ttl",
         "manifest.q42.yaml",
