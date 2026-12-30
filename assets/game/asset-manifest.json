@@ -3,10 +3,10 @@
   "format": "pure-qualiadb-10d-v2",
   "glbCount": 0,
   "maxTextureDimension": 2048,
-  "prototypeCount": 37,
-  "totalTriangles": 36176,
-  "totalIndices": 108528,
-  "totalBytes": 1590016,
+  "prototypeCount": 51,
+  "totalTriangles": 39488,
+  "totalIndices": 118464,
+  "totalBytes": 1869568,
   "prototypes": [
     {
       "id": "truck-cab-n45",
@@ -673,6 +673,258 @@
       "materials": 14,
       "firstIndex": 101808,
       "indexCount": 6720
+    },
+    {
+      "id": "truck-cab-ev800",
+      "path": "assets/game/hosts/truck-cab-ev800.10d",
+      "kind": "cab",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 24576,
+      "sha256": "5d73630c10efe67922aa0a104aed1ec68574d2b8208263f98ecb20f75c13a3f4",
+      "vertices": 472,
+      "triangles": 368,
+      "materials": 11,
+      "firstIndex": 108528,
+      "indexCount": 1104
+    },
+    {
+      "id": "host-trawler",
+      "path": "assets/game/hosts/host-trawler.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 17088,
+      "sha256": "c695fe6f8420c4350c428f2f1a1c0a6caa71eccc46bce450517c9a320b5db1ad",
+      "vertices": 262,
+      "triangles": 120,
+      "materials": 6,
+      "firstIndex": 109632,
+      "indexCount": 360
+    },
+    {
+      "id": "host-barge",
+      "path": "assets/game/hosts/host-barge.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 17408,
+      "sha256": "e8b0438456597ab20b4f10ada435b87603e669c84deac78069c3b8e3b222015b",
+      "vertices": 288,
+      "triangles": 96,
+      "materials": 6,
+      "firstIndex": 109992,
+      "indexCount": 288
+    },
+    {
+      "id": "host-tractor-sled",
+      "path": "assets/game/hosts/host-tractor-sled.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 39424,
+      "sha256": "93983f19b5d12c5f2c5402f8e27d65bb22b83eac73fb8bb480692a748c3b9872",
+      "vertices": 600,
+      "triangles": 832,
+      "materials": 16,
+      "firstIndex": 110280,
+      "indexCount": 2496
+    },
+    {
+      "id": "host-abattoir-bay",
+      "path": "assets/game/hosts/host-abattoir-bay.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 17024,
+      "sha256": "7f4c35ad24c6ee555dccd91e77f7d40891e088682f2e566d4a9cdfc8f2124eb6",
+      "vertices": 236,
+      "triangles": 144,
+      "materials": 6,
+      "firstIndex": 112776,
+      "indexCount": 432
+    },
+    {
+      "id": "host-iso-liner",
+      "path": "assets/game/hosts/host-iso-liner.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 16000,
+      "sha256": "7d6f92c2100b2fba4fa202ad7c28fd5709254faa08ec811a085bc3c5dd0ad39d",
+      "vertices": 240,
+      "triangles": 80,
+      "materials": 5,
+      "firstIndex": 113208,
+      "indexCount": 240
+    },
+    {
+      "id": "host-air-uld",
+      "path": "assets/game/hosts/host-air-uld.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 16064,
+      "sha256": "f380584cdad81bd4e91674deeaffa3b9e43f2964d05cfd18e52b125394c3e2a1",
+      "vertices": 240,
+      "triangles": 80,
+      "materials": 5,
+      "firstIndex": 113448,
+      "indexCount": 240
+    },
+    {
+      "id": "host-helicopter",
+      "path": "assets/game/hosts/host-helicopter.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 19776,
+      "sha256": "659c98644db0801bc34afcfd16e54f6f78d1e6fc397d37f45e9ac2877f846d98",
+      "vertices": 354,
+      "triangles": 144,
+      "materials": 8,
+      "firstIndex": 113688,
+      "indexCount": 432
+    },
+    {
+      "id": "host-rail-flatwagon",
+      "path": "assets/game/hosts/host-rail-flatwagon.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 29120,
+      "sha256": "28b0b816367df318300fdb7a8ab317285f4a8363e8c8f74914a3e0fc9148b88a",
+      "vertices": 560,
+      "triangles": 608,
+      "materials": 14,
+      "firstIndex": 114120,
+      "indexCount": 1824
+    },
+    {
+      "id": "host-dolly",
+      "path": "assets/game/hosts/host-dolly.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 23616,
+      "sha256": "0d5166255e5888406f11dc32d53b94886a08b32fac4359ac8b39e1d10dbe2297",
+      "vertices": 368,
+      "triangles": 544,
+      "materials": 10,
+      "firstIndex": 115944,
+      "indexCount": 1632
+    },
+    {
+      "id": "host-ugv-tracked",
+      "path": "assets/game/hosts/host-ugv-tracked.10d",
+      "kind": "host",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 15680,
+      "sha256": "d7c6b6cdc0861984f49c3247ba7aae83b135a8d273bce77351b0fed02c61ab11",
+      "vertices": 214,
+      "triangles": 104,
+      "materials": 5,
+      "firstIndex": 117576,
+      "indexCount": 312
+    },
+    {
+      "id": "env-biome-alpine",
+      "path": "assets/game/hosts/env-biome-alpine.10d",
+      "kind": "biome",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 14592,
+      "sha256": "e32c7d64878dd23525788775ed089006fd6542813611f0f65ef58508449fcd9b",
+      "vertices": 192,
+      "triangles": 64,
+      "materials": 4,
+      "firstIndex": 117888,
+      "indexCount": 192
+    },
+    {
+      "id": "env-biome-outback",
+      "path": "assets/game/hosts/env-biome-outback.10d",
+      "kind": "biome",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 14656,
+      "sha256": "a4d7ea70d2788c579d5029cf76b5efd60924280a03032711e918ba22409fbd5f",
+      "vertices": 192,
+      "triangles": 64,
+      "materials": 4,
+      "firstIndex": 118080,
+      "indexCount": 192
+    },
+    {
+      "id": "env-biome-archipelago",
+      "path": "assets/game/hosts/env-biome-archipelago.10d",
+      "kind": "biome",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bytes": 14528,
+      "sha256": "b738ca0d5209f6334b15d258c92765f4b592cbc27dfcfd3f7dd9afb0471d463a",
+      "vertices": 192,
+      "triangles": 64,
+      "materials": 4,
+      "firstIndex": 118272,
+      "indexCount": 192
     }
   ]
 }

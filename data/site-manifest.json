@@ -32,8 +32,8 @@
       "sha256": "991efd917a8c974cdecc375e5a103b57bc17e6ab40202b7844b2e3b2688a94e9"
     },
     "assets/game/asset-manifest.json": {
-      "bytes": 16088,
-      "sha256": "174c621c45ae3a0d5f691f529d0435b3845e9188afdab82b3b08f3ec2643e605"
+      "bytes": 22170,
+      "sha256": "8c4302b6b804e804bc9f349440f047d726830d0608aafb40b3d747bbfb1315bb"
     },
     "ontology/transport-cassettes.n3": {
       "bytes": 18059,

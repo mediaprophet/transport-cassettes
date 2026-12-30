@@ -1,0 +1,20 @@
+{
+  "name": "spine-slice-sim",
+  "type": "module",
+  "collaborators": [
+    "Timothy Charles Holborn <timothy.holborn@gmail.com>"
+  ],
+  "description": "SPINE & SLICE deterministic multi-physics, 48 V DC nodal, hydronic enthalpy, 36-rule SHACL/N3Logic sentinel, A* puzzle-deck cycler, and 4-gate workbench engine (Rust/WASM).",
+  "version": "0.1.0",
+  "license": "LicenseRef-CC-BY-NC-ND-4.0",
+  "files": [
+    "spine_slice_sim_bg.wasm",
+    "spine_slice_sim.js",
+    "spine_slice_sim.d.ts"
+  ],
+  "main": "spine_slice_sim.js",
+  "types": "spine_slice_sim.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
