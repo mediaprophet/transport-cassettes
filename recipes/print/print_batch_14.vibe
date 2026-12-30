@@ -1,0 +1,157 @@
+// Print Batch 14 (6 SKUs @ 1:24 scale)
+// Millimetre-precise scale model fabrication via Synth STEP->DFM->3MF Core.
+// Copyright (c) 2026 Timothy Charles Holborn | CC BY-NC-ND 4.0 + Tier M0 Commons
+
+requires [capability("capability.invoke")];
+
+let l_1 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_2 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_1, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_3 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_2, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_JET_plinth" });
+let am_4 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_3.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_JET_plinth" });
+let l_5 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_6 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_5, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_7 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_6, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_JET_zif" });
+let am_8 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_7.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_JET_zif" });
+let l_9 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01792,0.00500,-0.01610],[0.01792,0.00500,-0.01610],[0.01792,0.00500,0.01610],[-0.01792,0.00500,0.01610]],[[-0.01792,0.01331,-0.01610],[0.01792,0.01331,-0.01610],[0.01792,0.01331,0.01610],[-0.01792,0.01331,0.01610]]], interpolation: "linear", samples: 1, caps: true });
+let s_10 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_9, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_11 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_10, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_JET_rack" });
+let am_12 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_11.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_JET_rack" });
+let l_13 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00350,0.01331,-0.00350],[0.00350,0.01331,-0.00350],[0.00350,0.01331,0.00350],[-0.00350,0.01331,0.00350]],[[-0.00350,0.02206,-0.00350],[0.00350,0.02206,-0.00350],[0.00350,0.02206,0.00350],[-0.00350,0.02206,0.00350]]], interpolation: "linear", samples: 1, caps: true });
+let s_14 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_13, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_15 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_14, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_JET_mast" });
+let am_16 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_15.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_JET_mast" });
+let dfm_17 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_4.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_18 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_4.mesh,am_8.mesh,am_12.mesh,am_16.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_19 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_4.mesh, name: "TNK-FUE-JET_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_8.mesh, name: "TNK-FUE-JET_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_12.mesh, name: "RADIO_BAY", color: [0.903,0.635,0.116,1.0] },{ mesh: am_16.mesh, name: "MAST", color: [0.740,0.780,0.830,1.0] }] });
+let l_20 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_21 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_20, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_22 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_21, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_plinth" });
+let am_23 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_22.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_plinth" });
+let l_24 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_25 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_24, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_26 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_25, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_zif" });
+let am_27 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_26.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_zif" });
+let l_28 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01708,0.00500,-0.01437],[0.01708,0.00500,-0.01437],[0.01708,0.00500,0.01437],[-0.01708,0.00500,0.01437]],[[-0.01708,0.00915,-0.01437],[0.01708,0.00915,-0.01437],[0.01708,0.00915,0.01437],[-0.01708,0.00915,0.01437]]], interpolation: "linear", samples: 1, caps: true });
+let s_29 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_28, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_30 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_29, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_cradle" });
+let am_31 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_30.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_cradle" });
+let l_32 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01833,0.00915,-0.01380],[0.01833,0.00915,-0.01380],[0.01833,0.00915,0.01380],[-0.01833,0.00915,0.01380]],[[-0.01833,0.01776,-0.01380],[0.01833,0.01776,-0.01380],[0.01833,0.01776,0.01380],[-0.01833,0.01776,0.01380]]], interpolation: "linear", samples: 1, caps: true });
+let s_33 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_32, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_34 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_33, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_vessel" });
+let am_35 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_34.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_vessel" });
+let l_36 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00583,0.01776,-0.00537],[0.00583,0.01776,-0.00537],[0.00583,0.01776,0.00537],[-0.00583,0.01776,0.00537]],[[-0.00583,0.01983,-0.00537],[0.00583,0.01983,-0.00537],[0.00583,0.01983,0.00537],[-0.00583,0.01983,0.00537]]], interpolation: "linear", samples: 1, caps: true });
+let s_37 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_36, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_38 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_37, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_dome" });
+let am_39 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_38.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_SYN_dome" });
+let dfm_40 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_23.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_41 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_23.mesh,am_27.mesh,am_31.mesh,am_35.mesh,am_39.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_42 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_23.mesh, name: "TNK-FUE-SYN_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_27.mesh, name: "TNK-FUE-SYN_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_31.mesh, name: "CRADLE", color: [0.140,0.160,0.200,1.0] },{ mesh: am_35.mesh, name: "VESSEL", color: [0.891,0.624,0.173,1.0] },{ mesh: am_39.mesh, name: "FILL_DOME", color: [0.740,0.780,0.830,1.0] }] });
+let l_43 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_44 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_43, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_45 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_44, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_ULP_plinth" });
+let am_46 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_45.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_ULP_plinth" });
+let l_47 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_48 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_47, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_49 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_48, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_ULP_zif" });
+let am_50 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_49.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_ULP_zif" });
+let l_51 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01917,0.00500,-0.01687],[0.01917,0.00500,-0.01687],[0.01917,0.00500,0.01687],[-0.01917,0.00500,0.01687]],[[-0.01917,0.01484,-0.01687],[0.01917,0.01484,-0.01687],[0.01917,0.01484,0.01687],[-0.01917,0.01484,0.01687]]], interpolation: "linear", samples: 1, caps: true });
+let s_52 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_51, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_53 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_52, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_ULP_body" });
+let am_54 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_53.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_ULP_body" });
+let l_55 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01500,0.01484,-0.01303],[0.01500,0.01484,-0.01303],[0.01500,0.01484,0.01303],[-0.01500,0.01484,0.01303]],[[-0.01500,0.01676,-0.01303],[0.01500,0.01676,-0.01303],[0.01500,0.01676,0.01303],[-0.01500,0.01676,0.01303]]], interpolation: "linear", samples: 1, caps: true });
+let s_56 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_55, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_57 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_56, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_ULP_cap" });
+let am_58 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_57.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_FUE_ULP_cap" });
+let dfm_59 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_46.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_60 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_46.mesh,am_50.mesh,am_54.mesh,am_58.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_61 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_46.mesh, name: "TNK-FUE-ULP_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_50.mesh, name: "TNK-FUE-ULP_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_54.mesh, name: "BODY", color: [0.960,0.653,0.105,1.0] },{ mesh: am_58.mesh, name: "CAP", color: [0.531,0.672,0.188,1.0] }] });
+let l_62 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_63 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_62, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_64 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_63, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_plinth" });
+let am_65 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_64.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_plinth" });
+let l_66 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_67 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_66, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_68 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_67, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_zif" });
+let am_69 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_68.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_zif" });
+let l_70 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01917,0.00500,-0.01687],[0.00000,0.00500,-0.01687],[0.00000,0.00500,0.01687],[-0.01917,0.00500,0.01687]],[[-0.01917,0.01484,-0.01687],[0.00000,0.01484,-0.01687],[0.00000,0.01484,0.01687],[-0.01917,0.01484,0.01687]]], interpolation: "linear", samples: 1, caps: true });
+let s_71 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_70, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_72 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_71, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_tank" });
+let am_73 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_72.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_tank" });
+let l_74 = capability.invoke("hypermedia.manifold.loft", { sections: [[[0.00000,0.00500,-0.01380],[0.01833,0.00500,-0.01380],[0.01833,0.00500,0.01380],[0.00000,0.00500,0.01380]],[[0.00000,0.01076,-0.01380],[0.01833,0.01076,-0.01380],[0.01833,0.01076,0.01380],[0.00000,0.01076,0.01380]]], interpolation: "linear", samples: 1, caps: true });
+let s_75 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_74, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_76 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_75, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_pump" });
+let am_77 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_76.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_pump" });
+let l_78 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01917,0.01484,-0.01687],[0.01833,0.01484,-0.01687],[0.01833,0.01484,-0.01246],[-0.01917,0.01484,-0.01246]],[[-0.01917,0.01644,-0.01687],[0.01833,0.01644,-0.01687],[0.01833,0.01644,-0.01246],[-0.01917,0.01644,-0.01246]]], interpolation: "linear", samples: 1, caps: true });
+let s_79 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_78, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_80 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_79, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_cage" });
+let am_81 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_80.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_OIL_HYD_cage" });
+let dfm_82 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_65.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_83 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_65.mesh,am_69.mesh,am_73.mesh,am_77.mesh,am_81.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_84 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_65.mesh, name: "TNK-OIL-HYD_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_69.mesh, name: "TNK-OIL-HYD_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_73.mesh, name: "MAIN_MODULE", color: [0.954,0.617,0.184,1.0] },{ mesh: am_77.mesh, name: "PUMP_UNIT", color: [0.740,0.780,0.830,1.0] },{ mesh: am_81.mesh, name: "ROLL_CAGE", color: [0.950,0.740,0.120,1.0] }] });
+let l_85 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_86 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_85, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_87 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_86, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_plinth" });
+let am_88 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_87.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_plinth" });
+let l_89 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_90 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_89, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_91 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_90, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_zif" });
+let am_92 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_91.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_zif" });
+let l_93 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01708,0.00500,-0.01437],[0.01708,0.00500,-0.01437],[0.01708,0.00500,0.01437],[-0.01708,0.00500,0.01437]],[[-0.01708,0.00836,-0.01437],[0.01708,0.00836,-0.01437],[0.01708,0.00836,0.01437],[-0.01708,0.00836,0.01437]]], interpolation: "linear", samples: 1, caps: true });
+let s_94 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_93, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_95 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_94, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_cradle" });
+let am_96 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_95.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_cradle" });
+let l_97 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01833,0.00836,-0.01380],[0.01833,0.00836,-0.01380],[0.01833,0.00836,0.01380],[-0.01833,0.00836,0.01380]],[[-0.01833,0.01532,-0.01380],[0.01833,0.01532,-0.01380],[0.01833,0.01532,0.01380],[-0.01833,0.01532,0.01380]]], interpolation: "linear", samples: 1, caps: true });
+let s_98 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_97, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_99 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_98, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_vessel" });
+let am_100 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_99.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_vessel" });
+let l_101 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00583,0.01532,-0.00537],[0.00583,0.01532,-0.00537],[0.00583,0.01532,0.00537],[-0.00583,0.01532,0.00537]],[[-0.00583,0.01700,-0.00537],[0.00583,0.01700,-0.00537],[0.00583,0.01700,0.00537],[-0.00583,0.01700,0.00537]]], interpolation: "linear", samples: 1, caps: true });
+let s_102 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_101, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_103 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_102, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_dome" });
+let am_104 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_103.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_BIO_dome" });
+let dfm_105 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_88.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_106 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_88.mesh,am_92.mesh,am_96.mesh,am_100.mesh,am_104.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_107 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_88.mesh, name: "TNK-WST-BIO_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_92.mesh, name: "TNK-WST-BIO_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_96.mesh, name: "CRADLE", color: [0.140,0.160,0.200,1.0] },{ mesh: am_100.mesh, name: "VESSEL", color: [0.931,0.676,0.084,1.0] },{ mesh: am_104.mesh, name: "FILL_DOME", color: [0.740,0.780,0.830,1.0] }] });
+let l_108 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_109 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_108, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_110 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_109, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_plinth" });
+let am_111 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_110.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_plinth" });
+let l_112 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_113 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_112, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_114 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_113, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_zif" });
+let am_115 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_114.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_zif" });
+let l_116 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01708,0.00500,-0.01437],[0.01708,0.00500,-0.01437],[0.01708,0.00500,0.01437],[-0.01708,0.00500,0.01437]],[[-0.01708,0.00915,-0.01437],[0.01708,0.00915,-0.01437],[0.01708,0.00915,0.01437],[-0.01708,0.00915,0.01437]]], interpolation: "linear", samples: 1, caps: true });
+let s_117 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_116, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_118 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_117, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_cradle" });
+let am_119 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_118.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_cradle" });
+let l_120 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01833,0.00915,-0.01380],[0.01833,0.00915,-0.01380],[0.01833,0.00915,0.01380],[-0.01833,0.00915,0.01380]],[[-0.01833,0.01776,-0.01380],[0.01833,0.01776,-0.01380],[0.01833,0.01776,0.01380],[-0.01833,0.01776,0.01380]]], interpolation: "linear", samples: 1, caps: true });
+let s_121 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_120, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_122 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_121, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_vessel" });
+let am_123 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_122.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_vessel" });
+let l_124 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00583,0.01776,-0.00537],[0.00583,0.01776,-0.00537],[0.00583,0.01776,0.00537],[-0.00583,0.01776,0.00537]],[[-0.00583,0.01983,-0.00537],[0.00583,0.01983,-0.00537],[0.00583,0.01983,0.00537],[-0.00583,0.01983,0.00537]]], interpolation: "linear", samples: 1, caps: true });
+let s_125 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_124, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_126 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_125, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_dome" });
+let am_127 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_126.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#TNK_WST_CHM_dome" });
+let dfm_128 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_111.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_129 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_111.mesh,am_115.mesh,am_119.mesh,am_123.mesh,am_127.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_130 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_111.mesh, name: "TNK-WST-CHM_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_115.mesh, name: "TNK-WST-CHM_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_119.mesh, name: "CRADLE", color: [0.140,0.160,0.200,1.0] },{ mesh: am_123.mesh, name: "VESSEL", color: [0.880,0.618,0.112,1.0] },{ mesh: am_127.mesh, name: "FILL_DOME", color: [0.740,0.780,0.830,1.0] }] });
+
+let mut asset = { files: [
+    { key: "TNK-FUE-JET-1to24.3mf", resource: pkg_19.asset },
+    { key: "TNK-FUE-JET-1to24.print-receipt.q42", resource: pkg_19.receipt },
+    { key: "TNK-FUE-JET-1to24.dfm.json", resource: dfm_17.receipt },
+    { key: "TNK-FUE-SYN-1to24.3mf", resource: pkg_42.asset },
+    { key: "TNK-FUE-SYN-1to24.print-receipt.q42", resource: pkg_42.receipt },
+    { key: "TNK-FUE-SYN-1to24.dfm.json", resource: dfm_40.receipt },
+    { key: "TNK-FUE-ULP-1to24.3mf", resource: pkg_61.asset },
+    { key: "TNK-FUE-ULP-1to24.print-receipt.q42", resource: pkg_61.receipt },
+    { key: "TNK-FUE-ULP-1to24.dfm.json", resource: dfm_59.receipt },
+    { key: "TNK-OIL-HYD-1to24.3mf", resource: pkg_84.asset },
+    { key: "TNK-OIL-HYD-1to24.print-receipt.q42", resource: pkg_84.receipt },
+    { key: "TNK-OIL-HYD-1to24.dfm.json", resource: dfm_82.receipt },
+    { key: "TNK-WST-BIO-1to24.3mf", resource: pkg_107.asset },
+    { key: "TNK-WST-BIO-1to24.print-receipt.q42", resource: pkg_107.receipt },
+    { key: "TNK-WST-BIO-1to24.dfm.json", resource: dfm_105.receipt },
+    { key: "TNK-WST-CHM-1to24.3mf", resource: pkg_130.asset },
+    { key: "TNK-WST-CHM-1to24.print-receipt.q42", resource: pkg_130.receipt },
+    { key: "TNK-WST-CHM-1to24.dfm.json", resource: dfm_128.receipt }
+] };

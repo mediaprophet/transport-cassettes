@@ -1,0 +1,63 @@
+// 5 Truck Rack Chassis @ 1:24 (sliding-dovetail bed splitting where >220mm)
+// Millimetre-precise scale model fabrication via Synth STEP->DFM->3MF Core.
+// Copyright (c) 2026 Timothy Charles Holborn | CC BY-NC-ND 4.0 + Tier M0 Commons
+
+requires [capability("capability.invoke")];
+
+let l_1 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.04667,0.00000,-0.04063],[0.04667,0.00000,-0.04063],[0.04667,0.00000,0.04063],[-0.04667,0.00000,0.04063]],[[-0.04667,0.01400,-0.04063],[0.04667,0.01400,-0.04063],[0.04667,0.01400,0.04063],[-0.04667,0.01400,0.04063]]], interpolation: "linear", samples: 1, caps: true });
+let s_2 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_1, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_3 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_2, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_N45_deck" });
+let am_4 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_3.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_N45_deck" });
+let dfm_5 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_4.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_6 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_4.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_7 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_4.mesh, name: "RACK-N45_DECK", color: [0.340,0.400,0.470,1.0] }] });
+let l_8 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.06896,0.00000,-0.04500],[0.06896,0.00000,-0.04500],[0.06896,0.00000,0.04500],[-0.06896,0.00000,0.04500]],[[-0.06896,0.01400,-0.04500],[0.06896,0.01400,-0.04500],[0.06896,0.01400,0.04500],[-0.06896,0.01400,0.04500]]], interpolation: "linear", samples: 1, caps: true });
+let s_9 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_8, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_10 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_9, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_N80_S_deck" });
+let am_11 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_10.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_N80_S_deck" });
+let dfm_12 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_11.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_13 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_11.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_14 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_11.mesh, name: "RACK-N80-S_DECK", color: [0.340,0.400,0.470,1.0] }] });
+let l_15 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.09125,0.00000,-0.05104],[0.09125,0.00000,-0.05104],[0.09125,0.00000,0.05104],[-0.09125,0.00000,0.05104]],[[-0.09125,0.01400,-0.05104],[0.09125,0.01400,-0.05104],[0.09125,0.01400,0.05104],[-0.09125,0.01400,0.05104]]], interpolation: "linear", samples: 1, caps: true });
+let s_16 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_15, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_17 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_16, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_F140_M_deck" });
+let am_18 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_17.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_F140_M_deck" });
+let dfm_19 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_18.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_20 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_18.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_21 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_18.mesh, name: "RACK-F140-M_DECK", color: [0.340,0.400,0.470,1.0] }] });
+let l_22 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.13583,0.00000,-0.05167],[0.13583,0.00000,-0.05167],[0.13583,0.00000,0.05167],[-0.13583,0.00000,0.05167]],[[-0.13583,0.01400,-0.05167],[0.13583,0.01400,-0.05167],[0.13583,0.01400,0.05167],[-0.13583,0.01400,0.05167]]], interpolation: "linear", samples: 1, caps: true });
+let s_23 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_22, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_24 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_23, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_F240_L_deck" });
+let am_25 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_24.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_F240_L_deck" });
+let dfm_26 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_25.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let sp_29 = capability.invoke("hypermedia.fabrication.split_joinery_assembly", { mesh: am_25.mesh, joinery_kind: "sliding_dovetail", build_envelope_mm: [220.0, 220.0, 250.0], clearance_mm: 0.25, rail_neck_width_mm: 4.0, rail_depth_mm: 2.5, rail_side_angle_deg: 15.0, minimum_stock_mm: 1.5 });
+let nst_27 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: sp_29.parts, build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_28 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: sp_29.parts });
+let l_30 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.18042,0.00000,-0.05167],[0.18042,0.00000,-0.05167],[0.18042,0.00000,0.05167],[-0.18042,0.00000,0.05167]],[[-0.18042,0.01400,-0.05167],[0.18042,0.01400,-0.05167],[0.18042,0.01400,0.05167],[-0.18042,0.01400,0.05167]]], interpolation: "linear", samples: 1, caps: true });
+let s_31 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_30, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_32 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_31, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_FY320_XL_deck" });
+let am_33 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_32.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#RACK_FY320_XL_deck" });
+let dfm_34 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_33.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let sp_37 = capability.invoke("hypermedia.fabrication.split_joinery_assembly", { mesh: am_33.mesh, joinery_kind: "sliding_dovetail", build_envelope_mm: [220.0, 220.0, 250.0], clearance_mm: 0.25, rail_neck_width_mm: 4.0, rail_depth_mm: 2.5, rail_side_angle_deg: 15.0, minimum_stock_mm: 1.5 });
+let nst_35 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: sp_37.parts, build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_36 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: sp_37.parts });
+
+let mut asset = { files: [
+    { key: "RACK-N45-1to24.3mf", resource: pkg_7.asset },
+    { key: "RACK-N45-1to24.print-receipt.q42", resource: pkg_7.receipt },
+    { key: "RACK-N45-1to24.dfm.json", resource: dfm_5.receipt },
+    { key: "RACK-N80-S-1to24.3mf", resource: pkg_14.asset },
+    { key: "RACK-N80-S-1to24.print-receipt.q42", resource: pkg_14.receipt },
+    { key: "RACK-N80-S-1to24.dfm.json", resource: dfm_12.receipt },
+    { key: "RACK-F140-M-1to24.3mf", resource: pkg_21.asset },
+    { key: "RACK-F140-M-1to24.print-receipt.q42", resource: pkg_21.receipt },
+    { key: "RACK-F140-M-1to24.dfm.json", resource: dfm_19.receipt },
+    { key: "RACK-F240-L-1to24.split-receipt.q42", resource: sp_29.receipt },
+    { key: "RACK-F240-L-1to24.3mf", resource: pkg_28.asset },
+    { key: "RACK-F240-L-1to24.print-receipt.q42", resource: pkg_28.receipt },
+    { key: "RACK-F240-L-1to24.dfm.json", resource: dfm_26.receipt },
+    { key: "RACK-FY320-XL-1to24.split-receipt.q42", resource: sp_37.receipt },
+    { key: "RACK-FY320-XL-1to24.3mf", resource: pkg_36.asset },
+    { key: "RACK-FY320-XL-1to24.print-receipt.q42", resource: pkg_36.receipt },
+    { key: "RACK-FY320-XL-1to24.dfm.json", resource: dfm_34.receipt }
+] };

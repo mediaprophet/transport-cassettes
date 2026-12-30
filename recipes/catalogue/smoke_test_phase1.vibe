@@ -1,0 +1,110 @@
+// Phase 1 Smoke Test — PLINTH-STD-1X1 (1:24 printable), FIR-PMP-01 (.10d v2 + SKL2 + HLR SVG + Equilibrium),
+// and RACK-FY320-XL sliding-dovetail bed splitting.
+// Copyright (c) 2026 Timothy Charles Holborn | CC BY-NC-ND 4.0 + Tier M0 Commons
+
+requires [capability("capability.invoke")];
+
+// 1. Scale 1:24 printable PLINTH-STD-1X1 base block (0.04167m x 0.008m x 0.03833m => 41.67 x 8 x 38.33 mm)
+let plinth_1to24 = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.0208, 0.0, -0.0192], [0.0208, 0.0, -0.0192], [0.0208, 0.0, 0.0192], [-0.0208, 0.0, 0.0192]],
+        [[-0.0208, 0.0080, -0.0192], [0.0208, 0.0080, -0.0192], [0.0208, 0.0080, 0.0192], [-0.0208, 0.0080, 0.0192]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+
+let dfm_plinth = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", {
+    mesh: plinth_1to24,
+    process: "fff",
+    minimum_wall_mm: 1.2,
+    max_overhang_deg: 50.0,
+    build_envelope_mm: [220.0, 220.0, 250.0]
+});
+
+let nest_plinth = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", {
+    parts: [plinth_1to24],
+    build_plate_mm: [220.0, 220.0],
+    max_overhang_deg: 50.0,
+    clearance_mm: 2.0
+});
+
+let pkg_plinth = capability.invoke("hypermedia.fabrication.export_print_package", {
+    format: "3mf_core",
+    parts: [{
+        mesh: plinth_1to24,
+        name: "PLINTH-STD-1X1-1to24",
+        color: [0.35, 0.42, 0.50, 1.0]
+    }]
+});
+
+// 2. Oversized RACK-FY320-XL 1:24 blank (0.361m x 0.012m x 0.103m => 361 x 12 x 103 mm > 220mm bed)
+let rack_xl_blank = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.1805, 0.0, -0.0515], [0.1805, 0.0, -0.0515], [0.1805, 0.0, 0.0515], [-0.1805, 0.0, 0.0515]],
+        [[-0.1805, 0.0120, -0.0515], [0.1805, 0.0120, -0.0515], [0.1805, 0.0120, 0.0515], [-0.1805, 0.0120, 0.0515]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+
+let split_xl = capability.invoke("hypermedia.fabrication.split_joinery_assembly", {
+    mesh: rack_xl_blank,
+    joinery_kind: "sliding_dovetail",
+    build_envelope_mm: [220.0, 220.0, 250.0],
+    clearance_mm: 0.25,
+    rail_neck_width_mm: 6.0,
+    rail_depth_mm: 4.0,
+    rail_side_angle_deg: 20.0,
+    minimum_stock_mm: 2.0
+});
+
+// 3. Full-scale multi-material FIR-PMP-01 assembly -> .10d v2 + Equilibrium + HLR SVG + SKL2
+let p_base = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.50, 0.0, -0.46], [0.50, 0.0, -0.46], [0.50, 0.0, 0.46], [-0.50, 0.0, 0.46]],
+        [[-0.50, 0.10, -0.46], [0.50, 0.10, -0.46], [0.50, 0.10, 0.46], [-0.50, 0.10, 0.46]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let p_tank = capability.invoke("hypermedia.manifold.loft", {
+    sections: [
+        [[-0.46, 0.10, -0.42], [0.02, 0.10, -0.42], [0.02, 0.10, 0.42], [-0.46, 0.10, 0.42]],
+        [[-0.46, 0.78, -0.42], [0.02, 0.78, -0.42], [0.02, 0.78, 0.42], [-0.46, 0.78, 0.42]]
+    ], interpolation: "linear", samples: 1, caps: true
+});
+let fir_asm = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+    title: "FIR-PMP-01 48V Bushfire Pump Smoke Test",
+    parts: [
+        { key: "plinth", mesh: p_base, semantic_id: "FIR-PMP-01#plinth", color: [0.35, 0.40, 0.46, 1.0], roughness: 0.45, metallic: 0.70, shading: "flat" },
+        { key: "tank", mesh: p_tank, semantic_id: "FIR-PMP-01#tank", color: [0.82, 0.16, 0.14, 1.0], roughness: 0.30, metallic: 0.20, shading: "flat" }
+    ]
+});
+
+let eq_fir = capability.invoke("hypermedia.manifold.audit_deadload_structural_equilibrium", {
+    source_10d: fir_asm.container_10d,
+    density_kg_m3: 800.0
+});
+
+let hlr_fir = capability.invoke("hypermedia.discourse.project_hlr_blueprint_svg", {
+    source_10d: fir_asm.container_10d,
+    title: "FIR-PMP-01 48V BUSHFIRE PUMP",
+    unit_scale: 1000.0,
+    unit_label: "mm",
+    show_hidden_lines: true,
+    width: 1000,
+    height: 750
+});
+
+let skl_fir = capability.invoke("hypermedia.kinetics.compile_skl2_rig", {
+    source: fir_asm.container_10d,
+    joints: [
+        { iri: "https://ns.webcivics.net/modular-rack/rig#FIR-PMP-01_base", swing_twist_rad: [0.0, 0.0, 0.0, 0.0], solver_regime: 0, bone_length_m: 0.1, segment_mass_kg: 180.0 },
+        { iri: "https://ns.webcivics.net/modular-rack/rig#FIR-PMP-01_reel", parent: 0, swing_twist_rad: [0.0, 0.0, 0.0, 6.283], solver_regime: 0, bone_length_m: 0.25, segment_mass_kg: 40.0 }
+    ]
+});
+
+let mut asset = { files: [
+    { key: "plinth-1to24.3mf", resource: pkg_plinth.asset },
+    { key: "plinth-1to24.receipt.q42", resource: pkg_plinth.receipt },
+    { key: "dfm-plinth.json", resource: dfm_plinth.receipt },
+    { key: "nest-plinth.json", resource: nest_plinth.receipt },
+    { key: "split-xl.q42", resource: split_xl.receipt },
+    { key: "FIR-PMP-01.10d", resource: skl_fir.container_10d },
+    { key: "FIR-PMP-01.svg", resource: hlr_fir.asset }
+] };

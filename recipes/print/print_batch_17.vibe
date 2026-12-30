@@ -1,0 +1,141 @@
+// Print Batch 17 (6 SKUs @ 1:24 scale)
+// Millimetre-precise scale model fabrication via Synth STEP->DFM->3MF Core.
+// Copyright (c) 2026 Timothy Charles Holborn | CC BY-NC-ND 4.0 + Tier M0 Commons
+
+requires [capability("capability.invoke")];
+
+let l_1 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_2 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_1, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_3 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_2, part_iri: "https://ns.webcivics.net/modular-rack/part#CIV_SVC_01_plinth" });
+let am_4 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_3.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#CIV_SVC_01_plinth" });
+let l_5 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_6 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_5, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_7 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_6, part_iri: "https://ns.webcivics.net/modular-rack/part#CIV_SVC_01_zif" });
+let am_8 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_7.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#CIV_SVC_01_zif" });
+let l_9 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01917,0.00500,-0.01687],[0.01917,0.00500,-0.01687],[0.01917,0.00500,0.01687],[-0.01917,0.00500,0.01687]],[[-0.01917,0.04146,-0.01687],[0.01917,0.04146,-0.01687],[0.01917,0.04146,0.01687],[-0.01917,0.04146,0.01687]]], interpolation: "linear", samples: 1, caps: true });
+let s_10 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_9, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_11 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_10, part_iri: "https://ns.webcivics.net/modular-rack/part#CIV_SVC_01_body" });
+let am_12 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_11.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#CIV_SVC_01_body" });
+let l_13 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01500,0.04146,-0.01303],[0.01500,0.04146,-0.01303],[0.01500,0.04146,0.01303],[-0.01500,0.04146,0.01303]],[[-0.01500,0.04857,-0.01303],[0.01500,0.04857,-0.01303],[0.01500,0.04857,0.01303],[-0.01500,0.04857,0.01303]]], interpolation: "linear", samples: 1, caps: true });
+let s_14 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_13, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_15 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_14, part_iri: "https://ns.webcivics.net/modular-rack/part#CIV_SVC_01_cap" });
+let am_16 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_15.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#CIV_SVC_01_cap" });
+let dfm_17 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_4.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_18 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_4.mesh,am_8.mesh,am_12.mesh,am_16.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_19 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_4.mesh, name: "CIV-SVC-01_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_8.mesh, name: "CIV-SVC-01_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_12.mesh, name: "BODY", color: [0.878,0.960,0.960,1.0] },{ mesh: am_16.mesh, name: "CAP", color: [0.560,0.761,0.201,1.0] }] });
+let l_20 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_21 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_20, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_22 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_21, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMD_01_plinth" });
+let am_23 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_22.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMD_01_plinth" });
+let l_24 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_25 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_24, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_26 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_25, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMD_01_zif" });
+let am_27 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_26.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMD_01_zif" });
+let l_28 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01792,0.00500,-0.01610],[0.01792,0.00500,-0.01610],[0.01792,0.00500,0.01610],[-0.01792,0.00500,0.01610]],[[-0.01792,0.02782,-0.01610],[0.01792,0.02782,-0.01610],[0.01792,0.02782,0.01610],[-0.01792,0.02782,0.01610]]], interpolation: "linear", samples: 1, caps: true });
+let s_29 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_28, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_30 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_29, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMD_01_rack" });
+let am_31 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_30.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMD_01_rack" });
+let l_32 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00350,0.02782,-0.00350],[0.00350,0.02782,-0.00350],[0.00350,0.02782,0.00350],[-0.00350,0.02782,0.00350]],[[-0.00350,0.05186,-0.00350],[0.00350,0.05186,-0.00350],[0.00350,0.05186,0.00350],[-0.00350,0.05186,0.00350]]], interpolation: "linear", samples: 1, caps: true });
+let s_33 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_32, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_34 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_33, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMD_01_mast" });
+let am_35 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_34.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMD_01_mast" });
+let dfm_36 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_23.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_37 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_23.mesh,am_27.mesh,am_31.mesh,am_35.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_38 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_23.mesh, name: "COM-CMD-01_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_27.mesh, name: "COM-CMD-01_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_31.mesh, name: "RADIO_BAY", color: [0.896,0.931,0.960,1.0] },{ mesh: am_35.mesh, name: "MAST", color: [0.740,0.780,0.830,1.0] }] });
+let l_39 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_40 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_39, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_41 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_40, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMP_01_plinth" });
+let am_42 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_41.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMP_01_plinth" });
+let l_43 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_44 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_43, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_45 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_44, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMP_01_zif" });
+let am_46 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_45.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMP_01_zif" });
+let l_47 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01792,0.00500,-0.01610],[0.01792,0.00500,-0.01610],[0.01792,0.00500,0.01610],[-0.01792,0.00500,0.01610]],[[-0.01792,0.02159,-0.01610],[0.01792,0.02159,-0.01610],[0.01792,0.02159,0.01610],[-0.01792,0.02159,0.01610]]], interpolation: "linear", samples: 1, caps: true });
+let s_48 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_47, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_49 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_48, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMP_01_rack" });
+let am_50 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_49.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMP_01_rack" });
+let l_51 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00350,0.02159,-0.00350],[0.00350,0.02159,-0.00350],[0.00350,0.02159,0.00350],[-0.00350,0.02159,0.00350]],[[-0.00350,0.03907,-0.00350],[0.00350,0.03907,-0.00350],[0.00350,0.03907,0.00350],[-0.00350,0.03907,0.00350]]], interpolation: "linear", samples: 1, caps: true });
+let s_52 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_51, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_53 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_52, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMP_01_mast" });
+let am_54 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_53.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_CMP_01_mast" });
+let dfm_55 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_42.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_56 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_42.mesh,am_46.mesh,am_50.mesh,am_54.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_57 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_42.mesh, name: "COM-CMP-01_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_46.mesh, name: "COM-CMP-01_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_50.mesh, name: "RADIO_BAY", color: [0.864,0.871,0.960,1.0] },{ mesh: am_54.mesh, name: "MAST", color: [0.740,0.780,0.830,1.0] }] });
+let l_58 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_59 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_58, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_60 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_59, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SAT_01_plinth" });
+let am_61 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_60.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SAT_01_plinth" });
+let l_62 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_63 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_62, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_64 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_63, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SAT_01_zif" });
+let am_65 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_64.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SAT_01_zif" });
+let l_66 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01917,0.00500,-0.01687],[0.01917,0.00500,-0.01687],[0.01917,0.00500,0.01687],[-0.01917,0.00500,0.01687]],[[-0.01917,0.02625,-0.01687],[0.01917,0.02625,-0.01687],[0.01917,0.02625,0.01687],[-0.01917,0.02625,0.01687]]], interpolation: "linear", samples: 1, caps: true });
+let s_67 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_66, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_68 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_67, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SAT_01_body" });
+let am_69 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_68.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SAT_01_body" });
+let l_70 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01500,0.02625,-0.01303],[0.01500,0.02625,-0.01303],[0.01500,0.02625,0.01303],[-0.01500,0.02625,0.01303]],[[-0.01500,0.03040,-0.01303],[0.01500,0.03040,-0.01303],[0.01500,0.03040,0.01303],[-0.01500,0.03040,0.01303]]], interpolation: "linear", samples: 1, caps: true });
+let s_71 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_70, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_72 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_71, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SAT_01_cap" });
+let am_73 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_72.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SAT_01_cap" });
+let dfm_74 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_61.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_75 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_61.mesh,am_65.mesh,am_69.mesh,am_73.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_76 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_61.mesh, name: "COM-SAT-01_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_65.mesh, name: "COM-SAT-01_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_69.mesh, name: "BODY", color: [0.903,0.891,0.912,1.0] },{ mesh: am_73.mesh, name: "CAP", color: [0.660,0.694,0.292,1.0] }] });
+let l_77 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_78 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_77, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_79 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_78, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SNS_01_plinth" });
+let am_80 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_79.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SNS_01_plinth" });
+let l_81 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_82 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_81, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_83 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_82, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SNS_01_zif" });
+let am_84 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_83.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SNS_01_zif" });
+let l_85 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01792,0.00500,-0.01610],[0.01792,0.00500,-0.01610],[0.01792,0.00500,0.01610],[-0.01792,0.00500,0.01610]],[[-0.01792,0.02367,-0.01610],[0.01792,0.02367,-0.01610],[0.01792,0.02367,0.01610],[-0.01792,0.02367,0.01610]]], interpolation: "linear", samples: 1, caps: true });
+let s_86 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_85, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_87 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_86, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SNS_01_rack" });
+let am_88 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_87.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SNS_01_rack" });
+let l_89 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00350,0.02367,-0.00350],[0.00350,0.02367,-0.00350],[0.00350,0.02367,0.00350],[-0.00350,0.02367,0.00350]],[[-0.00350,0.04333,-0.00350],[0.00350,0.04333,-0.00350],[0.00350,0.04333,0.00350],[-0.00350,0.04333,0.00350]]], interpolation: "linear", samples: 1, caps: true });
+let s_90 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_89, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_91 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_90, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SNS_01_mast" });
+let am_92 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_91.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#COM_SNS_01_mast" });
+let dfm_93 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_80.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_94 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_80.mesh,am_84.mesh,am_88.mesh,am_92.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_95 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_80.mesh, name: "COM-SNS-01_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_84.mesh, name: "COM-SNS-01_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_88.mesh, name: "RADIO_BAY", color: [0.924,0.868,0.960,1.0] },{ mesh: am_92.mesh, name: "MAST", color: [0.740,0.780,0.830,1.0] }] });
+let l_96 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.02083,0.00000,-0.01917],[0.02083,0.00000,-0.01917],[0.02083,0.00000,0.01917],[-0.02083,0.00000,0.01917]],[[-0.02083,0.00500,-0.01917],[0.02083,0.00500,-0.01917],[0.02083,0.00500,0.01917],[-0.02083,0.00500,0.01917]]], interpolation: "linear", samples: 1, caps: true });
+let s_97 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_96, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_98 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_97, part_iri: "https://ns.webcivics.net/modular-rack/part#IOT_CRG_NODE_plinth" });
+let am_99 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_98.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#IOT_CRG_NODE_plinth" });
+let l_100 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.00625,0.00100,0.01725],[0.00625,0.00100,0.01725],[0.00625,0.00100,0.02217],[-0.00625,0.00100,0.02217]],[[-0.00625,0.00900,0.01725],[0.00625,0.00900,0.01725],[0.00625,0.00900,0.02217],[-0.00625,0.00900,0.02217]]], interpolation: "linear", samples: 1, caps: true });
+let s_101 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_100, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_102 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_101, part_iri: "https://ns.webcivics.net/modular-rack/part#IOT_CRG_NODE_zif" });
+let am_103 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_102.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#IOT_CRG_NODE_zif" });
+let l_104 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01917,0.00500,-0.01687],[0.01917,0.00500,-0.01687],[0.01917,0.00500,0.01687],[-0.01917,0.00500,0.01687]],[[-0.01917,0.02929,-0.01687],[0.01917,0.02929,-0.01687],[0.01917,0.02929,0.01687],[-0.01917,0.02929,0.01687]]], interpolation: "linear", samples: 1, caps: true });
+let s_105 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_104, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_106 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_105, part_iri: "https://ns.webcivics.net/modular-rack/part#IOT_CRG_NODE_body" });
+let am_107 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_106.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#IOT_CRG_NODE_body" });
+let l_108 = capability.invoke("hypermedia.manifold.loft", { sections: [[[-0.01500,0.02929,-0.01303],[0.01500,0.02929,-0.01303],[0.01500,0.02929,0.01303],[-0.01500,0.02929,0.01303]],[[-0.01500,0.03403,-0.01303],[0.01500,0.03403,-0.01303],[0.01500,0.03403,0.01303],[-0.01500,0.03403,0.01303]]], interpolation: "linear", samples: 1, caps: true });
+let s_109 = capability.invoke("hypermedia.manifold.simplify", { mesh: l_108, target_triangles: 12, max_error: 0.001, mode: "decimate" });
+let st_110 = capability.invoke("hypermedia.manifold.export_step_ap242_brep", { mesh: s_109, part_iri: "https://ns.webcivics.net/modular-rack/part#IOT_CRG_NODE_cap" });
+let am_111 = capability.invoke("hypermedia.manifold.step_cad_brep", { source: st_110.asset, part_iri: "https://ns.webcivics.net/modular-rack/part#IOT_CRG_NODE_cap" });
+let dfm_112 = capability.invoke("hypermedia.fabrication.certify_dfm_manifold", { mesh: am_99.mesh, process: "fff", minimum_wall_mm: 1.2, max_overhang_deg: 50.0, build_envelope_mm: [220.0, 220.0, 250.0] });
+let nst_113 = capability.invoke("hypermedia.fabrication.orient_nest_tree_support", { parts: [am_99.mesh,am_103.mesh,am_107.mesh,am_111.mesh], build_plate_mm: [220.0, 220.0, 250.0], max_overhang_deg: 50.0, clearance_mm: 2.0 });
+let pkg_114 = capability.invoke("hypermedia.fabrication.export_print_package", { format: "3mf_core", parts: [{ mesh: am_99.mesh, name: "IOT-CRG-NODE_PLINTH", color: [0.340,0.400,0.470,1.0] },{ mesh: am_103.mesh, name: "IOT-CRG-NODE_ZIF", color: [0.920,0.440,0.080,1.0] },{ mesh: am_107.mesh, name: "BODY", color: [0.845,0.922,0.909,1.0] },{ mesh: am_111.mesh, name: "CAP", color: [0.589,0.685,0.212,1.0] }] });
+
+let mut asset = { files: [
+    { key: "CIV-SVC-01-1to24.3mf", resource: pkg_19.asset },
+    { key: "CIV-SVC-01-1to24.print-receipt.q42", resource: pkg_19.receipt },
+    { key: "CIV-SVC-01-1to24.dfm.json", resource: dfm_17.receipt },
+    { key: "COM-CMD-01-1to24.3mf", resource: pkg_38.asset },
+    { key: "COM-CMD-01-1to24.print-receipt.q42", resource: pkg_38.receipt },
+    { key: "COM-CMD-01-1to24.dfm.json", resource: dfm_36.receipt },
+    { key: "COM-CMP-01-1to24.3mf", resource: pkg_57.asset },
+    { key: "COM-CMP-01-1to24.print-receipt.q42", resource: pkg_57.receipt },
+    { key: "COM-CMP-01-1to24.dfm.json", resource: dfm_55.receipt },
+    { key: "COM-SAT-01-1to24.3mf", resource: pkg_76.asset },
+    { key: "COM-SAT-01-1to24.print-receipt.q42", resource: pkg_76.receipt },
+    { key: "COM-SAT-01-1to24.dfm.json", resource: dfm_74.receipt },
+    { key: "COM-SNS-01-1to24.3mf", resource: pkg_95.asset },
+    { key: "COM-SNS-01-1to24.print-receipt.q42", resource: pkg_95.receipt },
+    { key: "COM-SNS-01-1to24.dfm.json", resource: dfm_93.receipt },
+    { key: "IOT-CRG-NODE-1to24.3mf", resource: pkg_114.asset },
+    { key: "IOT-CRG-NODE-1to24.print-receipt.q42", resource: pkg_114.receipt },
+    { key: "IOT-CRG-NODE-1to24.dfm.json", resource: dfm_112.receipt }
+] };

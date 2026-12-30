@@ -1,0 +1,4278 @@
+{
+  "schema": "transport-cassettes.print-manifest/v1",
+  "license": "CC-BY-NC-ND-4.0",
+  "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+  "excludedBackgroundIp": "QualiaDB, Webizen, VibeScript, Etalon, Synth, Aether, Poet, Hypermedia-Production, QAP Compiler, WASM runtimes",
+  "synthVersion": "0.0.41.35",
+  "process": "fff",
+  "buildEnvelopeMm": [
+    220,
+    220,
+    250
+  ],
+  "plinthSnapClearanceMm": 0.25,
+  "magnetPocketMm": [
+    6.0,
+    2.0
+  ],
+  "skuCount": 218,
+  "allDfmPassed": true,
+  "racks": {
+    "RACK-N45": {
+      "label": "Urban Light (RACK-N45)",
+      "file": "assets/print/RACK-N45-1to24.3mf",
+      "receipt": "assets/print/RACK-N45-1to24.print-receipt.q42",
+      "bytes": 2996,
+      "dovetailSplit": false,
+      "printedLengthMm": 93.3,
+      "printedWidthMm": 81.2,
+      "plates": 1
+    },
+    "RACK-N80-S": {
+      "label": "Tactical 4\u00d74 Crew (RACK-N80-S)",
+      "file": "assets/print/RACK-N80-S-1to24.3mf",
+      "receipt": "assets/print/RACK-N80-S-1to24.print-receipt.q42",
+      "bytes": 2998,
+      "dovetailSplit": false,
+      "printedLengthMm": 137.9,
+      "printedWidthMm": 90.0,
+      "plates": 1
+    },
+    "RACK-F140-M": {
+      "label": "Medium Vocational (RACK-F140-M)",
+      "file": "assets/print/RACK-F140-M-1to24.3mf",
+      "receipt": "assets/print/RACK-F140-M-1to24.print-receipt.q42",
+      "bytes": 2999,
+      "dovetailSplit": false,
+      "printedLengthMm": 182.5,
+      "printedWidthMm": 102.1,
+      "plates": 1
+    },
+    "RACK-F240-L": {
+      "label": "Heavy Intermodal ISO-20ft (RACK-F240-L)",
+      "file": "assets/print/RACK-F240-L-1to24.3mf",
+      "receipt": "assets/print/RACK-F240-L-1to24.print-receipt.q42",
+      "bytes": 8068,
+      "dovetailSplit": true,
+      "printedLengthMm": 271.7,
+      "printedWidthMm": 103.3,
+      "plates": 2
+    },
+    "RACK-FY320-XL": {
+      "label": "Twin-Steer Flagship (RACK-FY320-XL)",
+      "file": "assets/print/RACK-FY320-XL-1to24.3mf",
+      "receipt": "assets/print/RACK-FY320-XL-1to24.print-receipt.q42",
+      "bytes": 8068,
+      "dovetailSplit": true,
+      "printedLengthMm": 360.8,
+      "printedWidthMm": 103.3,
+      "plates": 2
+    }
+  },
+  "kits": [
+    {
+      "id": "parliamentary-desk-demo-kit-1to24",
+      "title": "Parliamentary Desk Demo Kit (1:24)",
+      "description": "RACK-N80-S 4\u00d74 deck + 6 signature cassettes (Bushfire, Reefer, 48 V Battery, 10c CDS, Septic Vac, Clinical) on one build plate.",
+      "skus": [
+        "FIR-PMP-01",
+        "CLD-HRT-01",
+        "PWR-BAT-01",
+        "CMP-CDS-STN",
+        "CMP-VAC-01",
+        "MED-POD-01"
+      ],
+      "file": "assets/print/kits/parliamentary-desk-demo-kit-1to24.3mf",
+      "receipt": "assets/print/kits/parliamentary-desk-demo-kit-1to24.print-receipt.q42",
+      "bytes": 45963,
+      "sha256": "d115dd05386670fab0cf1a22286518331a57ede66e63366d812e0bac17817ec7",
+      "estFilamentGrams": 128.7,
+      "estPrintMinutes": 309
+    },
+    {
+      "id": "national-park-single-pass-kit-1to24",
+      "title": "National Park Single-Pass Kit (Slide 13)",
+      "description": "Complete Slide 13 ranger mission set: Septic Vac, 10c CDS Kiosk, Autonomous Mower Rover, and 48 V Power Plinth.",
+      "skus": [
+        "CMP-VAC-01",
+        "CMP-CDS-STN",
+        "CMP-MOW-01",
+        "PWR-BAT-01",
+        "STD-1X1-AL"
+      ],
+      "file": "assets/print/kits/national-park-single-pass-kit-1to24.3mf",
+      "receipt": "assets/print/kits/national-park-single-pass-kit-1to24.print-receipt.q42",
+      "bytes": 37434,
+      "sha256": "eaf8934e0646ed983bcc941c16194ef3bb329df60fa6f66a3d66423ec5f02cbb",
+      "estFilamentGrams": 80.4,
+      "estPrintMinutes": 193
+    },
+    {
+      "id": "smart-warehouse-bay-kit-1to24",
+      "title": "Smart Warehouse Interlocking Bay Kit",
+      "description": "Reference PLINTH-STD-1X1 snap-fit tolerance coupon, Autonomous AMR Turtle Bot, and Workshop Bay starter set.",
+      "skus": [
+        "STD-1X1-AL",
+        "MOB-AMR-UND",
+        "WRK-TLS-01",
+        "BLK-PRI-IP68"
+      ],
+      "file": "assets/print/kits/smart-warehouse-bay-kit-1to24.3mf",
+      "receipt": "assets/print/kits/smart-warehouse-bay-kit-1to24.print-receipt.q42",
+      "bytes": 28851,
+      "sha256": "90f227d4da9f443d8f8358b271a7c24f44f6544d40f419a482f0daf1a35b5da4",
+      "estFilamentGrams": 44.1,
+      "estPrintMinutes": 106
+    }
+  ],
+  "items": {
+    "PWR-BAT-01": {
+      "scale": "1:24",
+      "file": "assets/print/PWR-BAT-01-1to24.3mf",
+      "receipt": "assets/print/PWR-BAT-01-1to24.print-receipt.q42",
+      "bytes": 8190,
+      "sha256": "060214ea9222e3b11e0c71781cb1c083fce3ab997c4fbf2405ecf5071418c0ec",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1,
+      "briefing1to20": "assets/print/PWR-BAT-01-1to20.3mf"
+    },
+    "TNK-FUE-DSL": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-FUE-DSL-1to24.3mf",
+      "receipt": "assets/print/TNK-FUE-DSL-1to24.print-receipt.q42",
+      "bytes": 9901,
+      "sha256": "2c690f4cc986631779a971c9574cf0fe1cc473bb8ccca0d373b3b48e17b77bb3",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WTR-RAW": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WTR-RAW-1to24.3mf",
+      "receipt": "assets/print/TNK-WTR-RAW-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "d833a582999374c10b1e2ee3193028ddadfa207b860487927fec6ea843ede90f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "COM-UAV-01": {
+      "scale": "1:24",
+      "file": "assets/print/COM-UAV-01-1to24.3mf",
+      "receipt": "assets/print/COM-UAV-01-1to24.print-receipt.q42",
+      "bytes": 8170,
+      "sha256": "d815a507244e67b76bbefe535c9a2b6e7a5c36128695552824b58eb7576d6a61",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MED-POD-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-POD-01-1to24.3mf",
+      "receipt": "assets/print/MED-POD-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "6f922d1004a568e23160395e0f8586e3bb01fa19f5e78f12e2c3cf6e8cd400a8",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        52.4,
+        38.3
+      ],
+      "estFilamentGrams": 26.2,
+      "estPrintMinutes": 63,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1,
+      "briefing1to20": "assets/print/MED-POD-01-1to20.3mf"
+    },
+    "WEL-CAT-01": {
+      "scale": "1:24",
+      "file": "assets/print/WEL-CAT-01-1to24.3mf",
+      "receipt": "assets/print/WEL-CAT-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "2b8f956bb6d502ffaf4071eebd4fd57bbf12e15e146a7f0b3295673383e9bdc8",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CLD-FSH-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-FSH-01-1to24.3mf",
+      "receipt": "assets/print/CLD-FSH-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "50db5c98b1dbfbf0f4c321637d0297d38e7dc91189a0df5dbc5cb2a7e14545f4",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CLD-HRT-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-HRT-01-1to24.3mf",
+      "receipt": "assets/print/CLD-HRT-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "8928b87b4851382353e6ceb558f78327f6356369640b260e7a48e38b649c00fc",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1,
+      "briefing1to20": "assets/print/CLD-HRT-01-1to20.3mf"
+    },
+    "INT-ISO-20R": {
+      "scale": "1:24",
+      "file": "assets/print/INT-ISO-20R-1to24.3mf",
+      "receipt": "assets/print/INT-ISO-20R-1to24.print-receipt.q42",
+      "bytes": 8190,
+      "sha256": "833d46b90fd25e2d85c4efb3ecf0cbbeedc51a61e96aa8f04512313b261aaf39",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        83.3,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 32.2,
+      "estPrintMinutes": 77,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "INT-MAR-DCK": {
+      "scale": "1:24",
+      "file": "assets/print/INT-MAR-DCK-1to24.3mf",
+      "receipt": "assets/print/INT-MAR-DCK-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "3ec65745a95a765f2fb18e9fbd5d800edcf8bdf91a90a0b9a4bafe9e7b3f927d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-ULD-PMC": {
+      "scale": "1:24",
+      "file": "assets/print/INT-ULD-PMC-1to24.3mf",
+      "receipt": "assets/print/INT-ULD-PMC-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "7b191aff00df3d309bf6e6bf589c3329a61bedec5f50c169183d4ab8151bd55e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "PWR-APU-01": {
+      "scale": "1:24",
+      "file": "assets/print/PWR-APU-01-1to24.3mf",
+      "receipt": "assets/print/PWR-APU-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "b3903df60c9eaea65dade830029939bc234e8ecb23f9237c0efeee1911e99443",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "WEL-WTR-01": {
+      "scale": "1:24",
+      "file": "assets/print/WEL-WTR-01-1to24.3mf",
+      "receipt": "assets/print/WEL-WTR-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "89da76cc74acc863914b1b16c90bb94b6ca303e624b66830bec108997b7ddc4c",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "GRD-EVB-01": {
+      "scale": "1:24",
+      "file": "assets/print/GRD-EVB-01-1to24.3mf",
+      "receipt": "assets/print/GRD-EVB-01-1to24.print-receipt.q42",
+      "bytes": 8190,
+      "sha256": "b0dcc17c1e18a8be5f5a50959067a7b13bfe0a14ec1860ee4271169e4a7c54e1",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "PIP-VAC-01": {
+      "scale": "1:24",
+      "file": "assets/print/PIP-VAC-01-1to24.3mf",
+      "receipt": "assets/print/PIP-VAC-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "65c670df22df33256d6fbcac2ebb1e5bde75d1e4db3346f8299de4e23ed1252b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        52.4,
+        38.3
+      ],
+      "estFilamentGrams": 26.2,
+      "estPrintMinutes": 63,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "WRK-TLS-01": {
+      "scale": "1:24",
+      "file": "assets/print/WRK-TLS-01-1to24.3mf",
+      "receipt": "assets/print/WRK-TLS-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "547051d6dfbe0d56a6a3aaf775232610223d8e28f6d74cabd250c2d2a622c6a4",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "FIR-PMP-01": {
+      "scale": "1:24",
+      "file": "assets/print/FIR-PMP-01-1to24.3mf",
+      "receipt": "assets/print/FIR-PMP-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "2d741e3a265e2857f9026b4df6f9b4f45d57471ae14e0313ff5ccca250b86358",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1,
+      "briefing1to20": "assets/print/FIR-PMP-01-1to20.3mf"
+    },
+    "VOL-BAT-QRN": {
+      "scale": "1:24",
+      "file": "assets/print/VOL-BAT-QRN-1to24.3mf",
+      "receipt": "assets/print/VOL-BAT-QRN-1to24.print-receipt.q42",
+      "bytes": 8172,
+      "sha256": "3d31fc396d3975a98c9eaf78a728d4200c276352f51abd8c3f021717be6a8598",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "VOL-FLM-01": {
+      "scale": "1:24",
+      "file": "assets/print/VOL-FLM-01-1to24.3mf",
+      "receipt": "assets/print/VOL-FLM-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "c082cf53a18366a186ffc642063ac15e75d46c5bad4969bb57a0f67f5044e4ec",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "SDG-CIR-PLS": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-CIR-PLS-1to24.3mf",
+      "receipt": "assets/print/SDG-CIR-PLS-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "bdf88e0cc798361c45463b79b46591e96b7d15c5405b1016a3e8ed6842ac9b78",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-COM-MSH": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-COM-MSH-1to24.3mf",
+      "receipt": "assets/print/SDG-COM-MSH-1to24.print-receipt.q42",
+      "bytes": 8172,
+      "sha256": "7608d151da7ebb1dfb1a53fdf0ac449fbc3266c24021b3796ffdecc920d40a16",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        30.1,
+        38.3
+      ],
+      "estFilamentGrams": 14.1,
+      "estPrintMinutes": 34,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "SDG-EDU-FAB": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-EDU-FAB-1to24.3mf",
+      "receipt": "assets/print/SDG-EDU-FAB-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "bffc021b12e698ceae47bb83742519454f4ba7f9d4f5d91eab0c6a45b64c8c8d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-MAR-CLN": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-MAR-CLN-1to24.3mf",
+      "receipt": "assets/print/SDG-MAR-CLN-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "3969b074e306cac3ec79373d25e30dcce8a723091764d76b374290e4ff6a95b0",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-MED-DIA": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-MED-DIA-1to24.3mf",
+      "receipt": "assets/print/SDG-MED-DIA-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "8fc89d130d9ee30b3fb646ea1e099fc2a5abfb12da7293c95f6ef2fe57d175f0",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CMP-VAC-01": {
+      "scale": "1:24",
+      "file": "assets/print/CMP-VAC-01-1to24.3mf",
+      "receipt": "assets/print/CMP-VAC-01-1to24.print-receipt.q42",
+      "bytes": 9907,
+      "sha256": "ce2cb326d3d038bb768d36cc0702c820a01d5d86f2dba2a89e5f76330d43a1ef",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "DEV-KIT-CRG": {
+      "scale": "1:24",
+      "file": "assets/print/DEV-KIT-CRG-1to24.3mf",
+      "receipt": "assets/print/DEV-KIT-CRG-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "be17e3875523787e24bb86bdf71469d1b4b4df636c3927729c3d2d31b0a597ed",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "STD-1X1-AL": {
+      "scale": "1:24",
+      "file": "assets/print/STD-1X1-AL-1to24.3mf",
+      "receipt": "assets/print/STD-1X1-AL-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "e3246a78b2b580f90daaaaeb015efc8f5905d90fe1af9f8953443f4b8a0661e4",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        9.2,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "AIR-HEL-FIR": {
+      "scale": "1:24",
+      "file": "assets/print/AIR-HEL-FIR-1to24.3mf",
+      "receipt": "assets/print/AIR-HEL-FIR-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "ee80f0e24e6cdb8a7c7b7c0c7808f4638b7278a760d3a705aef2710945c748bf",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "AIR-HEL-RES": {
+      "scale": "1:24",
+      "file": "assets/print/AIR-HEL-RES-1to24.3mf",
+      "receipt": "assets/print/AIR-HEL-RES-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "59225d9ba22060025d050ed89717f9be5e74ec2a097f0551cb2c4786618b4797",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CLD-ABT-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-ABT-01-1to24.3mf",
+      "receipt": "assets/print/CLD-ABT-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "0723d2ae72341224a25c7eec23a5c715d4f1334c91613843d40589a6948155c9",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        52.4,
+        38.3
+      ],
+      "estFilamentGrams": 26.2,
+      "estPrintMinutes": 63,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-NRG-2ND": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-NRG-2ND-1to24.3mf",
+      "receipt": "assets/print/SDG-NRG-2ND-1to24.print-receipt.q42",
+      "bytes": 8192,
+      "sha256": "ed21bd08786115794119b4567f0750805c6358479953489398c551fdbd6b1b5f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        26.4,
+        38.3
+      ],
+      "estFilamentGrams": 12.1,
+      "estPrintMinutes": 29,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "SDG-NRG-H2F": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-NRG-H2F-1to24.3mf",
+      "receipt": "assets/print/SDG-NRG-H2F-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "ee9691b17bfa94172153c9b10f2ba3afba3d56dec920270704b8ca709d946d44",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-WTR-ATM": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-WTR-ATM-1to24.3mf",
+      "receipt": "assets/print/SDG-WTR-ATM-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "28c9873e8d74f04aea6b230b583612a9c88aa80ce3014da80bd33de0e0b37033",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1,
+      "briefing1to20": "assets/print/SDG-WTR-ATM-1to20.3mf"
+    },
+    "REF-PLT-01": {
+      "scale": "1:24",
+      "file": "assets/print/REF-PLT-01-1to24.3mf",
+      "receipt": "assets/print/REF-PLT-01-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "da7bd6721d125f20d1d9663445eba476e47ddfd01a8e1bda8be2100363a8f83e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.9,
+        15.3,
+        90.0
+      ],
+      "estFilamentGrams": 47.0,
+      "estPrintMinutes": 113,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CMP-CDS-STN": {
+      "scale": "1:24",
+      "file": "assets/print/CMP-CDS-STN-1to24.3mf",
+      "receipt": "assets/print/CMP-CDS-STN-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "61fa5af814e27d8c18619d88a6a82500fba4d57fe02b49f01edb8d20effda41e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1,
+      "briefing1to20": "assets/print/CMP-CDS-STN-1to20.3mf"
+    },
+    "CMP-MOW-01": {
+      "scale": "1:24",
+      "file": "assets/print/CMP-MOW-01-1to24.3mf",
+      "receipt": "assets/print/CMP-MOW-01-1to24.print-receipt.q42",
+      "bytes": 8179,
+      "sha256": "5cc428b165b758df12b82b37d953142a60d8dab01bc1d3e28469d9f3ee4b489d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "INT-ABT-SW1": {
+      "scale": "1:24",
+      "file": "assets/print/INT-ABT-SW1-1to24.3mf",
+      "receipt": "assets/print/INT-ABT-SW1-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "941e9d5140fc6e429eee728bc5c8d499ec9c125ae8a3ac8ce4e559deae388ccb",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-BIO-AIR": {
+      "scale": "1:24",
+      "file": "assets/print/INT-BIO-AIR-1to24.3mf",
+      "receipt": "assets/print/INT-BIO-AIR-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "826ca78b5ead94eef8ae7a20d6903821e4d351c6560927cb9d4f3f3a7b1da44d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "INT-CLD-AIR": {
+      "scale": "1:24",
+      "file": "assets/print/INT-CLD-AIR-1to24.3mf",
+      "receipt": "assets/print/INT-CLD-AIR-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "439f7405434335a20eb32df44c848ceabf786aa7ae846ecb5d1cf37ba692b8f9",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "INT-DRY-AIR": {
+      "scale": "1:24",
+      "file": "assets/print/INT-DRY-AIR-1to24.3mf",
+      "receipt": "assets/print/INT-DRY-AIR-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "356b5cd47f0e080cfceba8cc92f4f30c44045ba3c02e9cb9be6e829b9dc57bf6",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "INT-HEL-BRD": {
+      "scale": "1:24",
+      "file": "assets/print/INT-HEL-BRD-1to24.3mf",
+      "receipt": "assets/print/INT-HEL-BRD-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "49f35e91c2bfb22b2cf7c7f3d4647a1aacc03e5b01e29aa3d24277678057a075",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-HRT-HDR": {
+      "scale": "1:24",
+      "file": "assets/print/INT-HRT-HDR-1to24.3mf",
+      "receipt": "assets/print/INT-HRT-HDR-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "a41c28681496bad51f6b6304e5524c7e4402583c34eb205a007c809f6e48f42e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "CLD-UNI-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-UNI-01-1to24.3mf",
+      "receipt": "assets/print/CLD-UNI-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "92cae7846751727926a2784038095e0180be618ded44b1e7d1c2c23ef22a0dbb",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "COML-CLD-01": {
+      "scale": "1:24",
+      "file": "assets/print/COML-CLD-01-1to24.3mf",
+      "receipt": "assets/print/COML-CLD-01-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "0db9683059c5260942130a6672b10b6a906e36d84072f045f37db4fb75876fb8",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        52.4,
+        38.3
+      ],
+      "estFilamentGrams": 26.2,
+      "estPrintMinutes": 63,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "COML-GLZ-01": {
+      "scale": "1:24",
+      "file": "assets/print/COML-GLZ-01-1to24.3mf",
+      "receipt": "assets/print/COML-GLZ-01-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "9720953a6596f56921733ccdf3c5f6f1c4d5357f1562ae460b0d5cc64ad3ddae",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "COML-GSE-01": {
+      "scale": "1:24",
+      "file": "assets/print/COML-GSE-01-1to24.3mf",
+      "receipt": "assets/print/COML-GSE-01-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "63450d2595bd59e849b94609dce5dee7ee7bd06658fb0c2db44d49c2cfd4671b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "COML-HVC-01": {
+      "scale": "1:24",
+      "file": "assets/print/COML-HVC-01-1to24.3mf",
+      "receipt": "assets/print/COML-HVC-01-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "fc3c2fa5069988d88cdf5c58e8fb10d9964cf1577ae4e6fb3eb1f520a13c90fb",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "COML-MRT-01": {
+      "scale": "1:24",
+      "file": "assets/print/COML-MRT-01-1to24.3mf",
+      "receipt": "assets/print/COML-MRT-01-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "2e8eff31b1b1735ad8fc81f29d36343dcd5ab91944b58d21a134af28a32aa388",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CLD-ADS-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-ADS-01-1to24.3mf",
+      "receipt": "assets/print/CLD-ADS-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "e163bf809a0af02f6fa1ab0a274eca63c31803c9e38e948bab7a1272bd71cb68",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "CLD-BLT-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-BLT-01-1to24.3mf",
+      "receipt": "assets/print/CLD-BLT-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "0a98ebdb9481ac61bc39114c796d90664b85011f45b932f0ad7a8979b3754561",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CLD-DRY-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-DRY-01-1to24.3mf",
+      "receipt": "assets/print/CLD-DRY-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "a679c3e601a7c724cf05463d8e892bf6cecb9faeb3fee65487e9e7760a786b5e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CLD-PLT-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-PLT-01-1to24.3mf",
+      "receipt": "assets/print/CLD-PLT-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "c05de7c178b444405768573927be575a1e3a44eb3588bfd6c76c04f1a8781d8d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "CLD-SAN-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-SAN-01-1to24.3mf",
+      "receipt": "assets/print/CLD-SAN-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "49f7cd297f0d1f23f0c622885568213e4e3c222be460503d160a542d78c018af",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "CLD-SHL-01": {
+      "scale": "1:24",
+      "file": "assets/print/CLD-SHL-01-1to24.3mf",
+      "receipt": "assets/print/CLD-SHL-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "f010a00d596cbc5b6033db37521d05a6cc603b973fe20445d8a6f4cfc35128c4",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "INT-ISO-40H": {
+      "scale": "1:24",
+      "file": "assets/print/INT-ISO-40H-1to24.3mf",
+      "receipt": "assets/print/INT-ISO-40H-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "8630d75ef6ca879731f9f2f27bb961fa48ced58689da0a201407c0b069548056",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "INT-MAR-BRG": {
+      "scale": "1:24",
+      "file": "assets/print/INT-MAR-BRG-1to24.3mf",
+      "receipt": "assets/print/INT-MAR-BRG-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "3ea469d75c6698bcf19595e213d3b5581e2034fdcced06200c886775a7094ccb",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-ORC-SLD": {
+      "scale": "1:24",
+      "file": "assets/print/INT-ORC-SLD-1to24.3mf",
+      "receipt": "assets/print/INT-ORC-SLD-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "c02bfce5a93ce9990c7ccedb55fca3bb873839166c395f5c1b622d5b5391d8de",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-RAL-20F": {
+      "scale": "1:24",
+      "file": "assets/print/INT-RAL-20F-1to24.3mf",
+      "receipt": "assets/print/INT-RAL-20F-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "b2f65190e86f424a51117357e789b5b623b217206568b0acdd478ceb07eb251a",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-RAL-XFR": {
+      "scale": "1:24",
+      "file": "assets/print/INT-RAL-XFR-1to24.3mf",
+      "receipt": "assets/print/INT-RAL-XFR-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "48492285302b4213461e174c6c26fff838aeb45a65912036c55b6a9cbcf34d8f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-SAC-ELC": {
+      "scale": "1:24",
+      "file": "assets/print/INT-SAC-ELC-1to24.3mf",
+      "receipt": "assets/print/INT-SAC-ELC-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "85246769bf71b1a0bd2b1b2cc37e0d852f40645bcdb403c3b40122170a01faca",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-SAC-FLD": {
+      "scale": "1:24",
+      "file": "assets/print/INT-SAC-FLD-1to24.3mf",
+      "receipt": "assets/print/INT-SAC-FLD-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "7f788cdc1b273400bbb376d7b77f98a344a876479df4cc370ca891c883e46551",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-SAC-SPN": {
+      "scale": "1:24",
+      "file": "assets/print/INT-SAC-SPN-1to24.3mf",
+      "receipt": "assets/print/INT-SAC-SPN-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "56dde2e5bd0153dd3d221ed40aba0ce4bf8f20be70075fa118b735dc9ba1a9b3",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-SPR-01": {
+      "scale": "1:24",
+      "file": "assets/print/INT-SPR-01-1to24.3mf",
+      "receipt": "assets/print/INT-SPR-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "3fb79ba3ce5f83c92df58b5dbc623399a2b99705d721ac8264556932c91d4afd",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-STD-SAN": {
+      "scale": "1:24",
+      "file": "assets/print/INT-STD-SAN-1to24.3mf",
+      "receipt": "assets/print/INT-STD-SAN-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "2b9f028dc2014f7d913ce6be3b21f37245df69c59e52fce3cc17eb03d49a6e35",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "INT-XFR-01": {
+      "scale": "1:24",
+      "file": "assets/print/INT-XFR-01-1to24.3mf",
+      "receipt": "assets/print/INT-XFR-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "b3bab51c989bbc1959577a11b1fc844f2f794b58a2a6ca863bd46198b893390e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        30.1,
+        38.3
+      ],
+      "estFilamentGrams": 14.1,
+      "estPrintMinutes": 34,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "NRG-ORC-01": {
+      "scale": "1:24",
+      "file": "assets/print/NRG-ORC-01-1to24.3mf",
+      "receipt": "assets/print/NRG-ORC-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "13fc697762f9b4035368cdfe034a918d88109b96dffa9dcdf8920c0ebcb6facc",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        30.1,
+        38.3
+      ],
+      "estFilamentGrams": 14.1,
+      "estPrintMinutes": 34,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "NRG-STR-01": {
+      "scale": "1:24",
+      "file": "assets/print/NRG-STR-01-1to24.3mf",
+      "receipt": "assets/print/NRG-STR-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "71e5246b0eef5e00bed98cd7fe6c77fc0f02f0562dc888525ace5979701e8dec",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        30.1,
+        38.3
+      ],
+      "estFilamentGrams": 14.1,
+      "estPrintMinutes": 34,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "NRG-SYN-01": {
+      "scale": "1:24",
+      "file": "assets/print/NRG-SYN-01-1to24.3mf",
+      "receipt": "assets/print/NRG-SYN-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "5bd3c26ffaebf1182915dd6a6b3d1b924b2d5b0752ac503bdf77bc54430d9321",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "NRG-TEG-01": {
+      "scale": "1:24",
+      "file": "assets/print/NRG-TEG-01-1to24.3mf",
+      "receipt": "assets/print/NRG-TEG-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "7a6165e116d8ea42f17c7d74c2c47b33ecae0ff94d5cb5f5110c672cb95d9c4e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "PMP-TRN-01": {
+      "scale": "1:24",
+      "file": "assets/print/PMP-TRN-01-1to24.3mf",
+      "receipt": "assets/print/PMP-TRN-01-1to24.print-receipt.q42",
+      "bytes": 9907,
+      "sha256": "308d84beec7545760e561bace4db812e43699c65ff2062e58ff50159d5140736",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "PWR-APU-BEL": {
+      "scale": "1:24",
+      "file": "assets/print/PWR-APU-BEL-1to24.3mf",
+      "receipt": "assets/print/PWR-APU-BEL-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "b639d220bbed5203c66e6755f298582d9410c4bd583295f270f2ea788fef7079",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "PWR-GEN-01": {
+      "scale": "1:24",
+      "file": "assets/print/PWR-GEN-01-1to24.3mf",
+      "receipt": "assets/print/PWR-GEN-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "70d1cb5c332edd66dc3154e5bd3133c5fc50be2da080cde468627dc4a782af93",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "PWR-GWY-2448": {
+      "scale": "1:24",
+      "file": "assets/print/PWR-GWY-2448-1to24.3mf",
+      "receipt": "assets/print/PWR-GWY-2448-1to24.print-receipt.q42",
+      "bytes": 8194,
+      "sha256": "8ee7aab252774812aff8e76dd067917eebc06f12847ec549ea4abb65b43c3bdb",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "PWR-INV-01": {
+      "scale": "1:24",
+      "file": "assets/print/PWR-INV-01-1to24.3mf",
+      "receipt": "assets/print/PWR-INV-01-1to24.print-receipt.q42",
+      "bytes": 8190,
+      "sha256": "b6ec264f914aa90a89b48492295ce20991beb38d703b5ede3361d8337b40c11e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "PWR-SHOR-48": {
+      "scale": "1:24",
+      "file": "assets/print/PWR-SHOR-48-1to24.3mf",
+      "receipt": "assets/print/PWR-SHOR-48-1to24.print-receipt.q42",
+      "bytes": 8192,
+      "sha256": "8f6bc988425734da8b58929a4a72cfd5c9c7bdb29d4b95e0573e924fa0e30854",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "PWR-SOL-01": {
+      "scale": "1:24",
+      "file": "assets/print/PWR-SOL-01-1to24.3mf",
+      "receipt": "assets/print/PWR-SOL-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "2b0bfb896e70e5f8eddcd84c3cc1431a23d83f297d7d48efea8d29dfb7028d4a",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "RAL-HIR-01": {
+      "scale": "1:24",
+      "file": "assets/print/RAL-HIR-01-1to24.3mf",
+      "receipt": "assets/print/RAL-HIR-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "905e64f3d2fd3ab4f93dde5aed67b63a5c5466630751d120df5e088ad6ef84b4",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "THM-PCM-01": {
+      "scale": "1:24",
+      "file": "assets/print/THM-PCM-01-1to24.3mf",
+      "receipt": "assets/print/THM-PCM-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "86a07f42b2f34d0d62b255c61b6e5c898ad16a1315ead60c41cec20287579502",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-FUE-JET": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-FUE-JET-1to24.3mf",
+      "receipt": "assets/print/TNK-FUE-JET-1to24.print-receipt.q42",
+      "bytes": 8172,
+      "sha256": "198178189c56c38c9350faed0e11dae5eb2fdcee946e23a696083d239d40ba32",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-FUE-SYN": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-FUE-SYN-1to24.3mf",
+      "receipt": "assets/print/TNK-FUE-SYN-1to24.print-receipt.q42",
+      "bytes": 9901,
+      "sha256": "736eaba0f777501ac7f7e5fbe6a1e53a9b5204dc9e21a78ac8e9ef5be18b8597",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-FUE-ULP": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-FUE-ULP-1to24.3mf",
+      "receipt": "assets/print/TNK-FUE-ULP-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "201035694ef2cda655ec69de8bade287abe9d508a24155d1e20186c1b6162f13",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-OIL-HYD": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-OIL-HYD-1to24.3mf",
+      "receipt": "assets/print/TNK-OIL-HYD-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "f23f6e86f242e1bb2cee756e8043e7b276c7437f4f32211f51ed6e157fef9197",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WST-BIO": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WST-BIO-1to24.3mf",
+      "receipt": "assets/print/TNK-WST-BIO-1to24.print-receipt.q42",
+      "bytes": 9901,
+      "sha256": "aa084dcc55f001f71af486ba2bc9bf777c3eb4817c3b1a8de22a416a83d63a1d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WST-CHM": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WST-CHM-1to24.3mf",
+      "receipt": "assets/print/TNK-WST-CHM-1to24.print-receipt.q42",
+      "bytes": 9901,
+      "sha256": "f63019f1f7ec6f33a168d61a13903ff50f3e11091e765b37dc018af34768eaf0",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WST-FOD": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WST-FOD-1to24.3mf",
+      "receipt": "assets/print/TNK-WST-FOD-1to24.print-receipt.q42",
+      "bytes": 9901,
+      "sha256": "2d8f7d31bd84738bade2f77048c16e3247999b9ddca49642750e38baa7476ff7",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WST-GRY": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WST-GRY-1to24.3mf",
+      "receipt": "assets/print/TNK-WST-GRY-1to24.print-receipt.q42",
+      "bytes": 9901,
+      "sha256": "0a4cfe44063026c962d8eb9a42c0303d7ed0790f28129ed64d9354bd222d0176",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WST-OIL": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WST-OIL-1to24.3mf",
+      "receipt": "assets/print/TNK-WST-OIL-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "a1deeafab7e2e89721049376e4fd14cae3894805991ac8d6f7ec0bbd95fa75e3",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WST-SEW": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WST-SEW-1to24.3mf",
+      "receipt": "assets/print/TNK-WST-SEW-1to24.print-receipt.q42",
+      "bytes": 9901,
+      "sha256": "3e9aaa2cf2b8c9be51c87a081997e6cf971a6ce7cd02ddefa5421a45bba25392",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WTR-CLN": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WTR-CLN-1to24.3mf",
+      "receipt": "assets/print/TNK-WTR-CLN-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "f3e0412aabb48e39306092b46c6b8b18fc09e08ef1b1363487e02126b694c258",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WTR-POT": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WTR-POT-1to24.3mf",
+      "receipt": "assets/print/TNK-WTR-POT-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "7723c5d18332d1fc867fc87196957a2d3b9c9fffe23298315cbc42272c92d267",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "TNK-WTR-THM": {
+      "scale": "1:24",
+      "file": "assets/print/TNK-WTR-THM-1to24.3mf",
+      "receipt": "assets/print/TNK-WTR-THM-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "1d3f4fc29585db152e50d6bdb2e896c6bcba6d1211a40e32e59633e449eed41d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "UTIL-AIR-01": {
+      "scale": "1:24",
+      "file": "assets/print/UTIL-AIR-01-1to24.3mf",
+      "receipt": "assets/print/UTIL-AIR-01-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "0749651abde4300bb35ae2b71c50160d15a84c47e8d3ff35b6565d5670d81ab8",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        30.1,
+        38.3
+      ],
+      "estFilamentGrams": 14.1,
+      "estPrintMinutes": 34,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "UTIL-HYD-01": {
+      "scale": "1:24",
+      "file": "assets/print/UTIL-HYD-01-1to24.3mf",
+      "receipt": "assets/print/UTIL-HYD-01-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "835ff180148dba7a89c0020f2c58b65706e45e3bb65c5d65891bfe665cb6a9fd",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "CIV-BRD-01": {
+      "scale": "1:24",
+      "file": "assets/print/CIV-BRD-01-1to24.3mf",
+      "receipt": "assets/print/CIV-BRD-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "51ae484f8ddaf123d4b02a7f4fc1cd29575310770d9a4199c171fcb8550970ce",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        52.4,
+        38.3
+      ],
+      "estFilamentGrams": 26.2,
+      "estPrintMinutes": 63,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CIV-CAP-01": {
+      "scale": "1:24",
+      "file": "assets/print/CIV-CAP-01-1to24.3mf",
+      "receipt": "assets/print/CIV-CAP-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "f44ad43e4c0a2f358b6ae2c6c89e8d39a9e28587fb1eff7ccbb599ee7ad2b2c3",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CIV-EDU-01": {
+      "scale": "1:24",
+      "file": "assets/print/CIV-EDU-01-1to24.3mf",
+      "receipt": "assets/print/CIV-EDU-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "39002a40fed454bcbb2d6129a63b558206dde2b7385d0b1a815a2f33ccda4c8b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CIV-SVC-01": {
+      "scale": "1:24",
+      "file": "assets/print/CIV-SVC-01-1to24.3mf",
+      "receipt": "assets/print/CIV-SVC-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "90c04165cac9fe8326303291c622d21922ae86ab7b58ae3688e154143a5e2e40",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "COM-CMD-01": {
+      "scale": "1:24",
+      "file": "assets/print/COM-CMD-01-1to24.3mf",
+      "receipt": "assets/print/COM-CMD-01-1to24.print-receipt.q42",
+      "bytes": 8170,
+      "sha256": "c83443a1b80e856d18726a885e9bf303b4786d83dc375ebd9018c9ef99015897",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "COM-CMP-01": {
+      "scale": "1:24",
+      "file": "assets/print/COM-CMP-01-1to24.3mf",
+      "receipt": "assets/print/COM-CMP-01-1to24.print-receipt.q42",
+      "bytes": 8170,
+      "sha256": "b044ab0472aeb6a85aab5cf06c921016589effd273c217c65ac1271482711648",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "COM-SAT-01": {
+      "scale": "1:24",
+      "file": "assets/print/COM-SAT-01-1to24.3mf",
+      "receipt": "assets/print/COM-SAT-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "dd626b42ededde870585cf88fb3b030070b6c5a825cee752dab5bb43d5abea29",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        30.1,
+        38.3
+      ],
+      "estFilamentGrams": 14.1,
+      "estPrintMinutes": 34,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "COM-SNS-01": {
+      "scale": "1:24",
+      "file": "assets/print/COM-SNS-01-1to24.3mf",
+      "receipt": "assets/print/COM-SNS-01-1to24.print-receipt.q42",
+      "bytes": 8170,
+      "sha256": "5d6f3abf6ae9535017273913e34a6db9f8d226963cfe7e412c79f96437c1ad8e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "IOT-CRG-NODE": {
+      "scale": "1:24",
+      "file": "assets/print/IOT-CRG-NODE-1to24.3mf",
+      "receipt": "assets/print/IOT-CRG-NODE-1to24.print-receipt.q42",
+      "bytes": 8184,
+      "sha256": "2529e743bc213f754eb0d56af1f0d857b2f65fc425faa1e2abdec563a9b2e84c",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "IOT-RCK-CORD": {
+      "scale": "1:24",
+      "file": "assets/print/IOT-RCK-CORD-1to24.3mf",
+      "receipt": "assets/print/IOT-RCK-CORD-1to24.print-receipt.q42",
+      "bytes": 8184,
+      "sha256": "377f229a2648adf5c74b18c868cdf44f601ff143a495eeb41c3f414f1251846b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "IOT-UMB-01": {
+      "scale": "1:24",
+      "file": "assets/print/IOT-UMB-01-1to24.3mf",
+      "receipt": "assets/print/IOT-UMB-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "8d8249ace7493c3474a618d488b7cbc249631671bd6fe9f5bc7b01f32680c681",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "IOT-V2V-OBD": {
+      "scale": "1:24",
+      "file": "assets/print/IOT-V2V-OBD-1to24.3mf",
+      "receipt": "assets/print/IOT-V2V-OBD-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "89c6817fe95cf78326b868936ce2b81c165b7a32038516097e64d3fbfe074d95",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "MED-AIR-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-AIR-01-1to24.3mf",
+      "receipt": "assets/print/MED-AIR-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "aee63e019b006bbbfe3ce1292e8f54030ae79713b9d29809dfb7c122130e2fe6",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        52.4,
+        38.3
+      ],
+      "estFilamentGrams": 26.2,
+      "estPrintMinutes": 63,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MED-BIO-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-BIO-01-1to24.3mf",
+      "receipt": "assets/print/MED-BIO-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "dae41d464ab511761609f8256a11a3c52130691ee17f43d877a4d438ce249460",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "MED-CLD-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-CLD-01-1to24.3mf",
+      "receipt": "assets/print/MED-CLD-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "63c563a31ef51a5523c075bc6fcd89267dc4169cf4e7f6cfe25b9f60e9e3e408",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        30.1,
+        38.3
+      ],
+      "estFilamentGrams": 14.1,
+      "estPrintMinutes": 34,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "MED-DNT-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-DNT-01-1to24.3mf",
+      "receipt": "assets/print/MED-DNT-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "e7bac6b73fef7be1379c131def916b16c72dff2362cd123aaa4824dfac4c85d8",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        52.4,
+        38.3
+      ],
+      "estFilamentGrams": 26.2,
+      "estPrintMinutes": 63,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MED-GAS-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-GAS-01-1to24.3mf",
+      "receipt": "assets/print/MED-GAS-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "0b3a82dfa91120d21e96a25e6366f94d3c1f97784f3f85f6aed9b2c073b627a0",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MED-IMG-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-IMG-01-1to24.3mf",
+      "receipt": "assets/print/MED-IMG-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "ab55313a4c2b5323bf6bb8a1a33ee41aa6b81330cb62f34f70db5bda5aea39ce",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MED-LAB-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-LAB-01-1to24.3mf",
+      "receipt": "assets/print/MED-LAB-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "75a207443058933f117e66f964fbeb51320662702039f958097305332891fa16",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MED-SRG-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-SRG-01-1to24.3mf",
+      "receipt": "assets/print/MED-SRG-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "e0f4b47d767a2fc8faeb13546786df135ba4f7ec4b84196bbb71c097f68395e1",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        56.1,
+        38.3
+      ],
+      "estFilamentGrams": 28.2,
+      "estPrintMinutes": 68,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MED-STR-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-STR-01-1to24.3mf",
+      "receipt": "assets/print/MED-STR-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "374e11673da357626108ad08ce8460d948b979eacd256b4ea2811c959748a0db",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MED-TRM-01": {
+      "scale": "1:24",
+      "file": "assets/print/MED-TRM-01-1to24.3mf",
+      "receipt": "assets/print/MED-TRM-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "85744e39c16ef5b74fb4aad9c790c5a6c6c6abf05e07e5a5a83220b3ef19c3e7",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "WEL-DSL-01": {
+      "scale": "1:24",
+      "file": "assets/print/WEL-DSL-01-1to24.3mf",
+      "receipt": "assets/print/WEL-DSL-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "0ad512c52bdfabee10bb0f8367d17406ebfabcc5b68132c61123d30846ee2af8",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "WEL-GRD-01": {
+      "scale": "1:24",
+      "file": "assets/print/WEL-GRD-01-1to24.3mf",
+      "receipt": "assets/print/WEL-GRD-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "c5706eedd7f2b45b381f33dc287d5effdc415d55be6606866e5d67e51aa0d180",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "WEL-LND-01": {
+      "scale": "1:24",
+      "file": "assets/print/WEL-LND-01-1to24.3mf",
+      "receipt": "assets/print/WEL-LND-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "2aac727c52a64e96f827cbb90b9374633a39905b78f3afd4a37564f0ac34063f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "WEL-SAN-01": {
+      "scale": "1:24",
+      "file": "assets/print/WEL-SAN-01-1to24.3mf",
+      "receipt": "assets/print/WEL-SAN-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "38d35c8328bd27585f5e11205684360b5a498f87f0a67939f1401109bcc709b8",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        56.1,
+        38.3
+      ],
+      "estFilamentGrams": 28.2,
+      "estPrintMinutes": 68,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "AGR-LAB-01": {
+      "scale": "1:24",
+      "file": "assets/print/AGR-LAB-01-1to24.3mf",
+      "receipt": "assets/print/AGR-LAB-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "6c86413a863e785002f6eeff55b696e5576cb4d1e9f53c7832c6f3152b1f65cf",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "AGR-VET-01": {
+      "scale": "1:24",
+      "file": "assets/print/AGR-VET-01-1to24.3mf",
+      "receipt": "assets/print/AGR-VET-01-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "d1b1effbfb1de66025b6f2713844501025b3607e574094e8ef1d195b12742dd7",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "GRD-HV-01": {
+      "scale": "1:24",
+      "file": "assets/print/GRD-HV-01-1to24.3mf",
+      "receipt": "assets/print/GRD-HV-01-1to24.print-receipt.q42",
+      "bytes": 8178,
+      "sha256": "161151a5cc1a7fa9a60615f6ba472190d976841e449ccbe398fc12a96d906848",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "GRD-RAL-01": {
+      "scale": "1:24",
+      "file": "assets/print/GRD-RAL-01-1to24.3mf",
+      "receipt": "assets/print/GRD-RAL-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "57756430207f25f6cf0ddc545aaa8e696df5ba9105460159c2d0a4d592a0ab93",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "GRD-SF6-01": {
+      "scale": "1:24",
+      "file": "assets/print/GRD-SF6-01-1to24.3mf",
+      "receipt": "assets/print/GRD-SF6-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "ab970e766a06fd036f54688b3d2ecd288e419b62dd2269805f9bf18e830d24ad",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "IND-CRN-01": {
+      "scale": "1:24",
+      "file": "assets/print/IND-CRN-01-1to24.3mf",
+      "receipt": "assets/print/IND-CRN-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "9fef139beff1ed80035ce8b4d6cbeb3a77e6043e84d35a11f9335742689f3157",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "IND-FAB-01": {
+      "scale": "1:24",
+      "file": "assets/print/IND-FAB-01-1to24.3mf",
+      "receipt": "assets/print/IND-FAB-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "48c081c0e7f211a9d235c39eb7f4819c4f894821a8bcc8e781424d784563d52a",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MIN-EXP-01": {
+      "scale": "1:24",
+      "file": "assets/print/MIN-EXP-01-1to24.3mf",
+      "receipt": "assets/print/MIN-EXP-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "938b94b0432f94133ffaede489fbe841046ea38a6797533df09420b53496b538",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        30.1,
+        38.3
+      ],
+      "estFilamentGrams": 14.1,
+      "estPrintMinutes": 34,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "MIN-GEO-01": {
+      "scale": "1:24",
+      "file": "assets/print/MIN-GEO-01-1to24.3mf",
+      "receipt": "assets/print/MIN-GEO-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "7144124fdbd13f00c91f0d094219fccc5bec26c3bbfef1a968427a64ef2b0255",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MIN-LUB-01": {
+      "scale": "1:24",
+      "file": "assets/print/MIN-LUB-01-1to24.3mf",
+      "receipt": "assets/print/MIN-LUB-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "1dc8e2f803b2fcdf1e2b6fbca7803e1c9fbb0d24ff49b7940087c88a7343d2e9",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MIN-NDT-01": {
+      "scale": "1:24",
+      "file": "assets/print/MIN-NDT-01-1to24.3mf",
+      "receipt": "assets/print/MIN-NDT-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "41b99614c3b964fd339560b6aa5f11334c20c0e5c4e2421e228487815419a9a2",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "MIN-RSC-01": {
+      "scale": "1:24",
+      "file": "assets/print/MIN-RSC-01-1to24.3mf",
+      "receipt": "assets/print/MIN-RSC-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "d6dd886f65f2f497d7e2409d610be744e443ffd14246dd9895279cf276f97f19",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "PIP-CTV-01": {
+      "scale": "1:24",
+      "file": "assets/print/PIP-CTV-01-1to24.3mf",
+      "receipt": "assets/print/PIP-CTV-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "d890991b9ea0ad0e9b0c64be4c3cf567d671d1b95c43a06fcec890cabf4c76bb",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "REL-COM-01": {
+      "scale": "1:24",
+      "file": "assets/print/REL-COM-01-1to24.3mf",
+      "receipt": "assets/print/REL-COM-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "a013c5ad3390ef4c565a3de4d9a6a608a177faa90e3e30db7673c0256636fb18",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "REL-HOS-01": {
+      "scale": "1:24",
+      "file": "assets/print/REL-HOS-01-1to24.3mf",
+      "receipt": "assets/print/REL-HOS-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "6f179d379f7336fb6db4bac2e1135b7665b2983a145430fecd4cea8d3c1959c9",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "REL-PIP-01": {
+      "scale": "1:24",
+      "file": "assets/print/REL-PIP-01-1to24.3mf",
+      "receipt": "assets/print/REL-PIP-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "049d3f5730b4f332db67c3154a59e43eb0396c15ae05ec237e1b80d382f8d807",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "REL-PWR-01": {
+      "scale": "1:24",
+      "file": "assets/print/REL-PWR-01-1to24.3mf",
+      "receipt": "assets/print/REL-PWR-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "9d2d2d8eb462a9926bb4d378fbf216b74b43b1de621aedf3e247d54e3427c07b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "WRK-ELC-01": {
+      "scale": "1:24",
+      "file": "assets/print/WRK-ELC-01-1to24.3mf",
+      "receipt": "assets/print/WRK-ELC-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "dbd44a9374948cab71a05e89575cb67e5fcf29931956a3c15547b498b1d2d672",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "WRK-WLD-01": {
+      "scale": "1:24",
+      "file": "assets/print/WRK-WLD-01-1to24.3mf",
+      "receipt": "assets/print/WRK-WLD-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "17bcd1162f7f92fabb3f8d8be0c49d09a73eb52927891a9bccd7a94260528493",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "PIP-JET-01": {
+      "scale": "1:24",
+      "file": "assets/print/PIP-JET-01-1to24.3mf",
+      "receipt": "assets/print/PIP-JET-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "61d352ff22c0ea4ada86baa3b34d8abba08745004d25c1e2129de246db03f9d1",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "PIP-VLV-01": {
+      "scale": "1:24",
+      "file": "assets/print/PIP-VLV-01-1to24.3mf",
+      "receipt": "assets/print/PIP-VLV-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "a63c8879f3f9aaf0ea81e68b0d7da39939eb79df8a8b18b7e0e719a5550ae706",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "RD-CMP-01": {
+      "scale": "1:24",
+      "file": "assets/print/RD-CMP-01-1to24.3mf",
+      "receipt": "assets/print/RD-CMP-01-1to24.print-receipt.q42",
+      "bytes": 9917,
+      "sha256": "11603b3ffdb58b6cf52d05a2acdcf90851a8dfb8eda78cf73befe81088846695",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "RD-PAT-01": {
+      "scale": "1:24",
+      "file": "assets/print/RD-PAT-01-1to24.3mf",
+      "receipt": "assets/print/RD-PAT-01-1to24.print-receipt.q42",
+      "bytes": 8178,
+      "sha256": "855de1ca4762f888eb0aaa38b3e5aabee62918da80aa50e99212a105d2492fda",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "RD-SUR-01": {
+      "scale": "1:24",
+      "file": "assets/print/RD-SUR-01-1to24.3mf",
+      "receipt": "assets/print/RD-SUR-01-1to24.print-receipt.q42",
+      "bytes": 8178,
+      "sha256": "55b7a1cbbb1dc2b354262bef20fb9fe941c15b03584364c8177c55374851078f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "RD-TRF-01": {
+      "scale": "1:24",
+      "file": "assets/print/RD-TRF-01-1to24.3mf",
+      "receipt": "assets/print/RD-TRF-01-1to24.print-receipt.q42",
+      "bytes": 8178,
+      "sha256": "88e938745e5b2d3d0d4027c8b03227a0ce582c6536ac45c3e7fe5f2becfebb99",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "FIR-ATK-01": {
+      "scale": "1:24",
+      "file": "assets/print/FIR-ATK-01-1to24.3mf",
+      "receipt": "assets/print/FIR-ATK-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "10bf95ed76e6caaf1254be182f234df64e209eaa452c5bbe42c71a1bf7137d23",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "FIR-FOM-01": {
+      "scale": "1:24",
+      "file": "assets/print/FIR-FOM-01-1to24.3mf",
+      "receipt": "assets/print/FIR-FOM-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "7452cb5b3bab2675f4c8a4f3552da9c3a2d3f5cf7875809076b005689f6316ef",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "FIR-PPE-01": {
+      "scale": "1:24",
+      "file": "assets/print/FIR-PPE-01-1to24.3mf",
+      "receipt": "assets/print/FIR-PPE-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "e33535de9ba40e7d50974f3046f1bb3079bbf5f948673999f6d2a8ccf4ea984e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "FOR-BIO-01": {
+      "scale": "1:24",
+      "file": "assets/print/FOR-BIO-01-1to24.3mf",
+      "receipt": "assets/print/FOR-BIO-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "7f037ac35fa7e5979aa73cd36e257843d8dddca022f4d504924f73481ec18de5",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "FOR-RIG-01": {
+      "scale": "1:24",
+      "file": "assets/print/FOR-RIG-01-1to24.3mf",
+      "receipt": "assets/print/FOR-RIG-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "73ff4d30ea1e8a92c6c42c3e32a6d0b6f6b9c2ffd352f1fb8ac54c99bbf5b3d7",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "FOR-SAW-01": {
+      "scale": "1:24",
+      "file": "assets/print/FOR-SAW-01-1to24.3mf",
+      "receipt": "assets/print/FOR-SAW-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "e20747c558ac9b78cebbbe0e966a39d84ba17a471a5195d2773931cc67d86e55",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "FOR-SPR-01": {
+      "scale": "1:24",
+      "file": "assets/print/FOR-SPR-01-1to24.3mf",
+      "receipt": "assets/print/FOR-SPR-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "d152641ee860d42af99b5a9fc113143902faa2346b567bb8d8aef8c2ef16962b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "HAZ-SPL-01": {
+      "scale": "1:24",
+      "file": "assets/print/HAZ-SPL-01-1to24.3mf",
+      "receipt": "assets/print/HAZ-SPL-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "7b4979d1903f00d526ff08bf5d3d97640032afa5c0b3b3f4ae2e4129b19c7f55",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MAR-AQU-01": {
+      "scale": "1:24",
+      "file": "assets/print/MAR-AQU-01-1to24.3mf",
+      "receipt": "assets/print/MAR-AQU-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "96a783dcb854886a87eacd7ca7d854a59036adb293956c15fb05046306f6f961",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MAR-DIV-01": {
+      "scale": "1:24",
+      "file": "assets/print/MAR-DIV-01-1to24.3mf",
+      "receipt": "assets/print/MAR-DIV-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "2740eeed492cf1d511c947e7af8e95700eec3e53bcce9f4bdc607b923eb4abdb",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "MAR-FLD-01": {
+      "scale": "1:24",
+      "file": "assets/print/MAR-FLD-01-1to24.3mf",
+      "receipt": "assets/print/MAR-FLD-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "b9b2fbd605cb87904662c600a9f77858016d315b4701e4101b0fc419b5ff0720",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "REC-HW-01": {
+      "scale": "1:24",
+      "file": "assets/print/REC-HW-01-1to24.3mf",
+      "receipt": "assets/print/REC-HW-01-1to24.print-receipt.q42",
+      "bytes": 8178,
+      "sha256": "932c1920d478ee825445b361969362bb9bcada7260fc365cd0ef1bb21a8f9daf",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "REC-KIT-01": {
+      "scale": "1:24",
+      "file": "assets/print/REC-KIT-01-1to24.3mf",
+      "receipt": "assets/print/REC-KIT-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "076f09422bebd813c95779bdc8f314022feb512460587a30595c005e2a629e9d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "REC-RCV-01": {
+      "scale": "1:24",
+      "file": "assets/print/REC-RCV-01-1to24.3mf",
+      "receipt": "assets/print/REC-RCV-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "bd22594384fd6dd4261fb28acdd4e1a66b767b9b87f7533eb79ba43c8bc34612",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        30.1,
+        38.3
+      ],
+      "estFilamentGrams": 14.1,
+      "estPrintMinutes": 34,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "REC-SHL-01": {
+      "scale": "1:24",
+      "file": "assets/print/REC-SHL-01-1to24.3mf",
+      "receipt": "assets/print/REC-SHL-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "7695c37b3e121ea06fd679381f0073c82957280e33a61cd17bca2699042d3a7b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "SEC-CBR-01": {
+      "scale": "1:24",
+      "file": "assets/print/SEC-CBR-01-1to24.3mf",
+      "receipt": "assets/print/SEC-CBR-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "d1c30d1eb3e12a1b1440bbb7d0ba7a51d29f88270ff3f3e98e550137cdb0ae44",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SEC-FOR-01": {
+      "scale": "1:24",
+      "file": "assets/print/SEC-FOR-01-1to24.3mf",
+      "receipt": "assets/print/SEC-FOR-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "af0a3a817a74cfb29eb47e0a501ce4b9a0f6fe809c102fbbe3f8c926dffed2d6",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SEC-ROV-01": {
+      "scale": "1:24",
+      "file": "assets/print/SEC-ROV-01-1to24.3mf",
+      "receipt": "assets/print/SEC-ROV-01-1to24.print-receipt.q42",
+      "bytes": 8179,
+      "sha256": "fa652bd21b84e920970094c7cb44a3b33605632146aaaf4eff3c3356ca1e2c1e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SEC-WLD-01": {
+      "scale": "1:24",
+      "file": "assets/print/SEC-WLD-01-1to24.3mf",
+      "receipt": "assets/print/SEC-WLD-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "1e0e3d882b9e6d947739306ad18894de813086c60e6aa1a4da8181d8555a2a42",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "VOL-BIO-BSL": {
+      "scale": "1:24",
+      "file": "assets/print/VOL-BIO-BSL-1to24.3mf",
+      "receipt": "assets/print/VOL-BIO-BSL-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "e39ace58613696d82c0313fd8d279c35c9a8f77c1b8f898876408497f340b2ce",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "VOL-GAS-01": {
+      "scale": "1:24",
+      "file": "assets/print/VOL-GAS-01-1to24.3mf",
+      "receipt": "assets/print/VOL-GAS-01-1to24.print-receipt.q42",
+      "bytes": 9919,
+      "sha256": "5d1dae0ab322c1f5fdf46badb8019de69d7a64d1ab4ebe1ae03ea1e2e281b8b7",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-ABT-MIC": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-ABT-MIC-1to24.3mf",
+      "receipt": "assets/print/SDG-ABT-MIC-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "d7d03e804a508541e09d8d5686410453c8f7bc4d960297e677f552394e38b2e9",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        52.4,
+        38.3
+      ],
+      "estFilamentGrams": 26.2,
+      "estPrintMinutes": 63,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-AGR-DRY": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-AGR-DRY-1to24.3mf",
+      "receipt": "assets/print/SDG-AGR-DRY-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "4aa645c467bdaa21bd6b5ce38763f06ec8217fbbe53b2d16f69b10abf86a5507",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-AGR-SED": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-AGR-SED-1to24.3mf",
+      "receipt": "assets/print/SDG-AGR-SED-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "b9b7f3a02c55084e64227ee037c81134c101549e9ce0ee1cdb45a4b8daf748ad",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "SDG-CIR-EWS": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-CIR-EWS-1to24.3mf",
+      "receipt": "assets/print/SDG-CIR-EWS-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "e4c42f113a592b58f498285e3cc325bcc823947aaba582bc1684aa8bb459eba7",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-CIR-OIL": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-CIR-OIL-1to24.3mf",
+      "receipt": "assets/print/SDG-CIR-OIL-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "e624be394136763457e4d9794c166e9c378784615f5968c69c7b4e95a10d7968",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-CLM-MET": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-CLM-MET-1to24.3mf",
+      "receipt": "assets/print/SDG-CLM-MET-1to24.print-receipt.q42",
+      "bytes": 8172,
+      "sha256": "efae80a91a79196a4c7865b0a9639adef6b77cba4afbab11dfff8e1215eab700",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "SDG-ECO-DNA": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-ECO-DNA-1to24.3mf",
+      "receipt": "assets/print/SDG-ECO-DNA-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "b4ebbad17c0d094f107420fb32948e7275497fd32e753e04635ce5cac16b7f1b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "SDG-ECO-NUR": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-ECO-NUR-1to24.3mf",
+      "receipt": "assets/print/SDG-ECO-NUR-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "30f178b3d324a3ae718a2cb8e6eb164d43c057003d93069e2519fad35011130c",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-IND-3DC": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-IND-3DC-1to24.3mf",
+      "receipt": "assets/print/SDG-IND-3DC-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "28a28b6894c52e6cb8cb586bb0b0ede54391a351a2a2c8feadf2e420b1ceb54f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-MED-MAT": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-MED-MAT-1to24.3mf",
+      "receipt": "assets/print/SDG-MED-MAT-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "303f0a684c9bb5387b1e01c6a553dd88537573200663ed72d2e7ae82025f926f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        52.4,
+        38.3
+      ],
+      "estFilamentGrams": 26.2,
+      "estPrintMinutes": 63,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-MED-OPT": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-MED-OPT-1to24.3mf",
+      "receipt": "assets/print/SDG-MED-OPT-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "f3516b5d7ace249b039eb0cc6eebf46b4d463cd482916ab279cd1adae3be6d71",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-NRG-BGS": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-NRG-BGS-1to24.3mf",
+      "receipt": "assets/print/SDG-NRG-BGS-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "8a27fa42d964fb9bdfe60d38f4dbcfdc58db7e867488ebf4325845617bc5ce1f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-REL-KIT": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-REL-KIT-1to24.3mf",
+      "receipt": "assets/print/SDG-REL-KIT-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "6275687364f9c66f9882aeaf351b5c656af8adc0e5c6be96b799d5dae4eee889",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-WEL-SAF": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-WEL-SAF-1to24.3mf",
+      "receipt": "assets/print/SDG-WEL-SAF-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "652fe8c9c0e11c86722ac56ac7ca0d3a825412b214b087df94b6b83576521e44",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "SDG-WST-INZ": {
+      "scale": "1:24",
+      "file": "assets/print/SDG-WST-INZ-1to24.3mf",
+      "receipt": "assets/print/SDG-WST-INZ-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "347e80b2202fd58ac0208695d55e06ecd17f5515a64e3a3a8b28b1f8665c71d1",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        41.2,
+        38.3
+      ],
+      "estFilamentGrams": 20.1,
+      "estPrintMinutes": 48,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "ADP-CH-ISZ": {
+      "scale": "1:24",
+      "file": "assets/print/ADP-CH-ISZ-1to24.3mf",
+      "receipt": "assets/print/ADP-CH-ISZ-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "9909787d7360455d3cf450113bc76eb57aee9410de49945b9908a88d748bd67a",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.9,
+        15.3,
+        90.0
+      ],
+      "estFilamentGrams": 47.0,
+      "estPrintMinutes": 113,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "ADP-CH-UNI": {
+      "scale": "1:24",
+      "file": "assets/print/ADP-CH-UNI-1to24.3mf",
+      "receipt": "assets/print/ADP-CH-UNI-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "11b7d037de478d651c29e8a06db17ba2077e6ceeec9e8417446bc0c3a496fb69",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.9,
+        33.8,
+        90.0
+      ],
+      "estFilamentGrams": 125.0,
+      "estPrintMinutes": 300,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CRN-GAP-01": {
+      "scale": "1:24",
+      "file": "assets/print/CRN-GAP-01-1to24.3mf",
+      "receipt": "assets/print/CRN-GAP-01-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "c303ac2980b3e6c72b670b843b2ce53673805d6801d0f5648a2fcc93e7d37568",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        33.8,
+        90.0
+      ],
+      "estFilamentGrams": 124.6,
+      "estPrintMinutes": 299,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CRN-GNT-01": {
+      "scale": "1:24",
+      "file": "assets/print/CRN-GNT-01-1to24.3mf",
+      "receipt": "assets/print/CRN-GNT-01-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "72c5ab9b38d89dd2327168e44eb39bc92c092954ddf86e44fc341c92a36eaeb1",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        33.8,
+        90.0
+      ],
+      "estFilamentGrams": 124.6,
+      "estPrintMinutes": 299,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CYC-ELV-1X1": {
+      "scale": "1:24",
+      "file": "assets/print/CYC-ELV-1X1-1to24.3mf",
+      "receipt": "assets/print/CYC-ELV-1X1-1to24.print-receipt.q42",
+      "bytes": 8190,
+      "sha256": "5b856340cfb5c1fc34cf56cbf2bc2f8181e7979720420fad7a3055afa31c5503",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        56.1,
+        90.0
+      ],
+      "estFilamentGrams": 218.3,
+      "estPrintMinutes": 524,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CYC-FIF-01": {
+      "scale": "1:24",
+      "file": "assets/print/CYC-FIF-01-1to24.3mf",
+      "receipt": "assets/print/CYC-FIF-01-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "cf54b2fa860e05edcee3261987bfd860fba659d91591b60f5312d096922728a9",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        33.8,
+        90.0
+      ],
+      "estFilamentGrams": 124.6,
+      "estPrintMinutes": 299,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CYC-GAT-AFT": {
+      "scale": "1:24",
+      "file": "assets/print/CYC-GAT-AFT-1to24.3mf",
+      "receipt": "assets/print/CYC-GAT-AFT-1to24.print-receipt.q42",
+      "bytes": 8190,
+      "sha256": "98a799dbe88049e33de95fc093706715a0beb392c4cfcca4bfe3d17440f92320",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        33.8,
+        90.0
+      ],
+      "estFilamentGrams": 124.6,
+      "estPrintMinutes": 299,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CYC-GRD-XY": {
+      "scale": "1:24",
+      "file": "assets/print/CYC-GRD-XY-1to24.3mf",
+      "receipt": "assets/print/CYC-GRD-XY-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "c2f7f2422fa359dbd2fb1c752f4ece3b23ac8cf499fea0ddff3f491ef108896f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        41.2,
+        90.0
+      ],
+      "estFilamentGrams": 155.9,
+      "estPrintMinutes": 374,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CYC-LOP-XZ": {
+      "scale": "1:24",
+      "file": "assets/print/CYC-LOP-XZ-1to24.3mf",
+      "receipt": "assets/print/CYC-LOP-XZ-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "b1691e8c0c490e8d7648c7bec69103317679315f25a4416a6c8d4666d713022c",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        56.1,
+        90.0
+      ],
+      "estFilamentGrams": 218.3,
+      "estPrintMinutes": 524,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CYC-MAT-XYZ": {
+      "scale": "1:24",
+      "file": "assets/print/CYC-MAT-XYZ-1to24.3mf",
+      "receipt": "assets/print/CYC-MAT-XYZ-1to24.print-receipt.q42",
+      "bytes": 8190,
+      "sha256": "dfd9452bdc6bc6f88cf437f8f982ac0b605991657d80fea54f4a4063a35539f6",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        56.1,
+        90.0
+      ],
+      "estFilamentGrams": 218.3,
+      "estPrintMinutes": 524,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "CYC-SHF-2X1": {
+      "scale": "1:24",
+      "file": "assets/print/CYC-SHF-2X1-1to24.3mf",
+      "receipt": "assets/print/CYC-SHF-2X1-1to24.print-receipt.q42",
+      "bytes": 8190,
+      "sha256": "7ef58c9adac4b644aa7e440959ea62855f530d15d4b73fd297dcbd8fa9ff3fc2",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.9,
+        11.6,
+        90.0
+      ],
+      "estFilamentGrams": 31.3,
+      "estPrintMinutes": 75,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "HYD-PTO-HIGH": {
+      "scale": "1:24",
+      "file": "assets/print/HYD-PTO-HIGH-1to24.3mf",
+      "receipt": "assets/print/HYD-PTO-HIGH-1to24.print-receipt.q42",
+      "bytes": 9923,
+      "sha256": "28d87779144fb51c2ed3fb221d8534413822e6757a9cc4cdc612340fa2b6da05",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "ROF-CAN-01": {
+      "scale": "1:24",
+      "file": "assets/print/ROF-CAN-01-1to24.3mf",
+      "receipt": "assets/print/ROF-CAN-01-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "9f9a253f1e800113de84e88e006c7f56fc14c35046ec2c2d0103783f7a046dfb",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        33.8,
+        90.0
+      ],
+      "estFilamentGrams": 124.6,
+      "estPrintMinutes": 299,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "ROF-SOL-01": {
+      "scale": "1:24",
+      "file": "assets/print/ROF-SOL-01-1to24.3mf",
+      "receipt": "assets/print/ROF-SOL-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "0f33f02ebd2695077ee0ffb65559b18f4d4389097dd19ce2e3561dffe07bdc6d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "ROF-SPR-01": {
+      "scale": "1:24",
+      "file": "assets/print/ROF-SPR-01-1to24.3mf",
+      "receipt": "assets/print/ROF-SPR-01-1to24.print-receipt.q42",
+      "bytes": 8188,
+      "sha256": "818801530f71b7682d8e527da39d381ff9d9e0346ebb8328b408fe1a817d1167",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        137.5,
+        33.8,
+        90.0
+      ],
+      "estFilamentGrams": 124.6,
+      "estPrintMinutes": 299,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "RPR-BMP-SKD": {
+      "scale": "1:24",
+      "file": "assets/print/RPR-BMP-SKD-1to24.3mf",
+      "receipt": "assets/print/RPR-BMP-SKD-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "e4b541eb0fd6c54bca5f46b019cc0b81b7108f7839079862c98df0c8297a0f4c",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "RPR-SEL-FKM": {
+      "scale": "1:24",
+      "file": "assets/print/RPR-SEL-FKM-1to24.3mf",
+      "receipt": "assets/print/RPR-SEL-FKM-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "d8454dc83d41cd7865ee696c955cca3fe02b043cdf396cc3478ae668734c712d",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "RPR-SEL-SIL": {
+      "scale": "1:24",
+      "file": "assets/print/RPR-SEL-SIL-1to24.3mf",
+      "receipt": "assets/print/RPR-SEL-SIL-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "2643ababaf929b75d90ba564ed2564f8c4f330c0a01093266e1569ab6d500aeb",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "RPR-SLD-KIT": {
+      "scale": "1:24",
+      "file": "assets/print/RPR-SLD-KIT-1to24.3mf",
+      "receipt": "assets/print/RPR-SLD-KIT-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "c4867cbcb1290c108f973173a050c908a94163f13622c7fe9d6f9221a5cb0da3",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "RPR-SPN-SEG": {
+      "scale": "1:24",
+      "file": "assets/print/RPR-SPN-SEG-1to24.3mf",
+      "receipt": "assets/print/RPR-SPN-SEG-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "422e2df2f96abc5d0c65f8e0a7c3fcf3dba611b31298f19831a5ca6ac98d7729",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        33.8,
+        38.3
+      ],
+      "estFilamentGrams": 16.1,
+      "estPrintMinutes": 39,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "RPR-UPR-01": {
+      "scale": "1:24",
+      "file": "assets/print/RPR-UPR-01-1to24.3mf",
+      "receipt": "assets/print/RPR-UPR-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "4a363de4ca8b4bd1dfa88d00a2e33422efdd283b44a681583cdd3e8676721f24",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "CMP-CDS-PRC": {
+      "scale": "1:24",
+      "file": "assets/print/CMP-CDS-PRC-1to24.3mf",
+      "receipt": "assets/print/CMP-CDS-PRC-1to24.print-receipt.q42",
+      "bytes": 9921,
+      "sha256": "e010e594ef93fe951a16aa87289f63b7c8bb19e4e12be3d978f610fadfbf9bae",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        45.0,
+        38.3
+      ],
+      "estFilamentGrams": 22.1,
+      "estPrintMinutes": 53,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CMP-FIR-01": {
+      "scale": "1:24",
+      "file": "assets/print/CMP-FIR-01-1to24.3mf",
+      "receipt": "assets/print/CMP-FIR-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "179732ebdb3f7ebe88acdaf0f48ea0eeff53eaaabe2fc812745b24d76c53698b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CMP-SAN-01": {
+      "scale": "1:24",
+      "file": "assets/print/CMP-SAN-01-1to24.3mf",
+      "receipt": "assets/print/CMP-SAN-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "186adbbe68ac94b1a404bae6e50465e7055b582a885c323b9e406a3b4c57a650",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "DEP-LVL-01": {
+      "scale": "1:24",
+      "file": "assets/print/DEP-LVL-01-1to24.3mf",
+      "receipt": "assets/print/DEP-LVL-01-1to24.print-receipt.q42",
+      "bytes": 8187,
+      "sha256": "2c432b8bcbf18c3eec602580a10f5b0192b5de9097801b2008c931813e2129f2",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        93.3,
+        33.8,
+        46.7
+      ],
+      "estFilamentGrams": 43.9,
+      "estPrintMinutes": 105,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "DEP-SHT-01": {
+      "scale": "1:24",
+      "file": "assets/print/DEP-SHT-01-1to24.3mf",
+      "receipt": "assets/print/DEP-SHT-01-1to24.print-receipt.q42",
+      "bytes": 8187,
+      "sha256": "c99c2e511f4a71b29b8d819924e756fb2d780d858102c807dcd2e16660cadb5b",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        93.3,
+        22.7,
+        46.7
+      ],
+      "estFilamentGrams": 27.4,
+      "estPrintMinutes": 66,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "DEV-KIT-U1": {
+      "scale": "1:24",
+      "file": "assets/print/DEV-KIT-U1-1to24.3mf",
+      "receipt": "assets/print/DEV-KIT-U1-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "5d59fb45405ca33f3e8a55dc8c936a91f7945b4434e569d049d2bb9959318185",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        11.6,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "FID-SEAL-PACK": {
+      "scale": "1:24",
+      "file": "assets/print/FID-SEAL-PACK-1to24.3mf",
+      "receipt": "assets/print/FID-SEAL-PACK-1to24.print-receipt.q42",
+      "bytes": 8186,
+      "sha256": "2fd79fd7bd0ad0d51be10809f4273c38489da8ab0d28ed56b033a782fd93c190",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        9.2,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "JIG-PLN-1X1": {
+      "scale": "1:24",
+      "file": "assets/print/JIG-PLN-1X1-1to24.3mf",
+      "receipt": "assets/print/JIG-PLN-1X1-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "fd6b621ef5de120f68f049ead626163e65dc9744ed697ceeac0cac0ec8bd86bf",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        19.0,
+        38.3
+      ],
+      "estFilamentGrams": 8.1,
+      "estPrintMinutes": 19,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "MOB-AMR-UND": {
+      "scale": "1:24",
+      "file": "assets/print/MOB-AMR-UND-1to24.3mf",
+      "receipt": "assets/print/MOB-AMR-UND-1to24.print-receipt.q42",
+      "bytes": 8181,
+      "sha256": "fe20412b51bb9f73fb37e0caa9b102e7e0c34423c0afad828ff759504d71ed16",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "CMP-TRL-01": {
+      "scale": "1:24",
+      "file": "assets/print/CMP-TRL-01-1to24.3mf",
+      "receipt": "assets/print/CMP-TRL-01-1to24.print-receipt.q42",
+      "bytes": 8180,
+      "sha256": "1de387a9b1fddae09fcc5f193e98eff1da61a802bd7dde110352e3d99b8d903f",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        37.5,
+        38.3
+      ],
+      "estFilamentGrams": 18.1,
+      "estPrintMinutes": 43,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "CMP-WST-CMP": {
+      "scale": "1:24",
+      "file": "assets/print/CMP-WST-CMP-1to24.3mf",
+      "receipt": "assets/print/CMP-WST-CMP-1to24.print-receipt.q42",
+      "bytes": 8182,
+      "sha256": "4be8ed3d9ad27464dd3a2d9bcb729d4c03774bca762e08043f88b42df7fc8879",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        48.7,
+        38.3
+      ],
+      "estFilamentGrams": 24.1,
+      "estPrintMinutes": 58,
+      "kitMode": "multi_part_snapfit",
+      "plates": 1
+    },
+    "BLK-PRI-IP68": {
+      "scale": "1:24",
+      "file": "assets/print/BLK-PRI-IP68-1to24.3mf",
+      "receipt": "assets/print/BLK-PRI-IP68-1to24.print-receipt.q42",
+      "bytes": 8184,
+      "sha256": "c5a1b4871c00b4ace420ac74119c0e2b5ad37b3211341b4f64aea7429e6ec58e",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        15.3,
+        38.3
+      ],
+      "estFilamentGrams": 6.0,
+      "estPrintMinutes": 18,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "DEP-ASR-CELL": {
+      "scale": "1:24",
+      "file": "assets/print/DEP-ASR-CELL-1to24.3mf",
+      "receipt": "assets/print/DEP-ASR-CELL-1to24.print-receipt.q42",
+      "bytes": 8191,
+      "sha256": "06fff1dcdc8cfb7862d1e3cf900b05b346777e9daff86edcea99b24f779381e2",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        93.3,
+        33.8,
+        46.7
+      ],
+      "estFilamentGrams": 43.9,
+      "estPrintMinutes": 105,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "DEP-CHG-01": {
+      "scale": "1:24",
+      "file": "assets/print/DEP-CHG-01-1to24.3mf",
+      "receipt": "assets/print/DEP-CHG-01-1to24.print-receipt.q42",
+      "bytes": 8187,
+      "sha256": "0b0facd87557480807cc3d806c75b7f5d1b93b3d0fca140f5a7b5e33f40edb24",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        93.3,
+        33.8,
+        46.7
+      ],
+      "estFilamentGrams": 43.9,
+      "estPrintMinutes": 105,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "DEP-CIP-01": {
+      "scale": "1:24",
+      "file": "assets/print/DEP-CIP-01-1to24.3mf",
+      "receipt": "assets/print/DEP-CIP-01-1to24.print-receipt.q42",
+      "bytes": 8187,
+      "sha256": "220950ae7b87b059874eeb4c2c8ff8c41b5747e61630baa4d643b8cc95cdc975",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        93.3,
+        33.8,
+        46.7
+      ],
+      "estFilamentGrams": 43.9,
+      "estPrintMinutes": 105,
+      "kitMode": "dovetail_split",
+      "plates": 2
+    },
+    "MOB-DLY-01": {
+      "scale": "1:24",
+      "file": "assets/print/MOB-DLY-01-1to24.3mf",
+      "receipt": "assets/print/MOB-DLY-01-1to24.print-receipt.q42",
+      "bytes": 8179,
+      "sha256": "089a6ce9c13569a7ddb438c4f9e17dca66adb452b5ed0f9a78ad561a0979d406",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    },
+    "MOB-UGV-4X4": {
+      "scale": "1:24",
+      "file": "assets/print/MOB-UGV-4X4-1to24.3mf",
+      "receipt": "assets/print/MOB-UGV-4X4-1to24.print-receipt.q42",
+      "bytes": 8181,
+      "sha256": "a4645625f152a5b97357deee14ae1d8e875656137a6dedd40d02735bf56710ea",
+      "dfmPassed": true,
+      "manifoldWatertight": true,
+      "buildEnvelopePassed": true,
+      "printedDimsMm": [
+        41.7,
+        22.7,
+        38.3
+      ],
+      "estFilamentGrams": 10.0,
+      "estPrintMinutes": 24,
+      "kitMode": "single_plate",
+      "plates": 1
+    }
+  }
+}

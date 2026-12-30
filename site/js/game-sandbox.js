@@ -11,6 +11,7 @@ import initPortal, {
   probe_portal_graphics,
 } from '../pkg/portal/qualia.js';
 import { loadQualia, mapToObject, escHtml, fmtNum } from './app.js';
+import { exportLoadoutAs3mf } from './print-studio.js';
 
 const STOWED_SCALE = 0.008; // cleanly non-singular (det = 5.12e-7) & <= 0.0105 stowed-sentinel threshold
 const STOWED_Y = -250.0;
@@ -159,7 +160,11 @@ const state = {
   autoDriving: false,
   roverDeployPos: null,
   droppedPlinths: [],
-  toast: 'Load cassettes onto your rack, verify Gate 1–4 SHACL compliance, and drive to the glowing target beacon.',
+  bespokeCache: new Map(), // sku -> { bodyBytes, partBytes }
+  baseAssetEntries: [],
+  loadedBespokeSkus: new Set(),
+  rebuildingProtos: false,
+  toast: 'Load any of 218 bespoke .10d v2 cassettes onto your rack, verify Gate 1–4 SHACL compliance, and drive to the glowing target beacon.',
 };
 
 // ---------------- Math helpers (column-major 4x4 TRS) ----------------
@@ -310,100 +315,132 @@ async function bootPortal(preferWebGL2) {
 
 async function uploadAllPrototypes(portal) {
   const protos = state.manifest.prototypes;
-  const loaded = await Promise.all(protos.map(async (p) => ({
+  const baseLoaded = await Promise.all(protos.map(async (p) => ({
     proto: p,
     bytes: await fetchBytes(`../${p.path}`),
   })));
-
-  const assetArray = loaded.map(({ proto, bytes }) => ({
-    bytes,
-    r: proto.rgba[0],
-    g: proto.rgba[1],
-    b: proto.rgba[2],
-    a: proto.rgba[3],
+  state.baseAssetEntries = baseLoaded.map(({ proto, bytes }) => ({
     id: proto.id,
+    kind: proto.kind,
+    bytes,
+    rgba: proto.rgba,
   }));
+  // Preload bespoke .10d v2 meshes for currently loaded bays
+  const baySkus = Array.from(new Set(Object.values(state.bays).map((b) => b.sku)));
+  await ensureBespokeBytes(baySkus);
+  await rebuildPortalPrototypes(portal);
+}
 
-  // Try fast path first: all prototypes in one call
-  let receipt = null;
-  let reportedTris = 0;
+async function ensureBespokeBytes(skus) {
+  let added = false;
+  await Promise.all(skus.map(async (sku) => {
+    if (state.bespokeCache.has(sku)) return;
+    const rec = state.skuMap.get(sku);
+    if (!rec) return;
+    try {
+      const bodyBytes = await fetchBytes(`../assets/catalogue/10d/${sku}.10d`);
+      let partBytes = null;
+      if (rec.assets?.part10d) {
+        try { partBytes = await fetchBytes(`../assets/catalogue/10d/${sku}__part.10d`); } catch (_) {}
+      }
+      state.bespokeCache.set(sku, { bodyBytes, partBytes });
+      added = true;
+    } catch (err) {
+      console.warn(`Bespoke .10d fallback for ${sku}:`, err);
+    }
+  }));
+  return added;
+}
+
+async function ensureBespokeOnGpu(skus) {
+  if (!state.portal || !state.baseAssetEntries.length) return;
+  const need = skus.filter((s) => !state.loadedBespokeSkus.has(s));
+  if (!need.length) return;
+  await ensureBespokeBytes(need);
+  if (state.rebuildingProtos) return;
+  state.rebuildingProtos = true;
   try {
-    receipt = mapToObject(portal.load_assets_colored(assetArray));
-    reportedTris = Number(receipt?.total_triangles || 0);
-    console.info('load_assets_colored receipt:', receipt);
-  } catch (err) {
-    console.warn('Initial load_assets_colored failed:', err);
+    await rebuildPortalPrototypes(state.portal);
+  } finally {
+    state.rebuildingProtos = false;
+  }
+}
+
+async function rebuildPortalPrototypes(portal) {
+  const combined = [...state.baseAssetEntries];
+  const bespokeNow = new Set();
+  for (const [sku, entry] of state.bespokeCache.entries()) {
+    const rec = state.skuMap.get(sku);
+    if (!rec) continue;
+    combined.push({ id: `sku:${sku}`, kind: 'bespoke', bytes: entry.bodyBytes, rgba: rec.rgba || [0.5, 0.6, 0.7, 1.0] });
+    if (entry.partBytes) {
+      combined.push({ id: `skup:${sku}`, kind: 'bespoke_part', bytes: entry.partBytes, rgba: rec.accentRgba || rec.rgba || [0.9, 0.6, 0.2, 1.0] });
+    }
+    bespokeNow.add(sku);
   }
 
-  let activeProtos = protos;
-  let spans = null;
-  const skipped = [];
+  const assetArray = combined.map((e) => ({
+    bytes: e.bytes,
+    r: e.rgba[0],
+    g: e.rgba[1],
+    b: e.rgba[2],
+    a: e.rgba[3] ?? 1.0,
+    id: e.id,
+  }));
 
-  if (Array.isArray(receipt?.parts) && receipt.parts.length === protos.length) {
-    spans = receipt.parts.map((pt) => ({
-      firstIndex: Number(pt.first_index),
-      indexCount: Number(pt.index_count),
-    }));
-  } else if (reportedTris === state.manifest.totalTriangles) {
-    spans = protos.map((p) => ({
-      firstIndex: p.firstIndex,
-      indexCount: p.indexCount,
-    }));
+  let receipt = null;
+  try {
+    receipt = mapToObject(portal.load_assets_colored(assetArray));
+  } catch (err) {
+    console.warn('load_assets_colored rebuild error:', err);
+    // Fallback to base entries only if a bespoke asset rejected
+    state.bespokeCache.clear();
+    state.loadedBespokeSkus.clear();
+    const fallbackArr = state.baseAssetEntries.map((e) => ({ bytes: e.bytes, r: e.rgba[0], g: e.rgba[1], b: e.rgba[2], a: e.rgba[3] ?? 1.0, id: e.id }));
+    receipt = mapToObject(portal.load_assets_colored(fallbackArr));
+    combined.length = 0;
+    combined.push(...state.baseAssetEntries);
+    bespokeNow.clear();
+  }
+
+  let spans = null;
+  if (Array.isArray(receipt?.parts) && receipt.parts.length === combined.length) {
+    spans = receipt.parts.map((pt) => ({ firstIndex: Number(pt.first_index), indexCount: Number(pt.index_count) }));
   } else {
-    // Probe each prototype individually so any empty/unsupported .10d is identified and skipped cleanly
-    const validProtos = [];
-    const validAssets = [];
-    const validSpans = [];
+    // Individual probe fallback
+    const valid = [];
+    const vAssets = [];
+    const vSpans = [];
     let cursor = 0;
     for (let i = 0; i < assetArray.length; i++) {
       try {
-        const single = mapToObject(portal.load_assets_colored([assetArray[i]]));
-        const tris = Number(single?.total_triangles || 0);
+        const s = mapToObject(portal.load_assets_colored([assetArray[i]]));
+        const tris = Number(s?.total_triangles || 0);
         if (tris > 0) {
-          validProtos.push(protos[i]);
-          validAssets.push(assetArray[i]);
-          validSpans.push({ firstIndex: cursor, indexCount: tris * 3 });
+          valid.push(combined[i]);
+          vAssets.push(assetArray[i]);
+          vSpans.push({ firstIndex: cursor, indexCount: tris * 3 });
           cursor += tris * 3;
-        } else {
-          skipped.push(`${protos[i].id}(0)`);
         }
-      } catch (err) {
-        skipped.push(`${protos[i].id}(${String(err?.message || err)})`);
-      }
+      } catch (_) {}
     }
-    if (validAssets.length === 0) {
-      state.instReady = false;
-      state.instError = `All .10d prototypes empty: ${skipped.join(', ')}`;
-      updateBackendBadges();
-      return;
-    }
-    receipt = mapToObject(portal.load_assets_colored(validAssets));
-    const recheck = Number(receipt?.total_triangles || 0);
-    if (cursor === recheck * 3 && recheck > 0) {
-      activeProtos = validProtos;
-      spans = validSpans;
-      if (skipped.length) console.warn('Skipped .10d prototypes:', skipped);
-    } else {
-      state.instReady = false;
-      state.instError = `Mismatch: manifest=${state.manifest.totalTriangles}, portal=${recheck}, probed=${cursor / 3}, skipped=[${skipped.join(',')}]`;
-      console.warn(state.instError);
-      updateBackendBadges();
-      return;
-    }
+    portal.load_assets_colored(vAssets);
+    combined.length = 0;
+    combined.push(...valid);
+    spans = vSpans;
   }
 
-  // Allocate fixed contiguous instance pool per active prototype
   const slots = new Map();
   const descriptors = [];
   let firstInstance = 0;
-  for (let i = 0; i < activeProtos.length; i++) {
-    const p = activeProtos[i];
+  for (let i = 0; i < combined.length; i++) {
+    const p = combined[i];
     const sp = spans[i];
     let count = 1;
     if (p.kind === 'pod') count = MAX_BAY_SLOTS + MAX_SHELF_SLOTS;
+    else if (p.kind === 'bespoke' || p.kind === 'bespoke_part') count = 6;
     else if (p.id === 'env-asr-rack') count = 4;
     else if (p.id === 'env-zone-beacon') count = 4;
-    else if (p.id === 'env-depot-gantry') count = 1;
     slots.set(p.id, { firstInstance, count, firstIndex: sp.firstIndex, indexCount: sp.indexCount });
     descriptors.push(sp.firstIndex, sp.indexCount, firstInstance, count);
     firstInstance += count;
@@ -414,8 +451,6 @@ async function uploadAllPrototypes(portal) {
   const mats = new Float32Array(firstInstance * 16);
   const semIds = new Uint32Array(firstInstance * 2);
   const packed = new Uint8Array(firstInstance * stride);
-
-  // Initialise every slot stowed cleanly
   for (const [id, slot] of slots.entries()) {
     for (let i = 0; i < slot.count; i++) {
       const idx = slot.firstInstance + i;
@@ -424,21 +459,19 @@ async function uploadAllPrototypes(portal) {
       semIds[idx * 2 + 1] = id.length;
     }
   }
-
   state.instancePlan = { abi, stride, total: firstInstance, slots, descriptors: new Uint32Array(descriptors), mats, semIds, packed };
-
+  state.loadedBespokeSkus = bespokeNow;
   portal.pack_mesh_instance_records(mats, semIds, packed);
   try {
-    const grpReceipt = mapToObject(portal.set_mesh_instance_groups(abi, state.instancePlan.descriptors, packed));
-    console.info('set_mesh_instance_groups receipt:', grpReceipt);
+    portal.set_mesh_instance_groups(abi, state.instancePlan.descriptors, packed);
     state.instReady = true;
-    state.instError = skipped.length ? `Skipped: ${skipped.join(', ')}` : '';
+    state.instError = '';
   } catch (err) {
     state.instReady = false;
     state.instError = String(err?.message || err);
-    console.warn('set_mesh_instance_groups failed:', state.instError);
   }
   updateBackendBadges();
+  pushAllInstances(true);
 }
 
 function setSlotTransform(id, localIdx, tx, ty, tz, rx, ry, rz, sx, sy, sz) {
@@ -468,6 +501,10 @@ function pushAllInstances(fullReplace = false) {
   // 1. Stow dynamic sets first
   for (const id of [...CAB_IDS, ...RACK_IDS, ...CROWN_IDS, ...LANDMARK_IDS, ...ENV_PROP_IDS, ...POD_ARCHETYPES]) {
     stowAll(id);
+  }
+  for (const sku of state.loadedBespokeSkus) {
+    stowAll(`sku:${sku}`);
+    stowAll(`skup:${sku}`);
   }
 
   const t = state.truck;
@@ -558,22 +595,45 @@ function pushAllInstances(fullReplace = false) {
     setSlotTransform('gate-straddle', 0, gw.x, r.deckY, gw.z, t.roll, t.yaw, t.pitch, 1, 1, r.rackWidthM / 2.16);
   }
 
-  // 7. Loaded cassettes on truck bays (smooth crane-drop animation!)
+  // 7. Loaded cassettes on truck bays (bespoke .10d v2 + moving sub-assembly animation!)
   const archUsed = new Map();
+  const bespokeUsed = new Map();
   const bayList = baySlotsForRack(r);
   for (const bay of bayList) {
     const entry = state.bays[bay.id];
     if (!entry) continue;
     const skuRec = state.skuMap.get(entry.sku);
     if (!skuRec) continue;
-    const aid = skuRec.archetype;
-    const localIdx = archUsed.get(aid) || 0;
-    if (localIdx >= MAX_BAY_SLOTS) continue;
-    archUsed.set(aid, localIdx + 1);
     const slideZ = bay.lz + (bay.side === 'L' ? -entry.dropOffset * 0.35 : entry.dropOffset * 0.35);
     const pw = localToWorld(t.x, t.z, t.yaw, bay.lx, slideZ);
     const py = r.deckY + 0.13 + entry.dropOffset * 2.2;
     const rotY = bay.side === 'R' ? t.yaw + Math.PI : t.yaw;
+    const bKey = `sku:${skuRec.sku}`;
+    if (state.loadedBespokeSkus.has(skuRec.sku) && plan.slots.has(bKey)) {
+      const bi = bespokeUsed.get(skuRec.sku) || 0;
+      if (bi < 6) {
+        setSlotTransform(bKey, bi, pw.x, py, pw.z, t.roll, rotY, t.pitch, 1, 1, 1);
+        const pKey = `skup:${skuRec.sku}`;
+        if (plan.slots.has(pKey)) {
+          const anim = state.executingMission ? (0.5 + 0.5 * Math.sin(state.missionProgress * Math.PI * 3)) : 0.0;
+          const tpl = skuRec.kinematics?.rigTemplate || 'clamp_latch';
+          const hM = Math.max(0.24, Math.min(1.26, (skuRec.envelopeMm?.height || 800) / 1000.0));
+          let pty = py, prx = t.roll, pry = rotY, prz = t.pitch;
+          if (tpl === 'telescopic_mast') pty += 0.50 + anim * 0.72;
+          else if (tpl === 'hinged_doors') pry += anim * 1.15;
+          else if (tpl === 'fold_out_awning_step') { pty += Math.min(hM, 0.90); prx -= anim * 1.1; }
+          else if (tpl === 'rotary_pump_reel') { pty += 0.55; prz += anim * Math.PI * 2; }
+          else pty += hM * 0.85 + anim * 0.16;
+          setSlotTransform(pKey, bi, pw.x, pty, pw.z, prx, pry, prz, 1, 1, 1);
+        }
+        bespokeUsed.set(skuRec.sku, bi + 1);
+      }
+      continue;
+    }
+    const aid = skuRec.archetype;
+    const localIdx = archUsed.get(aid) || 0;
+    if (localIdx >= MAX_BAY_SLOTS) continue;
+    archUsed.set(aid, localIdx + 1);
     setSlotTransform(aid, localIdx, pw.x, py, pw.z, t.roll, rotY, t.pitch, 1, 1, 1);
   }
 
@@ -609,6 +669,8 @@ function pushAllInstances(fullReplace = false) {
     activeJobId: state.activeJobId,
     completedCount: state.completedJobs.size,
     revenueAud: state.revenueAud,
+    loadedBespokeCount: state.loadedBespokeSkus.size,
+    loadedBespokeSkus: Array.from(state.loadedBespokeSkus),
     truckX: Number(t.x.toFixed(2)),
     truckZ: Number(t.z.toFixed(2)),
   };
@@ -865,7 +927,7 @@ function renderSkuBrowser() {
     return true;
   });
   if (countEl) countEl.textContent = `Showing ${filtered.length} / ${state.catalog.skuCount} SKUs (.q42)`;
-  el.innerHTML = filtered.slice(0, 120).map((s) => `
+  el.innerHTML = filtered.slice(0, 220).map((s) => `
     <div class="sku-row ${state.selectedSku === s.sku ? 'is-selected' : ''}" data-sku="${escHtml(s.sku)}" role="button" tabindex="0">
       <div class="top">
         <span class="code">${escHtml(s.sku)}</span>
@@ -905,7 +967,10 @@ function renderBayGrid() {
         setToast(`Ejected ${state.selectedSku} from ${bayId} back to warehouse rack.`);
       } else {
         state.bays[bayId] = { sku: state.selectedSku, dropOffset: 1.0 };
-        setToast(`Crane-dropping ${state.selectedSku} into ${bayId} (25 mm cam-clamp locking)…`);
+        setToast(`Loading bespoke .10d v2 ${state.selectedSku} into ${bayId}…`);
+        ensureBespokeOnGpu([state.selectedSku]).then(() => {
+          setToast(`Mounted bespoke ${state.selectedSku} (.10d v2 + SKL2) into ${bayId}.`);
+        });
       }
       pushAllInstances(true);
       renderBayGrid();
@@ -975,6 +1040,8 @@ function renderTelemetryOnly() {
         <button type="button" class="action-btn" id="btn-execute-job" ${(!jm.ready || !t.allPass || state.executingMission) ? 'disabled' : ''}>
           ${state.executingMission ? 'Executing On-Site…' : escHtml(job.actionLabel)}
         </button>
+        <button type="button" class="action-btn secondary" id="btn-print-loadout">Print This Loadout (.3mf)</button>
+        <a class="action-btn secondary" style="text-align:center;text-decoration:none;" href="catalogue.html">218-SKU Catalogue &amp; Print Studio</a>
       </div>` : ''}
   `;
 
@@ -987,6 +1054,27 @@ function renderTelemetryOnly() {
   if (autoBtn) autoBtn.addEventListener('click', startAutoDriveToJob);
   const execBtn = document.getElementById('btn-execute-job');
   if (execBtn) execBtn.addEventListener('click', executeActiveJob);
+  const printBtn = document.getElementById('btn-print-loadout');
+  if (printBtn) {
+    printBtn.addEventListener('click', async () => {
+      printBtn.disabled = true;
+      printBtn.textContent = 'Packing .3mf…';
+      try {
+        const res = await exportLoadoutAs3mf(
+          state.rack.id,
+          Array.from(state.crown),
+          Object.values(state.bays).map((b) => b.sku),
+          'assets/print'
+        );
+        setToast(`Exported ${res.filename} (${res.partCount} parts, ${(res.bytes / 1024).toFixed(1)} KiB) — CC BY-NC-ND 4.0.`);
+      } catch (err) {
+        setToast(`Print export error: ${err.message || err}`);
+      } finally {
+        printBtn.disabled = false;
+        printBtn.textContent = 'Print This Loadout (.3mf)';
+      }
+    });
+  }
 }
 
 function renderTelemetry() {
@@ -1035,6 +1123,9 @@ function acceptJob(jobId, applyPreset) {
     });
   }
   if (state.envId !== job.env) applyEnvironment(job.env);
+  if (applyPreset) {
+    ensureBespokeOnGpu(job.requiredSkus);
+  }
   renderTruckList();
   renderCrownToggles();
   renderBayGrid();
@@ -1070,6 +1161,14 @@ function executeActiveJob() {
       { archetype: 'pod-tank', x: 9.2, z: -3.5, yaw: 0 },
       { archetype: 'pod-battery', x: 10.6, z: -3.5, yaw: 0 },
       { archetype: 'pod-clinical', x: 10.0, z: -2.0, yaw: Math.PI * 0.5 },
+    ];
+  }
+  if (job.id === 'job-sdg-federation') {
+    state.droppedPlinths = [
+      { archetype: 'pod-tank', x: 5.0, z: 7.2, yaw: 0 },
+      { archetype: 'pod-clinical', x: 6.4, z: 7.2, yaw: 0 },
+      { archetype: 'pod-battery', x: 5.0, z: 5.6, yaw: 0 },
+      { archetype: 'pod-workshop', x: 6.4, z: 5.6, yaw: 0 },
     ];
   }
   renderTelemetryOnly();
@@ -1338,6 +1437,11 @@ async function main() {
       'B2-L': { sku: 'CLD-HRT-01', dropOffset: 0 },
       'B2-R': { sku: 'FIR-PMP-01', dropOffset: 0 },
     };
+    const qsSku = new URLSearchParams(window.location.search).get('sku');
+    if (qsSku && state.skuMap.has(qsSku)) {
+      state.selectedSku = qsSku;
+      state.bays['B1-L'] = { sku: qsSku, dropOffset: 0.6 };
+    }
 
     wireUi();
     renderTruckList();

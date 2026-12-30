@@ -102,11 +102,12 @@ WORKBOOK_CATALOG = [
 NAV_ITEMS = [
     ("index.html", "Overview"),
     ("play.html", "3D Sandbox"),
+    ("catalogue.html", "Catalogue & Print"),
     ("brief.html", "2-Min Brief"),
     ("media.html", "Slides & Videos"),
     ("architecture.html", "How It Works"),
-    ("economics.html", "Economics & BCR"),
-    ("documents.html", "Documents"),
+    ("economics.html", "Economics"),
+    ("documents.html", "Docs"),
     ("qualia-lab.html", "QualiaDB Lab"),
 ]
 
@@ -439,6 +440,7 @@ def build_index_page() -> str:
       <p class="hero-lead">Australian councils, fire brigades, national parks, and rural health services spend millions on single-purpose trucks that sit idle most of the year. This open standard lets any standard truck swap between bushfire attack, flood response, mobile clinics, cold-chain harvest, and civil works in minutes &mdash; cutting upfront fleet costs while keeping manufacturing jobs in regional Australia.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="play.html">Launch 3D Sandbox (WebGPU/WebGL2)</a>
+        <a class="btn btn-secondary" href="catalogue.html">218-SKU Catalogue &amp; 3D Print Studio</a>
         <a class="btn btn-secondary" href="brief.html">Read 2-Min Brief</a>
         <a class="btn btn-secondary" href="media.html">15-Slide Deck</a>
       </div>
@@ -1612,6 +1614,97 @@ def build_doc_reader_page(doc: dict) -> str:
     return render_shell(doc["shortTitle"], "documents.html", body, prefix="../")
 
 
+def build_catalogue_page() -> str:
+    body = """
+<main class="cat-page">
+  <section class="cat-hero">
+    <div>
+      <p class="eyebrow" style="color:#f6c978;margin:0 0 0.35rem;">Pure QualiaDB .10d v2 / .hmc / .q42 · Certified .3mf Print Packages</p>
+      <h1>Complete 218-SKU Modular Cassette Catalogue &amp; 3D Print Studio</h1>
+      <p>Every hardware, chassis, UN SDG expansion, and developer-kit SKU across all 11 original source documents — enriched with <code class="inline">PLINTH-STD-1X1</code> datums, <code class="inline">SKL2</code> articulation rigs, orthographic HLR SVG engineering blueprints, and DFM-certified <strong>1:24 &amp; 1:20 3D-printable .3mf Core</strong> packages (plus instant in-browser binary <code class="inline">.stl</code> export).</p>
+    </div>
+    <div class="cat-kpi-grid">
+      <div class="cat-kpi"><div class="v" id="kpi-skus">218</div><div class="k">Unique Bespoke SKUs</div></div>
+      <div class="cat-kpi"><div class="v" id="kpi-art">218</div><div class="k">SKL2 Articulated Rigs</div></div>
+      <div class="cat-kpi"><div class="v" id="kpi-prof">28</div><div class="k">CAD Morphologies</div></div>
+      <div class="cat-kpi"><div class="v" id="kpi-3mf">218</div><div class="k">FFF-Certified .3mf Kits</div></div>
+    </div>
+  </section>
+
+  <section aria-label="Curated Starter 3D Print Kits" style="margin-bottom:0.6rem;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.5rem;">
+      <h2 style="margin:0;font-size:1.05rem;">Ready-to-Slice Starter 3D Print Kits (1:24 Scale · 220×220 mm Bed)</h2>
+      <span id="q42-badge" style="font-size:0.75rem;color:#87f5be;">● Loading QualiaDB .q42 vault…</span>
+    </div>
+    <div id="kits-strip" class="kits-strip"></div>
+  </section>
+
+  <section class="cat-controls" aria-label="Catalogue Search and Filters">
+    <div class="cat-ctrl-row">
+      <input type="search" id="cat-search" placeholder="Search 218 SKUs (e.g. FIR-PMP, SDG, dialysis, septic, crane, battery)…">
+      <select id="cat-coupler" aria-label="Filter by coupler tier">
+        <option value="ALL">All Coupler Tiers (U1–U3)</option>
+        <option value="TierU1_DryPowerData">Tier U1 · Dry Power/Data</option>
+        <option value="TierU2_SanitaryThermalWet">Tier U2 · Sanitary/Thermal Wet</option>
+        <option value="TierU3_HighFlowProcess">Tier U3 · High-Flow Process</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.78rem;color:#c9d8e7;cursor:pointer;">
+        <input type="checkbox" id="cat-hero-only"> Hero SKUs only
+      </label>
+      <span id="cat-showing" style="font-size:0.76rem;color:#9fb4c8;margin-left:auto;">Loading…</span>
+    </div>
+    <div id="cat-family-chips" class="cat-chips"></div>
+  </section>
+
+  <section id="cat-grid" class="cat-grid" aria-label="218 SKU Catalogue Grid"></section>
+</main>
+
+<div id="cat-modal-backdrop" class="cat-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+  <div class="cat-modal">
+    <div class="cat-modal-left">
+      <div class="cat-stage-bar">
+        <span id="cat-backend-pill" style="font-size:0.72rem;background:#144d38;color:#a7f3d0;padding:2px 8px;border-radius:4px;font-weight:700;">Renderer: Booting…</span>
+        <span style="font-size:0.72rem;color:#9fb4c8;">Pure .10d v2 · 0 GLB</span>
+        <button type="button" class="cat-btn" id="cat-switch-backend" style="margin-left:auto;">Switch to WebGL2</button>
+      </div>
+      <div id="cat-canvas-host" class="cat-stage-canvas"></div>
+      <div class="cat-anim-bar">
+        <button type="button" class="cat-btn primary" data-anim="stow">Stow</button>
+        <button type="button" class="cat-btn" data-anim="deploy">Deploy</button>
+        <button type="button" class="cat-btn" data-anim="operate">Operate</button>
+        <button type="button" class="cat-btn" data-anim="exploded">Exploded</button>
+        <button type="button" class="cat-btn" data-anim="datum">Plinth Datum</button>
+        <input type="range" id="cat-anim-scrub" min="0" max="100" value="0" aria-label="Scrub articulated joint travel">
+      </div>
+    </div>
+    <div class="cat-modal-right">
+      <div class="cat-modal-hdr">
+        <div>
+          <h2 id="cat-modal-title">SKU Inspector</h2>
+          <div id="cat-modal-sub" style="font-size:0.74rem;color:#9fb4c8;margin-top:0.15rem;"></div>
+        </div>
+        <button type="button" class="cat-btn" id="cat-modal-close" aria-label="Close inspector">✕ Close</button>
+      </div>
+      <div class="cat-modal-tabs" role="tablist">
+        <button type="button" class="cat-tab is-active" data-tab="spec">Specs &amp; SHACL</button>
+        <button type="button" class="cat-tab" data-tab="blueprint">HLR Blueprint</button>
+        <button type="button" class="cat-tab" data-tab="print">3D Print (.3mf / .stl)</button>
+      </div>
+      <div id="cat-tab-body" class="cat-tab-body"></div>
+    </div>
+  </div>
+</div>
+"""
+    return render_shell(
+        "Complete 218-SKU Catalogue & 3D Print Studio",
+        "catalogue.html",
+        body,
+        extra_styles=["css/catalogue.css"],
+        extra_scripts=["js/catalogue.js"],
+        description="Complete 218-SKU Transport Cassettes catalogue with bespoke .10d v2 models, SKL2 animations, HLR SVG blueprints, and DFM-certified 1:24 / 1:20 3D-printable .3mf and binary .stl downloads.",
+    )
+
+
 def build_play_page() -> str:
     body = """
 <div class="game-shell" aria-label="Interactive 3D Transport Cassettes Sandbox">
@@ -1619,8 +1712,8 @@ def build_play_page() -> str:
   <aside class="game-panel" aria-label="Trucks, Cassettes and Jobs">
     <div class="game-tabs" role="tablist">
       <button type="button" class="game-tab is-active" data-left-tab="fleet" role="tab">Truck &amp; Crown</button>
-      <button type="button" class="game-tab" data-left-tab="warehouse" role="tab">187 SKUs</button>
-      <button type="button" class="game-tab" data-left-tab="jobs" role="tab">Jobs (5)</button>
+      <button type="button" class="game-tab" data-left-tab="warehouse" role="tab">218 SKUs</button>
+      <button type="button" class="game-tab" data-left-tab="jobs" role="tab">Jobs (6)</button>
     </div>
 
     <div class="game-panel-body" data-left-pane="fleet" style="display:flex;">
@@ -1642,12 +1735,12 @@ def build_play_page() -> str:
     </div>
 
     <div class="game-panel-body" data-left-pane="warehouse" style="display:none;">
-      <input type="search" id="sku-search" class="game-input" placeholder="Search 187 SKUs (e.g. FIR, CLD, septic, water)…">
+      <input type="search" id="sku-search" class="game-input" placeholder="Search 218 SKUs (e.g. FIR, SDG, septic, water)…">
       <select id="sku-family-filter" class="game-select" aria-label="Filter by family">
-        <option value="ALL">All 8 Families</option>
+        <option value="ALL">All 9 Families</option>
       </select>
       <label class="game-toggle">
-        <span>24 Hero Showcase Cassettes only</span>
+        <span>Hero Showcase Cassettes only</span>
         <input type="checkbox" id="sku-hero-only" checked>
       </label>
       <div id="sku-count-label" style="font-size:0.68rem;color:#8aa3ba;"></div>
@@ -1926,6 +2019,8 @@ def build() -> None:
     shutil.copytree(ROOT / "site" / "pkg", OUT / "pkg")
     shutil.copytree(ROOT / "ontology", OUT / "ontology")
     shutil.copytree(ROOT / "assets", OUT / "assets")
+    if (ROOT / "specs").exists():
+        shutil.copytree(ROOT / "specs", OUT / "specs", dirs_exist_ok=True)
     shutil.copytree(ROOT / "data", OUT / "data", dirs_exist_ok=True)
     shutil.copy2(ROOT / "manifest.q42.yaml", OUT / "manifest.q42.yaml")
     shutil.copy2(ROOT / "LICENSE", OUT / "LICENSE")
@@ -1937,6 +2032,7 @@ def build() -> None:
     # 4. Generate all HTML pages
     (OUT / "index.html").write_text(build_index_page(), encoding="utf-8")
     (OUT / "play.html").write_text(build_play_page(), encoding="utf-8")
+    (OUT / "catalogue.html").write_text(build_catalogue_page(), encoding="utf-8")
     (OUT / "brief.html").write_text(build_brief_page(), encoding="utf-8")
     (OUT / "architecture.html").write_text(build_architecture_page(), encoding="utf-8")
     (OUT / "media.html").write_text(build_media_page(), encoding="utf-8")
@@ -1954,6 +2050,9 @@ def build() -> None:
         "data/transport-cassettes.q42",
         "data/game-catalog.q42",
         "data/game-catalog.json",
+        "data/print-manifest.json",
+        "data/verification-ledger.json",
+        "specs/catalog-218-specs.json",
         "assets/game/asset-manifest.json",
         "ontology/transport-cassettes.n3",
         "ontology/cartridge-shapes.ttl",
@@ -1982,11 +2081,16 @@ def build() -> None:
 
     # 6. Verify links & file sizes
     verify_output_bundle(OUT)
+    glb_hits = list(OUT.rglob("*.glb"))
+    if glb_hits:
+        raise RuntimeError(f"Forbidden .glb file(s) found in _site: {glb_hits}")
     total_files = sum(1 for p in OUT.rglob("*") if p.is_file())
     total_mb = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()) / (1024 * 1024)
+    if total_mb >= 250.0:
+        raise RuntimeError(f"Site bundle {total_mb:.2f} MiB exceeds 250 MiB budget!")
     print(f"OK: built {total_files} files ({total_mb:.2f} MiB) in {OUT}")
     print(f"  docs: {len(docs_out)} | workbooks: {len(workbooks_out)} ({site_manifest['worksheetCount']} sheets)")
-    print("  link check: PASS | size check (<25 MiB): PASS")
+    print("  link check: PASS | zero-GLB check: PASS | size check (<25 MiB/file, <250 MiB total): PASS")
 
 
 if __name__ == "__main__":

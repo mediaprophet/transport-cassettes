@@ -147,9 +147,9 @@ code, pre, .mono { font-family: var(--font-mono); }
 .site-nav a {
   color: #d6e2eb;
   text-decoration: none;
-  font-size: 0.82rem;
+  font-size: 0.77rem;
   font-weight: 500;
-  padding: 0.38rem 0.58rem;
+  padding: 0.34rem 0.48rem;
   border-radius: var(--radius-sm);
   white-space: nowrap;
   transition: background 0.15s, color 0.15s;
