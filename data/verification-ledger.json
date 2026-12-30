@@ -1,0 +1,747 @@
+{
+  "schema": "transport-cassettes.verification-ledger/v1",
+  "synthVersion": "0.0.41.35",
+  "totalBatches": 40,
+  "totalSkus": 218,
+  "allVerifyPassed": true,
+  "batches": [
+    {
+      "batch": "batch_01_cold-chain-intermodal_a",
+      "hmcFile": "assets/catalogue/hmc/cold-chain-intermodal-a.hmc",
+      "hmcBytes": 834012,
+      "hmcSha256": "3ec65f89cb868710e62a4fe83d116f06691b90fbb8276c39f80f4dbc6a227ffd",
+      "skuCount": 6,
+      "skus": [
+        "CLD-FSH-01",
+        "CLD-HRT-01",
+        "INT-ISO-20R",
+        "INT-MAR-DCK",
+        "INT-ULD-PMC",
+        "AIR-HEL-FIR"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_02_cold-chain-intermodal_b",
+      "hmcFile": "assets/catalogue/hmc/cold-chain-intermodal-b.hmc",
+      "hmcBytes": 834101,
+      "hmcSha256": "dbdffd8e1f5a72e77388ed2637b16753f18cf48f3920fb3497a6b2c942d25aed",
+      "skuCount": 6,
+      "skus": [
+        "AIR-HEL-RES",
+        "CLD-ABT-01",
+        "CLD-ADS-01",
+        "CLD-BLT-01",
+        "CLD-DRY-01",
+        "CLD-PLT-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_03_cold-chain-intermodal_c",
+      "hmcFile": "assets/catalogue/hmc/cold-chain-intermodal-c.hmc",
+      "hmcBytes": 833979,
+      "hmcSha256": "660830097702423b91bdb7a376845a96ddccc553803825d06a538334348113f5",
+      "skuCount": 6,
+      "skus": [
+        "CLD-SAN-01",
+        "CLD-SHL-01",
+        "CLD-UNI-01",
+        "COML-CLD-01",
+        "COML-GLZ-01",
+        "COML-GSE-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_04_cold-chain-intermodal_d",
+      "hmcFile": "assets/catalogue/hmc/cold-chain-intermodal-d.hmc",
+      "hmcBytes": 850408,
+      "hmcSha256": "8ad93f0f403b290ba544caa1d7ceaa6a5b39371cb39f8b06d9c63723b4ae7b5f",
+      "skuCount": 6,
+      "skus": [
+        "COML-HVC-01",
+        "COML-MRT-01",
+        "INT-ABT-SW1",
+        "INT-BIO-AIR",
+        "INT-CLD-AIR",
+        "INT-DRY-AIR"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_05_cold-chain-intermodal_e",
+      "hmcFile": "assets/catalogue/hmc/cold-chain-intermodal-e.hmc",
+      "hmcBytes": 846314,
+      "hmcSha256": "7e95e0553f0cfd4b39197157b27ce8adb568e2ef8c410a7179c7622253d52297",
+      "skuCount": 6,
+      "skus": [
+        "INT-HEL-BRD",
+        "INT-HRT-HDR",
+        "INT-ISO-40H",
+        "INT-MAR-BRG",
+        "INT-ORC-SLD",
+        "INT-RAL-20F"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_06_cold-chain-intermodal_f",
+      "hmcFile": "assets/catalogue/hmc/cold-chain-intermodal-f.hmc",
+      "hmcBytes": 842291,
+      "hmcSha256": "e097a40a43ba0a59b867ca32b605e2cdb38c53f71201529b31ed82dc0e54df0f",
+      "skuCount": 6,
+      "skus": [
+        "INT-RAL-XFR",
+        "INT-SAC-ELC",
+        "INT-SAC-FLD",
+        "INT-SAC-SPN",
+        "INT-SPR-01",
+        "INT-STD-SAN"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_07_cold-chain-intermodal_g",
+      "hmcFile": "assets/catalogue/hmc/cold-chain-intermodal-g.hmc",
+      "hmcBytes": 146196,
+      "hmcSha256": "5f62521fc695e8068264389ac3c9942843caafc773902d3ef4ad6b3430f1d9e9",
+      "skuCount": 1,
+      "skus": [
+        "INT-XFR-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_08_utility-power_a",
+      "hmcFile": "assets/catalogue/hmc/utility-power-a.hmc",
+      "hmcBytes": 911512,
+      "hmcSha256": "ef1c4989f8fa8714390b3557d8a7ded2b6fa7eb16258be80ee74ae7593a464b3",
+      "skuCount": 6,
+      "skus": [
+        "PWR-APU-01",
+        "PWR-BAT-01",
+        "TNK-FUE-DSL",
+        "TNK-WTR-RAW",
+        "NRG-ORC-01",
+        "NRG-STR-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_09_utility-power_b",
+      "hmcFile": "assets/catalogue/hmc/utility-power-b.hmc",
+      "hmcBytes": 899295,
+      "hmcSha256": "f2aafb82c9a2dba3e9c16d706d9abd1a2778c0231448f645ec0bf7af17367881",
+      "skuCount": 6,
+      "skus": [
+        "NRG-SYN-01",
+        "NRG-TEG-01",
+        "PMP-TRN-01",
+        "PWR-APU-BEL",
+        "PWR-GEN-01",
+        "PWR-GWY-2448"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_10_utility-power_c",
+      "hmcFile": "assets/catalogue/hmc/utility-power-c.hmc",
+      "hmcBytes": 866574,
+      "hmcSha256": "dab83629aa62e9737900e2d8efb876a871e462e283b68a37c4461b52e0b9d258",
+      "skuCount": 6,
+      "skus": [
+        "PWR-INV-01",
+        "PWR-SHOR-48",
+        "PWR-SOL-01",
+        "RAL-HIR-01",
+        "THM-PCM-01",
+        "TNK-FUE-JET"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_11_utility-power_d",
+      "hmcFile": "assets/catalogue/hmc/utility-power-d.hmc",
+      "hmcBytes": 964703,
+      "hmcSha256": "6b765ee69d6e07785cb56e1916a5105de60ecfc095e249d2f158e667c12c3259",
+      "skuCount": 6,
+      "skus": [
+        "TNK-FUE-SYN",
+        "TNK-FUE-ULP",
+        "TNK-OIL-HYD",
+        "TNK-WST-BIO",
+        "TNK-WST-CHM",
+        "TNK-WST-FOD"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_12_utility-power_e",
+      "hmcFile": "assets/catalogue/hmc/utility-power-e.hmc",
+      "hmcBytes": 903137,
+      "hmcSha256": "e9fa1533ffa85328b53714e895e2dc33fc455ceefea86de62f1cb83eb93de001",
+      "skuCount": 6,
+      "skus": [
+        "TNK-WST-GRY",
+        "TNK-WST-OIL",
+        "TNK-WST-SEW",
+        "TNK-WTR-CLN",
+        "TNK-WTR-POT",
+        "TNK-WTR-THM"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_13_utility-power_f",
+      "hmcFile": "assets/catalogue/hmc/utility-power-f.hmc",
+      "hmcBytes": 267153,
+      "hmcSha256": "47d51dbec5719bef9479dad2ce67c4e9f192dc322994f63e7cf1323babd616dd",
+      "skuCount": 2,
+      "skus": [
+        "UTIL-AIR-01",
+        "UTIL-HYD-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_14_clinical-comms-edge_a",
+      "hmcFile": "assets/catalogue/hmc/clinical-comms-edge-a.hmc",
+      "hmcBytes": 858288,
+      "hmcSha256": "4a1d098008a031f10bf1a09cc5fff428461cc1d86d63114986773bebc09eea8c",
+      "skuCount": 6,
+      "skus": [
+        "COM-UAV-01",
+        "MED-POD-01",
+        "WEL-CAT-01",
+        "WEL-WTR-01",
+        "CIV-BRD-01",
+        "CIV-CAP-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_15_clinical-comms-edge_b",
+      "hmcFile": "assets/catalogue/hmc/clinical-comms-edge-b.hmc",
+      "hmcBytes": 805075,
+      "hmcSha256": "c171ab3e3e0f66c27a5db47b83180ef9bb5e0b64b84f37fbe4fb27da197262de",
+      "skuCount": 6,
+      "skus": [
+        "CIV-EDU-01",
+        "CIV-SVC-01",
+        "COM-CMD-01",
+        "COM-CMP-01",
+        "COM-SAT-01",
+        "COM-SNS-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_16_clinical-comms-edge_c",
+      "hmcFile": "assets/catalogue/hmc/clinical-comms-edge-c.hmc",
+      "hmcBytes": 838184,
+      "hmcSha256": "bfe9dd9946142312514a0aefbbdb9d1d2272ceee85787de19763b69996a311bf",
+      "skuCount": 6,
+      "skus": [
+        "IOT-CRG-NODE",
+        "IOT-RCK-CORD",
+        "IOT-UMB-01",
+        "IOT-V2V-OBD",
+        "MED-AIR-01",
+        "MED-BIO-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_17_clinical-comms-edge_d",
+      "hmcFile": "assets/catalogue/hmc/clinical-comms-edge-d.hmc",
+      "hmcBytes": 821253,
+      "hmcSha256": "e6101fe0abb17b4002df8756f4b485a47df6cb744de580a31a0b41a889f96193",
+      "skuCount": 6,
+      "skus": [
+        "MED-CLD-01",
+        "MED-DNT-01",
+        "MED-GAS-01",
+        "MED-IMG-01",
+        "MED-LAB-01",
+        "MED-SRG-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_18_clinical-comms-edge_e",
+      "hmcFile": "assets/catalogue/hmc/clinical-comms-edge-e.hmc",
+      "hmcBytes": 829589,
+      "hmcSha256": "26a5e7b99648fd43c3df1c285a530af03e0cfd45a038c71f9575f89b67b83c68",
+      "skuCount": 6,
+      "skus": [
+        "MED-STR-01",
+        "MED-TRM-01",
+        "WEL-DSL-01",
+        "WEL-GRD-01",
+        "WEL-LND-01",
+        "WEL-SAN-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_19_civil-grid-mining_a",
+      "hmcFile": "assets/catalogue/hmc/civil-grid-mining-a.hmc",
+      "hmcBytes": 817257,
+      "hmcSha256": "43d1d2ed219c439313bc95165487d64b6632d71a81331cbae975fd11ae00a680",
+      "skuCount": 6,
+      "skus": [
+        "GRD-EVB-01",
+        "PIP-VAC-01",
+        "WRK-TLS-01",
+        "AGR-LAB-01",
+        "AGR-VET-01",
+        "GRD-HV-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_20_civil-grid-mining_b",
+      "hmcFile": "assets/catalogue/hmc/civil-grid-mining-b.hmc",
+      "hmcBytes": 813282,
+      "hmcSha256": "79de0f7d6a1762f79382a2a1eb65197976a6e238794843d34945a5797bf89963",
+      "skuCount": 6,
+      "skus": [
+        "GRD-RAL-01",
+        "GRD-SF6-01",
+        "IND-CRN-01",
+        "IND-FAB-01",
+        "MIN-EXP-01",
+        "MIN-GEO-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_21_civil-grid-mining_c",
+      "hmcFile": "assets/catalogue/hmc/civil-grid-mining-c.hmc",
+      "hmcBytes": 809235,
+      "hmcSha256": "49057673847af1e4b54ecb6b95c547c1b3e6eaf7bbb576ea4833c7cc9228d582",
+      "skuCount": 6,
+      "skus": [
+        "MIN-LUB-01",
+        "MIN-NDT-01",
+        "MIN-RSC-01",
+        "PIP-CTV-01",
+        "PIP-JET-01",
+        "PIP-VLV-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_22_civil-grid-mining_d",
+      "hmcFile": "assets/catalogue/hmc/civil-grid-mining-d.hmc",
+      "hmcBytes": 796381,
+      "hmcSha256": "6f2c7923dda5c61af8c8f376a097a8cf36036346c2beac573d8c9b13d6a3112d",
+      "skuCount": 6,
+      "skus": [
+        "RD-CMP-01",
+        "RD-PAT-01",
+        "RD-SUR-01",
+        "RD-TRF-01",
+        "REL-COM-01",
+        "REL-HOS-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_23_civil-grid-mining_e",
+      "hmcFile": "assets/catalogue/hmc/civil-grid-mining-e.hmc",
+      "hmcBytes": 546097,
+      "hmcSha256": "6d5b6eb71e18f1dbf9f11ee2e66ecf3cb308d5a9e9e5ba9670e9f50b391156d2",
+      "skuCount": 4,
+      "skus": [
+        "REL-PIP-01",
+        "REL-PWR-01",
+        "WRK-ELC-01",
+        "WRK-WLD-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_24_emergency-forestry_a",
+      "hmcFile": "assets/catalogue/hmc/emergency-forestry-a.hmc",
+      "hmcBytes": 911421,
+      "hmcSha256": "2315d2e7e09c1280a013cb5ddbce9452d02204fd472a288983b1346b402d1129",
+      "skuCount": 6,
+      "skus": [
+        "FIR-PMP-01",
+        "VOL-BAT-QRN",
+        "VOL-FLM-01",
+        "FIR-ATK-01",
+        "FIR-FOM-01",
+        "FIR-PPE-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_25_emergency-forestry_b",
+      "hmcFile": "assets/catalogue/hmc/emergency-forestry-b.hmc",
+      "hmcBytes": 808745,
+      "hmcSha256": "b531168754bc1b97755078ae5f82a3c2931c2c5b9d30b168426474f6147d8cd1",
+      "skuCount": 6,
+      "skus": [
+        "FOR-BIO-01",
+        "FOR-RIG-01",
+        "FOR-SAW-01",
+        "FOR-SPR-01",
+        "HAZ-SPL-01",
+        "MAR-AQU-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_26_emergency-forestry_c",
+      "hmcFile": "assets/catalogue/hmc/emergency-forestry-c.hmc",
+      "hmcBytes": 817047,
+      "hmcSha256": "b18186826ab6bd8facee544a9cfe7a174ada4c16963bebc1b937e32ca6dafdc5",
+      "skuCount": 6,
+      "skus": [
+        "MAR-DIV-01",
+        "MAR-FLD-01",
+        "REC-HW-01",
+        "REC-KIT-01",
+        "REC-RCV-01",
+        "REC-SHL-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_27_emergency-forestry_d",
+      "hmcFile": "assets/catalogue/hmc/emergency-forestry-d.hmc",
+      "hmcBytes": 846215,
+      "hmcSha256": "76e556bb13fdcc4d1b981fb4b1c06c7fcc9f5dfa5fc5f4ff3c1a790f1fea057a",
+      "skuCount": 6,
+      "skus": [
+        "SEC-CBR-01",
+        "SEC-FOR-01",
+        "SEC-ROV-01",
+        "SEC-WLD-01",
+        "VOL-BIO-BSL",
+        "VOL-GAS-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_28_un-sdg-federation_a",
+      "hmcFile": "assets/catalogue/hmc/un-sdg-federation-a.hmc",
+      "hmcBytes": 833567,
+      "hmcSha256": "0f04300aa27dcfec39c4ced3d2dd9f972f88cc6769aaa980892df52e157e61b2",
+      "skuCount": 6,
+      "skus": [
+        "SDG-CIR-PLS",
+        "SDG-COM-MSH",
+        "SDG-EDU-FAB",
+        "SDG-MAR-CLN",
+        "SDG-MED-DIA",
+        "SDG-NRG-2ND"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_29_un-sdg-federation_b",
+      "hmcFile": "assets/catalogue/hmc/un-sdg-federation-b.hmc",
+      "hmcBytes": 866295,
+      "hmcSha256": "f5e91ef31a08a61ca92274b719264ef1f2cae4c526cec2c6ae048b8e52a88209",
+      "skuCount": 6,
+      "skus": [
+        "SDG-NRG-H2F",
+        "SDG-WTR-ATM",
+        "SDG-ABT-MIC",
+        "SDG-AGR-DRY",
+        "SDG-AGR-SED",
+        "SDG-CIR-EWS"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_30_un-sdg-federation_c",
+      "hmcFile": "assets/catalogue/hmc/un-sdg-federation-c.hmc",
+      "hmcBytes": 837633,
+      "hmcSha256": "08b075c9c4fa0e5dbaaf395e336962387673c504a99673f9bb50a497ef865978",
+      "skuCount": 6,
+      "skus": [
+        "SDG-CIR-OIL",
+        "SDG-CLM-MET",
+        "SDG-ECO-DNA",
+        "SDG-ECO-NUR",
+        "SDG-IND-3DC",
+        "SDG-MED-MAT"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_31_un-sdg-federation_d",
+      "hmcFile": "assets/catalogue/hmc/un-sdg-federation-d.hmc",
+      "hmcBytes": 704247,
+      "hmcSha256": "eba97f86fafbfe7534f1187812d9b68dbd2e641a55948646b84cb3af5a94f290",
+      "skuCount": 5,
+      "skus": [
+        "SDG-MED-OPT",
+        "SDG-NRG-BGS",
+        "SDG-REL-KIT",
+        "SDG-WEL-SAF",
+        "SDG-WST-INZ"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_32_rack-crown-handling_a",
+      "hmcFile": "assets/catalogue/hmc/rack-crown-handling-a.hmc",
+      "hmcBytes": 838028,
+      "hmcSha256": "d1d1b70414a95041881f787b18021bd139627e031a2052e816e9d914fb8e89fb",
+      "skuCount": 6,
+      "skus": [
+        "REF-PLT-01",
+        "ADP-CH-ISZ",
+        "ADP-CH-UNI",
+        "CRN-GAP-01",
+        "CRN-GNT-01",
+        "CYC-ELV-1X1"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_33_rack-crown-handling_b",
+      "hmcFile": "assets/catalogue/hmc/rack-crown-handling-b.hmc",
+      "hmcBytes": 813275,
+      "hmcSha256": "c9f423bcc0d0d81d8283a77404e1fc6be8f72ef1bb4ac52d4f1b6251f816dca1",
+      "skuCount": 6,
+      "skus": [
+        "CYC-FIF-01",
+        "CYC-GAT-AFT",
+        "CYC-GRD-XY",
+        "CYC-LOP-XZ",
+        "CYC-MAT-XYZ",
+        "CYC-SHF-2X1"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_34_rack-crown-handling_c",
+      "hmcFile": "assets/catalogue/hmc/rack-crown-handling-c.hmc",
+      "hmcBytes": 829887,
+      "hmcSha256": "0a69f9929691697c059ced144e8adeffffa6b45ecf3ad4dd4b3e2ec76658a852",
+      "skuCount": 6,
+      "skus": [
+        "HYD-PTO-HIGH",
+        "ROF-CAN-01",
+        "ROF-SOL-01",
+        "ROF-SPR-01",
+        "RPR-BMP-SKD",
+        "RPR-SEL-FKM"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_35_rack-crown-handling_d",
+      "hmcFile": "assets/catalogue/hmc/rack-crown-handling-d.hmc",
+      "hmcBytes": 538396,
+      "hmcSha256": "e76c806d7b3eac17f7edb4cfe1689ca9592805a82f4b1bdaa5a29dee2df3e929",
+      "skuCount": 4,
+      "skus": [
+        "RPR-SEL-SIL",
+        "RPR-SLD-KIT",
+        "RPR-SPN-SEG",
+        "RPR-UPR-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_36_campground-cds_a",
+      "hmcFile": "assets/catalogue/hmc/campground-cds-a.hmc",
+      "hmcBytes": 907834,
+      "hmcSha256": "f4d6f9d2cbe69f1869f95b6a6c23583f7a75db9aab1a8a28ea9c1e2619280b57",
+      "skuCount": 6,
+      "skus": [
+        "CMP-CDS-STN",
+        "CMP-MOW-01",
+        "CMP-VAC-01",
+        "CMP-CDS-PRC",
+        "CMP-FIR-01",
+        "CMP-SAN-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_37_campground-cds_b",
+      "hmcFile": "assets/catalogue/hmc/campground-cds-b.hmc",
+      "hmcBytes": 279718,
+      "hmcSha256": "f57263c0661730988b5836ac916825b9a0ab5adf57475b5762c250257ae9dae7",
+      "skuCount": 2,
+      "skus": [
+        "CMP-TRL-01",
+        "CMP-WST-CMP"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_38_depot-robotics-devkits_a",
+      "hmcFile": "assets/catalogue/hmc/depot-robotics-devkits-a.hmc",
+      "hmcBytes": 776547,
+      "hmcSha256": "42255610e69a85dc61bf00245c905eec1b9444b830d9716904924e2c2bf2ee76",
+      "skuCount": 6,
+      "skus": [
+        "DEV-KIT-CRG",
+        "STD-1X1-AL",
+        "BLK-PRI-IP68",
+        "DEP-ASR-CELL",
+        "DEP-CHG-01",
+        "DEP-CIP-01"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_39_depot-robotics-devkits_b",
+      "hmcFile": "assets/catalogue/hmc/depot-robotics-devkits-b.hmc",
+      "hmcBytes": 809199,
+      "hmcSha256": "ddd00ac6c25c43b168f7d9d80507e3da65d5b8a6d1e2fcf56949214eb846d712",
+      "skuCount": 6,
+      "skus": [
+        "DEP-LVL-01",
+        "DEP-SHT-01",
+        "DEV-KIT-U1",
+        "FID-SEAL-PACK",
+        "JIG-PLN-1X1",
+        "MOB-AMR-UND"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    },
+    {
+      "batch": "batch_40_depot-robotics-devkits_c",
+      "hmcFile": "assets/catalogue/hmc/depot-robotics-devkits-c.hmc",
+      "hmcBytes": 336960,
+      "hmcSha256": "c709dbdda4f6353e0c21558dbb727a1eb4e3167a1c677472a11e7302403f26bc",
+      "skuCount": 2,
+      "skus": [
+        "MOB-DLY-01",
+        "MOB-UGV-4X4"
+      ],
+      "verifyPassed": true,
+      "equilibriumAudited": true,
+      "skl2RigCompiled": true,
+      "blueprintSvgEmitted": true
+    }
+  ]
+}

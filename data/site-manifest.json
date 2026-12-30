@@ -12,12 +12,24 @@
       "sha256": "2cc94f4b0a3d6b2b6be58b5a676bd585d96c297275b8277d75faa7e61f3115e2"
     },
     "data/game-catalog.q42": {
-      "bytes": 85839,
-      "sha256": "9267af8ea9772b0da080ecf3da3f6dca75dd91112c8727d877a73168aaf10097"
+      "bytes": 125619,
+      "sha256": "b792bea89fe267a3dd7da6629be84014e3c230a0aec697f6d027b5fc1a2a0520"
     },
     "data/game-catalog.json": {
-      "bytes": 168979,
-      "sha256": "e115c763ce527508fc432a8ad7dbc4484dc872e50db1efed5b9f17e623f135fb"
+      "bytes": 957077,
+      "sha256": "991efd917a8c974cdecc375e5a103b57bc17e6ab40202b7844b2e3b2688a94e9"
+    },
+    "data/print-manifest.json": {
+      "bytes": 131007,
+      "sha256": "aae6018f91f5685e3062b0f1f635ed13fe2767f0a84bf5e8859a9a2e89a26e67"
+    },
+    "data/verification-ledger.json": {
+      "bytes": 22286,
+      "sha256": "c63765f79979ad0e9b24e63282032d212cfc2b44377d820537e091d13808d2f1"
+    },
+    "specs/catalog-218-specs.json": {
+      "bytes": 957077,
+      "sha256": "991efd917a8c974cdecc375e5a103b57bc17e6ab40202b7844b2e3b2688a94e9"
     },
     "assets/game/asset-manifest.json": {
       "bytes": 16088,

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complete 218-SKU Catalogue &amp; 3D Print Studio · Modular Rack &amp; Cartridge Ecosystem</title>
+  <meta name="description" content="Complete 218-SKU Transport Cassettes catalogue with bespoke .10d v2 models, SKL2 animations, HLR SVG blueprints, and DFM-certified 1:24 / 1:20 3D-printable .3mf and binary .stl downloads.">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/catalogue.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">3×2</span>
+        <span>Modular Rack &amp; Cartridge<span class="brand-sub">OEM-Agnostic 48 V DC ICD · QualiaDB .q42</span></span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a><a href="play.html">3D Sandbox</a><a href="catalogue.html" class="is-active">Catalogue &amp; Print</a><a href="brief.html">2-Min Brief</a><a href="media.html">Slides &amp; Videos</a><a href="architecture.html">How It Works</a><a href="economics.html">Economics</a><a href="documents.html">Docs</a><a href="qualia-lab.html">QualiaDB Lab</a>
+      </nav>
+    </div>
+  </header>
+  <div class="status-strip">
+    <div class="status-inner">
+      <span><strong>Copyright © 2026 Timothy Charles Holborn</strong> · <a href="LICENSE">CC BY-NC-ND 4.0</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a></span>
+      <a href="qualia-lab.html" id="vault-status-pill" class="vault-pill" aria-live="polite"><span class="dot" aria-hidden="true"></span>Loading .q42 vault…</a>
+    </div>
+  </div>
+  <main id="main-content" tabindex="-1">
+    
+<main class="cat-page">
+  <section class="cat-hero">
+    <div>
+      <p class="eyebrow" style="color:#f6c978;margin:0 0 0.35rem;">Pure QualiaDB .10d v2 / .hmc / .q42 · Certified .3mf Print Packages</p>
+      <h1>Complete 218-SKU Modular Cassette Catalogue &amp; 3D Print Studio</h1>
+      <p>Every hardware, chassis, UN SDG expansion, and developer-kit SKU across all 11 original source documents — enriched with <code class="inline">PLINTH-STD-1X1</code> datums, <code class="inline">SKL2</code> articulation rigs, orthographic HLR SVG engineering blueprints, and DFM-certified <strong>1:24 &amp; 1:20 3D-printable .3mf Core</strong> packages (plus instant in-browser binary <code class="inline">.stl</code> export).</p>
+    </div>
+    <div class="cat-kpi-grid">
+      <div class="cat-kpi"><div class="v" id="kpi-skus">218</div><div class="k">Unique Bespoke SKUs</div></div>
+      <div class="cat-kpi"><div class="v" id="kpi-art">218</div><div class="k">SKL2 Articulated Rigs</div></div>
+      <div class="cat-kpi"><div class="v" id="kpi-prof">28</div><div class="k">CAD Morphologies</div></div>
+      <div class="cat-kpi"><div class="v" id="kpi-3mf">218</div><div class="k">FFF-Certified .3mf Kits</div></div>
+    </div>
+  </section>
+
+  <section aria-label="Curated Starter 3D Print Kits" style="margin-bottom:0.6rem;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.5rem;">
+      <h2 style="margin:0;font-size:1.05rem;">Ready-to-Slice Starter 3D Print Kits (1:24 Scale · 220×220 mm Bed)</h2>
+      <span id="q42-badge" style="font-size:0.75rem;color:#87f5be;">● Loading QualiaDB .q42 vault…</span>
+    </div>
+    <div id="kits-strip" class="kits-strip"></div>
+  </section>
+
+  <section class="cat-controls" aria-label="Catalogue Search and Filters">
+    <div class="cat-ctrl-row">
+      <input type="search" id="cat-search" placeholder="Search 218 SKUs (e.g. FIR-PMP, SDG, dialysis, septic, crane, battery)…">
+      <select id="cat-coupler" aria-label="Filter by coupler tier">
+        <option value="ALL">All Coupler Tiers (U1–U3)</option>
+        <option value="TierU1_DryPowerData">Tier U1 · Dry Power/Data</option>
+        <option value="TierU2_SanitaryThermalWet">Tier U2 · Sanitary/Thermal Wet</option>
+        <option value="TierU3_HighFlowProcess">Tier U3 · High-Flow Process</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.78rem;color:#c9d8e7;cursor:pointer;">
+        <input type="checkbox" id="cat-hero-only"> Hero SKUs only
+      </label>
+      <span id="cat-showing" style="font-size:0.76rem;color:#9fb4c8;margin-left:auto;">Loading…</span>
+    </div>
+    <div id="cat-family-chips" class="cat-chips"></div>
+  </section>
+
+  <section id="cat-grid" class="cat-grid" aria-label="218 SKU Catalogue Grid"></section>
+</main>
+
+<div id="cat-modal-backdrop" class="cat-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+  <div class="cat-modal">
+    <div class="cat-modal-left">
+      <div class="cat-stage-bar">
+        <span id="cat-backend-pill" style="font-size:0.72rem;background:#144d38;color:#a7f3d0;padding:2px 8px;border-radius:4px;font-weight:700;">Renderer: Booting…</span>
+        <span style="font-size:0.72rem;color:#9fb4c8;">Pure .10d v2 · 0 GLB</span>
+        <button type="button" class="cat-btn" id="cat-switch-backend" style="margin-left:auto;">Switch to WebGL2</button>
+      </div>
+      <div id="cat-canvas-host" class="cat-stage-canvas"></div>
+      <div class="cat-anim-bar">
+        <button type="button" class="cat-btn primary" data-anim="stow">Stow</button>
+        <button type="button" class="cat-btn" data-anim="deploy">Deploy</button>
+        <button type="button" class="cat-btn" data-anim="operate">Operate</button>
+        <button type="button" class="cat-btn" data-anim="exploded">Exploded</button>
+        <button type="button" class="cat-btn" data-anim="datum">Plinth Datum</button>
+        <input type="range" id="cat-anim-scrub" min="0" max="100" value="0" aria-label="Scrub articulated joint travel">
+      </div>
+    </div>
+    <div class="cat-modal-right">
+      <div class="cat-modal-hdr">
+        <div>
+          <h2 id="cat-modal-title">SKU Inspector</h2>
+          <div id="cat-modal-sub" style="font-size:0.74rem;color:#9fb4c8;margin-top:0.15rem;"></div>
+        </div>
+        <button type="button" class="cat-btn" id="cat-modal-close" aria-label="Close inspector">✕ Close</button>
+      </div>
+      <div class="cat-modal-tabs" role="tablist">
+        <button type="button" class="cat-tab is-active" data-tab="spec">Specs &amp; SHACL</button>
+        <button type="button" class="cat-tab" data-tab="blueprint">HLR Blueprint</button>
+        <button type="button" class="cat-tab" data-tab="print">3D Print (.3mf / .stl)</button>
+      </div>
+      <div id="cat-tab-body" class="cat-tab-body"></div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Modular Rack &amp; Cartridge Ecosystem</h3>
+          <p>OEM-agnostic 1,000 × 920 mm mechanical Interface Control Document (ICD), unified floating 48 V DC ELV backplane, PLINTH-STD-1X1 onboarding kit, and QualiaDB <code class="inline">.q42</code> provenance architecture.</p>
+          <p style="margin-top:0.5rem;">Consistent with UDHR Article 27(2) and ICESCR Article 15(1)(a)–(c) moral and material interests of the author. Natural persons, volunteer rural fire / SES brigades, Landcare/Coastcare, and TAFE/university cohorts participate under Tier M0 Commons ($0 royalty).</p>
+        </div>
+        <div>
+          <h3>Portal Sections</h3>
+          <ul>
+            <li><a href="architecture.html">5-Layer Rack Architecture &amp; CAD</a></li>
+            <li><a href="media.html">Illustrated Deck (15 Slides) &amp; Videos</a></li>
+            <li><a href="onboarding.html">PLINTH-STD-1X1 &amp; Gate 4 SHACL</a></li>
+            <li><a href="economics.html">Business Case &amp; NPV Valuation</a></li>
+            <li><a href="sdg-impact.html">UN SDG Flywheel &amp; Blended Finance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data &amp; Source</h3>
+          <ul>
+            <li><a href="models.html">Excel Financial Models (3 workbooks)</a></li>
+            <li><a href="documents.html">Full Specification Library (6 docs)</a></li>
+            <li><a href="qualia-lab.html">Live QualiaDB &amp; VibeScript Lab</a></li>
+            <li><a href="https://github.com/mediaprophet/transport-cassettes" rel="noopener">GitHub Repository ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Dual Licence: <a href="LICENSE">CC BY-NC-ND 4.0 (QualiaDB verbatim)</a> · or <a href="LICENSE-COMMERCIAL.md">Commercial NPV Licence</a> (Transport Cassettes hardware/ICD only — excludes QualiaDB/Webizen/VibeScript) · <a href="manifest.q42.yaml">manifest.q42.yaml</a></span>
+        <span>Built with QualiaDB (.q42 / WASM), VibeScript (WASM) &amp; Webizen AI Synth (.10d v2)</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="js/app.js"></script><script type="module" src="js/catalogue.js"></script>
+</body>
+</html>
