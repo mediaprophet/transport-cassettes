@@ -42,11 +42,17 @@ const GATE4_SHAPES = [
   { targetClass: ':Cartridge', path: ':hostsOfflineServiceManualManifest', severity: 'Violation', constraints: [{ kind: 'hasValue', text: 'true' }] },
 ];
 
-const CAB_IDS = ['truck-cab-n45', 'truck-cab-n80', 'truck-cab-f140', 'truck-cab-f240', 'truck-cab-fy320'];
+const CAB_IDS = ['truck-cab-n45', 'truck-cab-n80', 'truck-cab-f140', 'truck-cab-f240', 'truck-cab-fy320', 'truck-cab-ev800'];
 const RACK_IDS = ['rack-n45-2x2', 'rack-n80-3x2', 'rack-f140-4x2', 'rack-f240-6x2', 'rack-fy320-8x2'];
 const CROWN_IDS = ['crown-solar', 'crown-crane', 'crown-spray', 'gate-straddle'];
 const LANDMARK_IDS = ['lm-warehouse', 'lm-port', 'lm-campground', 'lm-fireshed'];
 const ENV_PROP_IDS = ['env-asr-rack', 'env-depot-gantry', 'env-port-quay', 'env-camp-pad', 'env-fire-pad', 'env-zone-beacon'];
+const HOST_MODEL_IDS = [
+  'host-trawler', 'host-barge', 'host-tractor-sled', 'host-abattoir-bay',
+  'host-iso-liner', 'host-air-uld', 'host-helicopter', 'host-rail-flatwagon',
+  'host-dolly', 'host-ugv-tracked',
+];
+const BIOME_MODEL_IDS = ['env-biome-alpine', 'env-biome-outback', 'env-biome-archipelago'];
 
 const ENVIRONMENTS = {
   warehouse: {
@@ -499,7 +505,7 @@ function pushAllInstances(fullReplace = false) {
   if (!portal || !plan || !state.instReady) return;
 
   // 1. Stow dynamic sets first
-  for (const id of [...CAB_IDS, ...RACK_IDS, ...CROWN_IDS, ...LANDMARK_IDS, ...ENV_PROP_IDS, ...POD_ARCHETYPES]) {
+  for (const id of [...CAB_IDS, ...RACK_IDS, ...CROWN_IDS, ...LANDMARK_IDS, ...ENV_PROP_IDS, ...HOST_MODEL_IDS, ...BIOME_MODEL_IDS, ...POD_ARCHETYPES]) {
     stowAll(id);
   }
   for (const sku of state.loadedBespokeSkus) {
@@ -554,6 +560,24 @@ function pushAllInstances(fullReplace = false) {
   }
   if (env.showFire) {
     setSlotTransform('env-fire-pad', 0, 10.0, 0.0, -2.5, 0, 0, 0, 1, 1, 1);
+  }
+
+  // 4b. Active SPINE & SLICE intermodal host + biome .10d v2 models
+  const ssScene = window.__SPINE_SLICE_SCENE__ || {};
+  if (ssScene.hostModelId && HOST_MODEL_IDS.includes(ssScene.hostModelId)) {
+    const hm = ssScene.hostModelId;
+    if (hm === 'host-helicopter') {
+      const hoverY = 4.6 + Math.sin(state.animTime * 1.4) * 0.22;
+      setSlotTransform(hm, 0, t.x, hoverY, t.z, 0, t.yaw + 0.12, 0, 1, 1, 1);
+    } else if (hm === 'host-dolly' || hm === 'host-ugv-tracked') {
+      const near = localToWorld(t.x, t.z, t.yaw, (r.rackLengthM * 0.5) + 1.8, 1.8);
+      setSlotTransform(hm, 0, near.x, 0.0, near.z, 0, t.yaw, 0, 1, 1, 1);
+    } else {
+      setSlotTransform(hm, 0, 7.2, 0.0, -4.5, 0, 0, 0, 1, 1, 1);
+    }
+  }
+  if (ssScene.biomeModelId && BIOME_MODEL_IDS.includes(ssScene.biomeModelId)) {
+    setSlotTransform(ssScene.biomeModelId, 0, 0.0, 0.0, -14.5, 0, 0, 0, 1.8, 1.8, 1.8);
   }
 
   // 5. Active job target zone beacons (4 corners around zone)
@@ -1079,8 +1103,9 @@ function renderTelemetryOnly() {
 
 function renderTelemetry() {
   renderTelemetryOnly();
+  window.__SPINE_SLICE__?.syncFromSandbox?.(state.rack, state.bays, state.crown, state.skuMap);
   const topGate = document.getElementById('hud-gate-pill');
-  if (topGate) {
+  if (topGate && !window.__SPINE_SLICE__) {
     const t = computeTelemetry();
     topGate.textContent = t.allPass ? 'Gate 1–4: PASS' : 'Gate 1–4: CHECK';
     topGate.className = `hud-pill ${t.allPass ? 'ok' : 'err'}`;
@@ -1088,7 +1113,7 @@ function renderTelemetry() {
 }
 
 function selectRack(rackId) {
-  const next = state.catalog.racks.find((r) => r.id === rackId);
+  const next = state.catalog.racks.find((r) => r.id === rackId || r.vehicleId === rackId);
   if (!next) return;
   state.rack = next;
   // Prune bays beyond new rack size
@@ -1428,14 +1453,44 @@ async function main() {
     ]);
     state.catalog = catalog;
     state.manifest = manifest;
+    if (!catalog.racks.some((r) => r.id === 'VEH-EV800-NXT')) {
+      catalog.racks.push({
+        id: 'VEH-EV800-NXT',
+        vehicleId: 'VEH-EV800-NXT',
+        label: '800 V BEV / H2 Vocational (VEH-EV800-NXT)',
+        shortClass: '800 V EV / H2',
+        cabArchetype: 'truck-cab-ev800',
+        rackArchetype: 'rack-n80-3x2',
+        cols: 3,
+        rows: 2,
+        bays: 6,
+        bayLengthM: 1.07,
+        rackLengthM: 3.30,
+        rackWidthM: 2.16,
+        deckY: 0.96,
+        cabOffsetX: -2.65,
+        gvmKg: 12000,
+        tareKg: 6200,
+        netPayloadKg: 5800,
+        maxPowerW: 12000,
+        allowsHeavyCrown: true,
+        maxSpeedMs: 11.5,
+        accelMs2: 5.5,
+        turnRate: 1.15,
+      });
+    }
     for (const s of catalog.cartridges) state.skuMap.set(s.sku, s);
     state.rack = catalog.racks.find((r) => r.id === 'RACK-N80-S') || catalog.racks[0];
-    // Load starter showcase cassettes (matches Warehouse Rapid Re-Role)
+    // Load starter showcase cassettes (matches Warehouse Rapid Re-Role; fire pump in aft bay B3-R per Rule B)
     state.bays = {
       'B1-L': { sku: 'WRK-TLS-01', dropOffset: 0 },
       'B1-R': { sku: 'PWR-BAT-01', dropOffset: 0 },
       'B2-L': { sku: 'CLD-HRT-01', dropOffset: 0 },
-      'B2-R': { sku: 'FIR-PMP-01', dropOffset: 0 },
+      'B3-R': { sku: 'FIR-PMP-01', dropOffset: 0 },
+    };
+    window.__SANDBOX_API__ = {
+      selectRackById: (id) => selectRack(id),
+      pushInstances: () => pushAllInstances(true),
     };
     const qsSku = new URLSearchParams(window.location.search).get('sku');
     if (qsSku && state.skuMap.has(qsSku)) {

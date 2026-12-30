@@ -64,6 +64,21 @@ PROTOTYPE_ORDER = [
     ("lm-port", "landmarks/cairns-reef-fleet-terminal-wharf.10d", "landmark", [1, 1, 1, 1]),
     ("lm-campground", "landmarks/campground-talbingo-jounama.10d", "landmark", [1, 1, 1, 1]),
     ("lm-fireshed", "landmarks/cfs-rfs-rural-fire-shed.10d", "landmark", [1, 1, 1, 1]),
+    # SPINE & SLICE: 6th Vehicle (EV800), 10 Intermodal Host Models & 3 Biome Scenes (pure .10d v2, no SKL2 0x110)
+    ("truck-cab-ev800", "hosts/truck-cab-ev800.10d", "cab", [1, 1, 1, 1]),
+    ("host-trawler", "hosts/host-trawler.10d", "host", [1, 1, 1, 1]),
+    ("host-barge", "hosts/host-barge.10d", "host", [1, 1, 1, 1]),
+    ("host-tractor-sled", "hosts/host-tractor-sled.10d", "host", [1, 1, 1, 1]),
+    ("host-abattoir-bay", "hosts/host-abattoir-bay.10d", "host", [1, 1, 1, 1]),
+    ("host-iso-liner", "hosts/host-iso-liner.10d", "host", [1, 1, 1, 1]),
+    ("host-air-uld", "hosts/host-air-uld.10d", "host", [1, 1, 1, 1]),
+    ("host-helicopter", "hosts/host-helicopter.10d", "host", [1, 1, 1, 1]),
+    ("host-rail-flatwagon", "hosts/host-rail-flatwagon.10d", "host", [1, 1, 1, 1]),
+    ("host-dolly", "hosts/host-dolly.10d", "host", [1, 1, 1, 1]),
+    ("host-ugv-tracked", "hosts/host-ugv-tracked.10d", "host", [1, 1, 1, 1]),
+    ("env-biome-alpine", "hosts/env-biome-alpine.10d", "biome", [1, 1, 1, 1]),
+    ("env-biome-outback", "hosts/env-biome-outback.10d", "biome", [1, 1, 1, 1]),
+    ("env-biome-archipelago", "hosts/env-biome-archipelago.10d", "biome", [1, 1, 1, 1]),
 ]
 
 

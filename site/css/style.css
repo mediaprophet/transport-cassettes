@@ -142,14 +142,14 @@ code, pre, .mono { font-family: var(--font-mono); }
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.08rem;
 }
 .site-nav a {
   color: #d6e2eb;
   text-decoration: none;
-  font-size: 0.77rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  padding: 0.34rem 0.48rem;
+  padding: 0.28rem 0.36rem;
   border-radius: var(--radius-sm);
   white-space: nowrap;
   transition: background 0.15s, color 0.15s;

@@ -101,14 +101,15 @@ WORKBOOK_CATALOG = [
 
 NAV_ITEMS = [
     ("index.html", "Overview"),
-    ("play.html", "3D Sandbox"),
-    ("catalogue.html", "Catalogue & Print"),
-    ("brief.html", "2-Min Brief"),
-    ("media.html", "Slides & Videos"),
-    ("architecture.html", "How It Works"),
+    ("play.html", "Sandbox"),
+    ("workbench.html", "Workbench"),
+    ("catalogue.html", "Catalogue"),
+    ("brief.html", "Brief"),
+    ("media.html", "Media"),
+    ("architecture.html", "Specs"),
     ("economics.html", "Economics"),
     ("documents.html", "Docs"),
-    ("qualia-lab.html", "QualiaDB Lab"),
+    ("qualia-lab.html", "Lab"),
 ]
 
 PRESENTATION_PDF = "Universal_Modular_Truck_Architecture.pdf"
@@ -1705,20 +1706,126 @@ def build_catalogue_page() -> str:
     )
 
 
+def build_workbench_page() -> str:
+    body = """
+<section class="wb-shell" aria-label="PLINTH-STD-1X1 Custom Cartridge Workbench">
+  <div class="wb-header">
+    <div>
+      <p class="eyebrow" style="color:#7dd3fc;">SPINE &amp; SLICE · Rust/WASM 4-Gate Certification</p>
+      <h1>PLINTH-STD-1X1 Custom Cartridge Workbench</h1>
+      <p style="margin:0;color:#9fb4c8;font-size:0.9rem;">Assemble modular hardware atop the 1,000 × 920 mm plinth, verify JIG-PLN-1X1 alignment, 500 V DC megohmmeter isolation (&gt;5 MΩ), pneumatic decay (&lt;=15 Pa/min), and .q42 SHACL seal — then mint straight to OPFS and export 1:24 .3mf.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="wb-btn" href="play.html">← Back to Sandbox</a>
+      <a class="wb-btn" href="catalogue.html">218-SKU Catalogue</a>
+    </div>
+  </div>
+
+  <div class="wb-grid">
+    <div class="wb-card">
+      <h2>1. Cartridge Envelope &amp; Hardware</h2>
+      <div class="wb-field"><label for="wb-sku">Unique SKU</label><input type="text" id="wb-sku" value="CUS-RES-01"></div>
+      <div class="wb-field"><label for="wb-title">Title</label><input type="text" id="wb-title" value="Community Resilience Micro-Utility Pod"></div>
+      <div class="wb-field"><label for="wb-family">Family</label><input type="text" id="wb-family" value="Energy &amp; Comms"></div>
+      <div class="wb-field"><label for="wb-height-u">Height (Rack U, 4–28)</label><input type="number" id="wb-height-u" value="14" min="4" max="28"></div>
+      <div class="wb-field">
+        <label for="wb-material">Enclosure Material</label>
+        <select id="wb-material">
+          <option value="marine-5083">5083 Marine Alloy (118 kg tare)</option>
+          <option value="composite-cfrp">CFRP Composite (86 kg tare)</option>
+          <option value="steel-ht540">HT540 High-Tensile Steel (165 kg tare)</option>
+        </select>
+      </div>
+      <div class="wb-field"><label for="wb-mohm">500 V DC Megohmmeter (MΩ, &gt;5.0)</label><input type="number" id="wb-mohm" value="42" step="0.5" min="0"></div>
+      <div class="wb-field"><label for="wb-decay">Pneumatic Decay (Pa/min, &lt;=15.0)</label><input type="number" id="wb-decay" value="6.5" step="0.5" min="0"></div>
+      <label class="wb-check"><input type="checkbox" id="wb-ip68" checked> BLK-PRI-IP68 Utility Bulkhead seated</label>
+      <label class="wb-check"><input type="checkbox" id="wb-sac" checked> INT-SAC-ELC Sacrificial Shear Plate intact</label>
+      <label class="wb-check"><input type="checkbox" id="wb-led" checked> IP67 Tri-State Status LED installed</label>
+      <hr style="border:0;border-top:1px solid #243952;margin:10px 0;">
+      <h2>2. Add Internal Sub-Assemblies</h2>
+      <div style="display:flex;gap:6px;">
+        <select id="wb-part-preset" style="flex:1;background:#0b1420;color:#fff;border:1px solid #2b4464;border-radius:6px;padding:5px;font-size:0.78rem;"></select>
+        <button type="button" class="wb-btn" id="wb-add-part">Add</button>
+      </div>
+      <div id="wb-parts-list" class="wb-parts-list"></div>
+    </div>
+
+    <div class="wb-card">
+      <h2>Live Plinth Preview &amp; JIG-PLN-1X1 Footprint</h2>
+      <div class="wb-canvas-wrap">
+        <canvas id="wb-canvas" width="640" height="360"></canvas>
+      </div>
+      <div id="wb-portal-status" style="font-size:0.74rem;color:#93c5fd;margin-top:6px;">Initialising preview…</div>
+      <div class="wb-blueprint" id="wb-blueprint-svg"></div>
+    </div>
+
+    <div class="wb-card">
+      <h2>3. Four-Gate Technical Certification</h2>
+      <div id="wb-gates"></div>
+      <div class="wb-corners" id="wb-corners"></div>
+      <div id="wb-nquin" style="font-family:monospace;font-size:0.72rem;color:#93c5fd;word-break:break-all;"></div>
+      <div class="wb-actions">
+        <button type="button" class="wb-btn" id="wb-run-cert">Re-Run 4-Gate Check</button>
+        <button type="button" class="wb-btn primary" id="wb-mint-btn">Mint to OPFS</button>
+        <button type="button" class="wb-btn" id="wb-export-3mf">Export .3mf</button>
+      </div>
+      <div id="wb-status" class="wb-status"></div>
+      <hr style="border:0;border-top:1px solid #243952;margin:12px 0;">
+      <h2>Minted Custom SKUs (Local OPFS)</h2>
+      <div id="wb-saved-list" class="wb-saved-list"></div>
+    </div>
+  </div>
+</section>
+"""
+    return render_shell(
+        "PLINTH-STD-1X1 Custom Cartridge Workbench",
+        "workbench.html",
+        body,
+        extra_styles=["css/workbench.css"],
+        extra_scripts=["js/workbench.js"],
+        description="Build, balance, test, and certify custom 1,000 × 920 mm modular cartridges through Gates 1–4 with live Rust/WASM checks, OPFS minting, and 1:24 .3mf export.",
+    )
+
+
 def build_play_page() -> str:
     body = """
+<div class="ss-toolbar" aria-label="SPINE & SLICE Simulation Controls">
+  <button type="button" class="hud-btn" id="ss-mode-toggle">Mode: Digital Twin</button>
+  <button type="button" class="hud-btn" id="ss-assist-toggle" data-assist="assisted">Assisted</button>
+  <select id="ss-biome-select" aria-label="Biome">
+    <option value="coastal">Biome: Coastal &amp; Port</option>
+    <option value="metro">Biome: Metro Infrastructure</option>
+    <option value="alpine">Biome: Alpine High Country</option>
+    <option value="outback">Biome: Outback 47 °C</option>
+    <option value="archipelago">Biome: Archipelago Disaster</option>
+  </select>
+  <select id="ss-weather-select" aria-label="Weather">
+    <option value="clear">Clear</option>
+    <option value="rain">Rain</option>
+    <option value="ice">Alpine Ice</option>
+    <option value="duststorm">Bull-Dust</option>
+    <option value="cyclone">Cyclone</option>
+  </select>
+  <select id="ss-host-select" aria-label="Intermodal Host"></select>
+  <button type="button" class="hud-btn is-muted" id="ss-audio-toggle">Audio: Off</button>
+  <button type="button" class="hud-btn" id="ss-cvd-toggle">CVD Safe</button>
+  <button type="button" class="hud-btn" id="ss-text-scale">Text+</button>
+  <button type="button" class="hud-btn" id="ss-open-inspect">.q42 Inspect &amp; Manuals</button>
+  <a class="hud-btn" href="workbench.html" style="text-decoration:none;">Workbench</a>
+</div>
 <div class="game-shell" aria-label="Interactive 3D Transport Cassettes Sandbox">
-  <!-- LEFT PANEL: Fleet, 187-SKU Warehouse & Jobs -->
-  <aside class="game-panel" aria-label="Trucks, Cassettes and Jobs">
+  <!-- LEFT PANEL: Fleet, 218+ SKUs, 12 Missions, Ops & Co-Op -->
+  <aside class="game-panel" aria-label="Trucks, Cassettes, Missions and Ops">
     <div class="game-tabs" role="tablist">
-      <button type="button" class="game-tab is-active" data-left-tab="fleet" role="tab">Truck &amp; Crown</button>
-      <button type="button" class="game-tab" data-left-tab="warehouse" role="tab">218 SKUs</button>
-      <button type="button" class="game-tab" data-left-tab="jobs" role="tab">Jobs (6)</button>
+      <button type="button" class="game-tab is-active" data-left-tab="fleet" role="tab">Fleet</button>
+      <button type="button" class="game-tab" data-left-tab="warehouse" role="tab">218+ SKUs</button>
+      <button type="button" class="game-tab" data-left-tab="jobs" role="tab">Missions (12)</button>
+      <button type="button" class="game-tab" data-left-tab="ops" role="tab">Ops &amp; Co-Op</button>
     </div>
 
     <div class="game-panel-body" data-left-pane="fleet" style="display:flex;">
       <div>
-        <strong style="font-size:0.74rem;color:#f6c978;text-transform:uppercase;">Select Cab &amp; Rack Class</strong>
+        <strong style="font-size:0.74rem;color:#f6c978;text-transform:uppercase;">Select Cab &amp; Rack Class (6)</strong>
         <div id="truck-list" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.35rem;"></div>
       </div>
       <div>
@@ -1745,11 +1852,55 @@ def build_play_page() -> str:
       </label>
       <div id="sku-count-label" style="font-size:0.68rem;color:#8aa3ba;"></div>
       <div id="sku-list" class="sku-list"></div>
+      <div style="margin-top:0.4rem;">
+        <strong style="font-size:0.7rem;color:#86efac;">Custom Workbench SKUs (OPFS)</strong>
+        <div id="ss-custom-skus"></div>
+      </div>
     </div>
 
     <div class="game-panel-body" data-left-pane="jobs" style="display:none;">
-      <p style="margin:0;font-size:0.72rem;color:#9fb4c8;">Pick a contract to test how one modular fleet transitions between warehouse, port, campground, fireground, and outback relief missions.</p>
+      <strong style="font-size:0.72rem;color:#f6c978;text-transform:uppercase;">12 Multi-Modal Chains &amp; Contracts</strong>
+      <div id="ss-missions-12" style="display:flex;flex-direction:column;gap:0.38rem;"></div>
+      <strong style="font-size:0.7rem;color:#9fb4c8;margin-top:0.4rem;">Interactive 3D Site Missions</strong>
       <div id="job-list" style="display:flex;flex-direction:column;gap:0.38rem;"></div>
+    </div>
+
+    <div class="game-panel-body" data-left-pane="ops" style="display:none;">
+      <div>
+        <strong style="font-size:0.72rem;color:#f6c978;text-transform:uppercase;">Driving &amp; Terrain Helpers</strong>
+        <label class="game-toggle" style="margin-top:0.3rem;"><span>Diff Lock</span><input type="checkbox" id="ss-diff-lock"></label>
+        <div style="font-size:0.7rem;margin-top:0.3rem;">Tyre Pressure: <strong id="ss-tyre-val">320 kPa</strong></div>
+        <input type="range" id="ss-tyre-kpa" min="120" max="420" value="320" style="width:100%;">
+      </div>
+      <div>
+        <strong style="font-size:0.72rem;color:#f6c978;text-transform:uppercase;">Field Servicing &amp; Recovery</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.3rem;">
+          <button type="button" class="hud-btn" data-service-action="simulate_bogged">Test Bogged 18°</button>
+          <button type="button" class="hud-btn" data-service-action="relief_cam_bolt">19mm Cam Bolt</button>
+          <button type="button" class="hud-btn" data-service-action="winch_extract">25 kN Winch</button>
+          <button type="button" class="hud-btn" data-service-action="simulate_shear_fault">Test Shear Fault</button>
+          <button type="button" class="hud-btn" data-service-action="swap_sac_plate">17mm SAC Swap</button>
+          <button type="button" class="hud-btn" data-service-action="replace_seal">RPR-SEL-SIL</button>
+          <button type="button" class="hud-btn" data-service-action="replace_anode">Zinc Anode</button>
+          <button type="button" class="hud-btn" data-service-action="purge_dust">Purge Dust</button>
+          <button type="button" class="hud-btn" data-service-action="cip_wash">80 °C CIP</button>
+          <button type="button" class="hud-btn" data-service-action="earth_static_wand">Static Wand</button>
+          <button type="button" class="hud-btn" data-service-action="toggle_rf_inhibit">RF-Inhibit</button>
+          <button type="button" class="hud-btn" data-service-action="refuel_recharge">Refuel/Charge</button>
+        </div>
+      </div>
+      <div>
+        <strong style="font-size:0.72rem;color:#f6c978;text-transform:uppercase;">Depot Upgrades</strong>
+        <div id="ss-ops-upgrades" style="display:flex;flex-direction:column;gap:0.25rem;margin-top:0.3rem;"></div>
+      </div>
+      <div>
+        <strong style="font-size:0.72rem;color:#f6c978;text-transform:uppercase;">V2V Convoy Mesh (2–4 Players)</strong>
+        <div id="ss-v2v-peers" style="font-size:0.68rem;color:#93c5fd;margin:0.25rem 0;"></div>
+        <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
+          <button type="button" class="hud-btn" id="ss-v2v-share">Offer 2.5 kW 48V</button>
+          <button type="button" class="hud-btn" id="ss-save-campaign">Save OPFS</button>
+        </div>
+      </div>
     </div>
   </aside>
 
@@ -1763,7 +1914,7 @@ def build_play_page() -> str:
       <div class="hud-group">
         <span class="hud-pill ok" id="hud-backend-pill">Renderer: Booting…</span>
         <span class="hud-pill" title="Zero GLB files — pure QualiaDB .10d v2, .hmc, and .q42 containers">Pure .10d v2 · 0 GLB</span>
-        <span class="hud-pill ok" id="hud-gate-pill">Gate 1–4: PASS</span>
+        <span class="hud-pill ok" id="hud-gate-pill">Rules A–AJ: Checking…</span>
       </div>
       <div class="hud-group">
         <button type="button" class="hud-btn is-active" data-env-btn="warehouse">Warehouse</button>
@@ -1774,13 +1925,17 @@ def build_play_page() -> str:
       </div>
     </div>
 
+    <div id="ss-ortho-overlay"></div>
+
     <div class="hud-bottom-bar">
-      <div class="hud-toast" id="hud-toast">Loading QualiaPortal WASM runtime…</div>
+      <div class="hud-toast" id="hud-toast">Loading QualiaPortal + SPINE &amp; SLICE Rust/WASM engines…</div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.35rem;pointer-events:auto;">
         <div class="hud-group">
-          <button type="button" class="hud-btn is-active" data-cam-mode="orbit">Orbit</button>
-          <button type="button" class="hud-btn" data-cam-mode="chase">Chase</button>
-          <button type="button" class="hud-btn" data-cam-mode="crane">Crane</button>
+          <button type="button" class="hud-btn is-active" data-cam-mode="orbit">Trail 3P</button>
+          <button type="button" class="hud-btn" data-cam-mode="chase">Cab 1P</button>
+          <button type="button" class="hud-btn" data-cam-mode="crane">Walkaround</button>
+          <button type="button" class="hud-btn" data-cam-mode="ortho">Ortho Spine</button>
+          <button type="button" class="hud-btn" data-cam-mode="uav">UAV Map</button>
         </div>
         <div class="drive-pad" aria-label="On-screen driving controls">
           <span></span>
@@ -1794,28 +1949,42 @@ def build_play_page() -> str:
     </div>
 
     <div class="game-loading" id="game-loading">
-      <strong style="font-size:1.05rem;color:#f6c978;">Booting QualiaPortal 3D Sandbox</strong>
-      <p id="game-loading-msg" style="margin:0;color:#b7c8d6;font-size:0.84rem;">Initialising WebGPU / WebGL2 WASM engine…</p>
+      <strong style="font-size:1.05rem;color:#f6c978;">Booting SPINE &amp; SLICE 3D Simulator</strong>
+      <p id="game-loading-msg" style="margin:0;color:#b7c8d6;font-size:0.84rem;">Initialising QualiaPortal WebGPU / WebGL2 + Rust/WASM physics…</p>
     </div>
   </section>
 
-  <!-- RIGHT PANEL: Live IOT-RCK-CORD Telemetry & .q42 SHACL Gate 1–4 -->
-  <aside class="game-panel" aria-label="Live Telemetry and Gate 1-4 Compliance">
+  <!-- RIGHT PANEL: Live SpineSliceSim Physics, Rules A–AJ Sentinel & A* Cycler -->
+  <aside class="game-panel" aria-label="Live Telemetry and Rules A-AJ Compliance">
     <div class="game-panel-head">
-      <h2>IOT-RCK-CORD Telemetry</h2>
-      <span style="font-size:0.65rem;color:#8aa3ba;">Live .q42</span>
+      <h2>SPINE &amp; SLICE Telemetry</h2>
+      <span style="font-size:0.65rem;color:#8aa3ba;">Rust/WASM</span>
     </div>
-    <div class="game-panel-body" id="telemetry-body"></div>
+    <div class="game-panel-body">
+      <div id="ss-sim-metrics"></div>
+      <div style="border-top:1px solid #243b53;padding-top:0.45rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
+          <strong style="font-size:0.7rem;color:#f6c978;">Rules A–AJ Sentinel (36)</strong>
+          <span id="ss-rules-summary" style="font-size:0.64rem;color:#8aa3ba;"></span>
+        </div>
+        <div id="ss-rules-list" class="ss-rules-list"></div>
+        <div style="display:flex;gap:0.3rem;margin-top:0.35rem;flex-wrap:wrap;">
+          <button type="button" class="hud-btn" id="ss-run-cycler">Run A* Cycler</button>
+          <span id="ss-cycler-out" style="font-size:0.64rem;color:#93c5fd;"></span>
+        </div>
+      </div>
+      <div id="telemetry-body" style="border-top:1px solid #243b53;padding-top:0.45rem;"></div>
+    </div>
   </aside>
 </div>
 """
     return render_shell(
-        "3D Modular Truck & Cassette Sandbox",
+        "SPINE & SLICE — Modular Civics & Fleet Logistics 3D Simulator",
         "play.html",
         body,
         extra_styles=["css/game.css"],
-        extra_scripts=["js/game-sandbox.js"],
-        description="Interactive pure-QualiaDB (.10d v2 / .q42) WebGPU & WebGL2 3D sandbox showcasing all 5 truck rack classes, 187 cartridge SKUs, smart warehouse, port, campground, and emergency missions.",
+        extra_scripts=["js/game-sandbox.js", "js/spine-slice-bridge.js"],
+        description="Interactive pure-QualiaDB (.10d v2 / .q42) WebGPU & WebGL2 multi-physics simulation game: 6 vehicle classes, 11 intermodal hosts, 5 biomes, 36 formal SHACL Rules A–AJ, A* cycler, 12 multi-modal missions, and PLINTH-STD-1X1 workbench.",
     )
 
 
@@ -2032,6 +2201,7 @@ def build() -> None:
     # 4. Generate all HTML pages
     (OUT / "index.html").write_text(build_index_page(), encoding="utf-8")
     (OUT / "play.html").write_text(build_play_page(), encoding="utf-8")
+    (OUT / "workbench.html").write_text(build_workbench_page(), encoding="utf-8")
     (OUT / "catalogue.html").write_text(build_catalogue_page(), encoding="utf-8")
     (OUT / "brief.html").write_text(build_brief_page(), encoding="utf-8")
     (OUT / "architecture.html").write_text(build_architecture_page(), encoding="utf-8")

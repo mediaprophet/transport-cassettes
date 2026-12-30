@@ -1,0 +1,34 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_spineslicesim_free: (a: number, b: number) => void;
+export const spineslicesim_buy_upgrade: (a: number, b: number, c: number, d: number) => number;
+export const spineslicesim_certify_workbench_json: (a: number, b: number, c: number, d: number) => void;
+export const spineslicesim_export_nquin_ledger_bytes: (a: number, b: number) => void;
+export const spineslicesim_get_black_box_json: (a: number, b: number) => void;
+export const spineslicesim_get_economy_json: (a: number, b: number) => void;
+export const spineslicesim_get_hosts_json: (a: number, b: number) => void;
+export const spineslicesim_get_inspection_profile_json: (a: number, b: number, c: number, d: number) => void;
+export const spineslicesim_get_rules_json: (a: number, b: number) => void;
+export const spineslicesim_get_telemetry_json: (a: number, b: number) => void;
+export const spineslicesim_get_vehicles_json: (a: number, b: number) => void;
+export const spineslicesim_new: () => number;
+export const spineslicesim_perform_service_action: (a: number, b: number, c: number, d: number) => void;
+export const spineslicesim_run_cycler_json: (a: number, b: number) => void;
+export const spineslicesim_set_assist_mode: (a: number, b: number, c: number) => void;
+export const spineslicesim_set_biome: (a: number, b: number, c: number) => void;
+export const spineslicesim_set_crown_json: (a: number, b: number, c: number) => void;
+export const spineslicesim_set_driving_helpers: (a: number, b: number, c: number) => void;
+export const spineslicesim_set_host: (a: number, b: number, c: number) => void;
+export const spineslicesim_set_pose: (a: number, b: number, c: number, d: number, e: number) => void;
+export const spineslicesim_set_slots_json: (a: number, b: number, c: number) => void;
+export const spineslicesim_set_vehicle: (a: number, b: number, c: number) => void;
+export const spineslicesim_set_weather: (a: number, b: number, c: number) => void;
+export const spineslicesim_settle_mission_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => void;
+export const spineslicesim_step: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __wbindgen_export: (a: number, b: number) => number;
+export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_export3: (a: number, b: number, c: number) => void;
+export const __wbindgen_add_to_stack_pointer: (a: number) => number;
+export const __wbindgen_start: () => void;
