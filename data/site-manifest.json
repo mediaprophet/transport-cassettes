@@ -16,12 +16,12 @@
       "sha256": "b792bea89fe267a3dd7da6629be84014e3c230a0aec697f6d027b5fc1a2a0520"
     },
     "data/game-catalog.json": {
-      "bytes": 957077,
-      "sha256": "991efd917a8c974cdecc375e5a103b57bc17e6ab40202b7844b2e3b2688a94e9"
+      "bytes": 957714,
+      "sha256": "6af67d77b613f9af1ef08ea95d9603abd7eb222e96e8d5f52c133876fe1efa7b"
     },
     "data/print-manifest.json": {
-      "bytes": 131007,
-      "sha256": "aae6018f91f5685e3062b0f1f635ed13fe2767f0a84bf5e8859a9a2e89a26e67"
+      "bytes": 146634,
+      "sha256": "c4a10bfc3eb0fddfd987ff5c18e015e34bab2275c2323c06d2e20c01ffc52098"
     },
     "data/verification-ledger.json": {
       "bytes": 22286,
@@ -32,8 +32,8 @@
       "sha256": "991efd917a8c974cdecc375e5a103b57bc17e6ab40202b7844b2e3b2688a94e9"
     },
     "assets/game/asset-manifest.json": {
-      "bytes": 22170,
-      "sha256": "8c4302b6b804e804bc9f349440f047d726830d0608aafb40b3d747bbfb1315bb"
+      "bytes": 22370,
+      "sha256": "73bf41e4b114278a39d4d66b8927a0e21c3364633e59afcbdcbf71c45722b0f1"
     },
     "ontology/transport-cassettes.n3": {
       "bytes": 18059,

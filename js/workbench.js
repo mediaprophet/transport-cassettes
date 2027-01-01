@@ -91,8 +91,9 @@ function renderBlueprintSvg(cert) {
     <rect x="${sx(415)}" y="${sz(375)}" width="${sx(585) - sx(415)}" height="${sz(545) - sz(375)}" fill="rgba(34,197,94,0.12)" stroke="#22c55e" stroke-dasharray="4,3"/>
     <text x="200" y="20" text-anchor="middle" fill="#93c5fd" font-size="11" font-family="monospace">PLINTH-STD-1X1 Plan View (1,000 × 920 mm) — JIG-PLN-1X1</text>
     ${partRects}
-    <circle cx="${sx(cx)}" cy="${sz(cz)}" r="7" fill="${cert?.certified ? '#22c55e' : '#f59e0b'}" stroke="#ffffff" stroke-width="1.5"/>
-    <text x="${sx(cx) + 28}" y="${sz(cz) + 3}" fill="#fde68a" font-size="9" font-family="monospace">CG (${(cert?.cg_offset_x_mm || 0).toFixed(0)}, ${(cert?.cg_offset_z_mm || 0).toFixed(0)})</text>
+    <circle cx="${sx(cx)}" cy="${sz(cz)}" r="5" fill="${cert?.certified ? '#22c55e' : '#f59e0b'}" stroke="#ffffff" stroke-width="1.4"/>
+    <rect x="242" y="34" width="114" height="18" rx="4" fill="rgba(8,16,26,0.9)" stroke="#334155" stroke-width="1"/>
+    <text x="351" y="46" text-anchor="end" fill="#fde68a" font-size="9" font-family="monospace">CG (${(cert?.cg_offset_x_mm || 0).toFixed(0)}, ${(cert?.cg_offset_z_mm || 0).toFixed(0)}) mm</text>
     <text x="200" y="278" text-anchor="middle" fill="#64748b" font-size="9" font-family="monospace">Green box = ±85 mm Gate-1 CG tolerance • BLK-PRI-IP68 Bulkhead @ rear edge</text>
   </svg>`;
 }
@@ -168,32 +169,48 @@ async function tryMountPortalPreview() {
   const canvas = $('wb-canvas');
   const statusEl = $('wb-portal-status');
   try {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(320, Math.round((rect.width || 560) * dpr));
+    canvas.height = Math.max(240, Math.round((rect.height || 360) * dpr));
     const portalMod = await import('../pkg/portal/qualia.js');
     if (typeof portalMod.default === 'function') await portalMod.default();
-    if (typeof portalMod.portal_init_webgl2 === 'function') {
-      portalMod.portal_init_webgl2(canvas);
+    let ok = false;
+    if (typeof portalMod.portal_init_with_backend === 'function') {
+      ok = await portalMod.portal_init_with_backend(canvas, true);
+    }
+    if (!ok && typeof portalMod.portal_init_webgl2 === 'function') {
+      ok = Boolean(portalMod.portal_init_webgl2(canvas));
     }
     const Portal = portalMod.QualiaPortal;
     if (!Portal) throw new Error('QualiaPortal export missing');
     const portal = new Portal(canvas);
     if (typeof portal.set_preserve_authored_frame === 'function') portal.set_preserve_authored_frame(true);
+    if (typeof portal.apply_anvil_runtime_tier === 'function') portal.apply_anvil_runtime_tier(2);
+    if (typeof portal.set_max_texture_dimension === 'function') portal.set_max_texture_dimension(2048);
+    if (typeof portal.set_screen_space_ao_sample_count === 'function') portal.set_screen_space_ao_sample_count(16);
+    if (typeof portal.set_shadows_enabled === 'function') portal.set_shadows_enabled(true);
+    if (typeof portal.set_sky_preset === 'function') portal.set_sky_preset(1);
+    if (typeof portal.set_lighting === 'function') portal.set_lighting(0.45, 0.85, 0.40, 1.45, 0.48);
+    if (typeof portal.set_camera_near_plane === 'function') portal.set_camera_near_plane(0.08);
     const resp = await fetch('assets/game/pod-workshop.10d');
     if (!resp.ok) throw new Error('pod-workshop.10d HTTP ' + resp.status);
     const buf = new Uint8Array(await resp.arrayBuffer());
-    portal.load_assets_colored([{ bytes: buf, rgba: [1, 1, 1, 1] }]);
-    let yaw = 0.7;
-    const tick = () => {
-      yaw += 0.005;
+    portal.load_assets_colored([{ bytes: buf, r: 0.72, g: 0.76, b: 0.80, a: 1.0, id: 'plinth-preview' }]);
+    const tick = (ts) => {
+      const yaw = (ts || 0) * 0.00045 + 0.7;
       if (typeof portal.set_camera_target === 'function') {
-        portal.set_camera_target(yaw, 0.42, 3.4, 0, 0.55, 0);
+        portal.set_camera_target(yaw, 0.42, 2.8, 0, 0.50, 0);
       }
       if (typeof portal.tick === 'function') portal.tick(canvas, 16.6);
       requestAnimationFrame(tick);
     };
-    tick();
-    statusEl.textContent = 'QualiaPortal live 1:1 PLINTH-STD-1X1 preview (pure .10d v2, WebGL2)';
+    requestAnimationFrame(tick);
+    const be = (typeof portalMod.portal_gpu_backend === 'function' && portalMod.portal_gpu_backend()) || 'webgl2';
+    statusEl.textContent = `QualiaPortal live 1:1 PLINTH-STD-1X1 preview (pure .10d v2, ${be.toUpperCase()})`;
   } catch (err) {
-    statusEl.textContent = 'JIG-PLN-1X1 interactive CAD plan active below (' + err.message + ')';
+    const msg = (err && typeof err === 'object' && 'message' in err && err.message) ? err.message : String(err || 'preview unavailable');
+    statusEl.textContent = `JIG-PLN-1X1 interactive CAD plan active below (${msg})`;
   }
 }
 
