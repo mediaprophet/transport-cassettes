@@ -59,13 +59,13 @@ const ENVIRONMENTS = {
     id: 'warehouse',
     label: 'Smart Warehouse',
     sky: 1,
-    sun: [0.45, 0.82, 0.35, 1.35, 0.42],
+    sun: [0.52, 0.78, 0.34, 1.55, 0.36],
     water: null,
     spawn: { x: -4.0, z: 0.0, yaw: 0.0 },
     landmark: 'lm-warehouse',
-    landmarkPos: [0.0, 0.0, -14.5],
+    landmarkPos: [0.0, 0.0, -21.2],
     landmarkYaw: 0.0,
-    landmarkScale: 0.9,
+    landmarkScale: 1.0,
     bounds: 19.0,
     showAsr: true,
     showQuay: false,
@@ -80,9 +80,9 @@ const ENVIRONMENTS = {
     water: { y: -0.65, x0: -28, x1: 28, z0: -32, z1: -14.0, r: 0.08, g: 0.30, b: 0.44, a: 0.88 },
     spawn: { x: -6.0, z: -2.0, yaw: 0.0 },
     landmark: 'lm-port',
-    landmarkPos: [-8.0, 0.0, -10.5],
+    landmarkPos: [-8.0, 0.0, -9.2],
     landmarkYaw: 0.0,
-    landmarkScale: 0.85,
+    landmarkScale: 0.95,
     bounds: 18.0,
     showAsr: false,
     showQuay: true,
@@ -221,13 +221,13 @@ function setToast(msg) {
 
 // ---------------- Data & WASM boot ----------------
 async function fetchJson(rel) {
-  const resp = await fetch(new URL(rel, import.meta.url).href);
+  const resp = await fetch(new URL(rel, import.meta.url).href, { cache: 'no-cache' });
   if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ${rel}`);
   return resp.json();
 }
 
 async function fetchBytes(rel) {
-  const resp = await fetch(new URL(rel, import.meta.url).href);
+  const resp = await fetch(new URL(rel, import.meta.url).href, { cache: 'no-cache' });
   if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ${rel}`);
   return new Uint8Array(await resp.arrayBuffer());
 }
@@ -297,6 +297,12 @@ async function bootPortal(preferWebGL2) {
 
   const portal = new QualiaPortal(canvas);
   portal.set_preserve_authored_frame(true);
+  if (typeof portal.apply_anvil_runtime_tier === 'function') portal.apply_anvil_runtime_tier(preferWebGL2 ? 2 : 4);
+  if (typeof portal.set_max_texture_dimension === 'function') portal.set_max_texture_dimension(2048);
+  if (typeof portal.set_screen_space_ao_enabled === 'function') portal.set_screen_space_ao_enabled(true);
+  if (typeof portal.set_screen_space_ao === 'function') portal.set_screen_space_ao(0.35, 0.85, 0.02);
+  if (typeof portal.set_screen_space_ao_sample_count === 'function') portal.set_screen_space_ao_sample_count(16);
+  if (typeof portal.set_reverse_z_infinite === 'function') portal.set_reverse_z_infinite(true);
   portal.set_shadows_enabled(true);
   portal.set_camera_near_plane(0.25);
   state.portal = portal;
@@ -323,7 +329,7 @@ async function uploadAllPrototypes(portal) {
   const protos = state.manifest.prototypes;
   const baseLoaded = await Promise.all(protos.map(async (p) => ({
     proto: p,
-    bytes: await fetchBytes(`../${p.path}`),
+    bytes: await fetchBytes(`../${p.path}?v=${(p.sha256 || '').slice(0, 10)}`),
   })));
   state.baseAssetEntries = baseLoaded.map(({ proto, bytes }) => ({
     id: proto.id,
@@ -576,8 +582,8 @@ function pushAllInstances(fullReplace = false) {
       setSlotTransform(hm, 0, 7.2, 0.0, -4.5, 0, 0, 0, 1, 1, 1);
     }
   }
-  if (ssScene.biomeModelId && BIOME_MODEL_IDS.includes(ssScene.biomeModelId)) {
-    setSlotTransform(ssScene.biomeModelId, 0, 0.0, 0.0, -14.5, 0, 0, 0, 1.8, 1.8, 1.8);
+  if (ssScene.biomeModelId && BIOME_MODEL_IDS.includes(ssScene.biomeModelId) && state.envId !== 'warehouse') {
+    setSlotTransform(ssScene.biomeModelId, 0, 0.0, -0.05, -38.0, 0, 0, 0, 1.8, 1.8, 1.8);
   }
 
   // 5. Active job target zone beacons (4 corners around zone)
@@ -1471,8 +1477,12 @@ async function main() {
         cabOffsetX: -2.65,
         gvmKg: 12000,
         tareKg: 6200,
+        baseWetCabKg: 5450,
+        rackTareKg: 750,
         netPayloadKg: 5800,
+        maxCouplerTier: 3,
         maxPowerW: 12000,
+        busSupplyW: 12000,
         allowsHeavyCrown: true,
         maxSpeedMs: 11.5,
         accelMs2: 5.5,
@@ -1506,7 +1516,8 @@ async function main() {
     renderJobsList();
     renderTelemetry();
 
-    await bootPortal(false);
+    const wantWebGL2 = (new URLSearchParams(window.location.search).get('backend') || '').toLowerCase() === 'webgl2';
+    await bootPortal(wantWebGL2);
     state.rafId = requestAnimationFrame(stepFrame);
   } catch (err) {
     console.error('Game sandbox boot error:', err);

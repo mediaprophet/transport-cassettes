@@ -4,9 +4,9 @@
   "glbCount": 0,
   "maxTextureDimension": 2048,
   "prototypeCount": 51,
-  "totalTriangles": 39488,
-  "totalIndices": 118464,
-  "totalBytes": 1869568,
+  "totalTriangles": 236676,
+  "totalIndices": 710028,
+  "totalBytes": 7719552,
   "prototypes": [
     {
       "id": "truck-cab-n45",
@@ -18,13 +18,13 @@
         1,
         1
       ],
-      "bytes": 82176,
-      "sha256": "86c2139da58200aa95213241bbc380308818f832faf1ffce82a161e180d1ada8",
-      "vertices": 2036,
-      "triangles": 1152,
-      "materials": 46,
+      "bytes": 407936,
+      "sha256": "2b93fc3ab75b47f49df3dd3e48ebb54e3c1d09f58e593d4e205a70e86c814a5e",
+      "vertices": 13112,
+      "triangles": 16376,
+      "materials": 173,
       "firstIndex": 0,
-      "indexCount": 3456
+      "indexCount": 49128
     },
     {
       "id": "truck-cab-n80",
@@ -36,13 +36,13 @@
         1,
         1
       ],
-      "bytes": 81408,
-      "sha256": "41415ce454446fbe19fda2584bd1a521724fa783879cfa9d114924dfb8daa75f",
-      "vertices": 2154,
-      "triangles": 1224,
-      "materials": 49,
-      "firstIndex": 3456,
-      "indexCount": 3672
+      "bytes": 441600,
+      "sha256": "554c00dd3f2a15bb1257f3fe08872bc057f2a53fc107b7f993dcd7a4e622584a",
+      "vertices": 14496,
+      "triangles": 17280,
+      "materials": 190,
+      "firstIndex": 49128,
+      "indexCount": 51840
     },
     {
       "id": "truck-cab-f140",
@@ -54,13 +54,13 @@
         1,
         1
       ],
-      "bytes": 79808,
-      "sha256": "b1299395ec443ae198cca8766f831087e3b4e505cc9928946b7925474bac1e44",
-      "vertices": 2106,
-      "triangles": 1208,
-      "materials": 48,
-      "firstIndex": 7128,
-      "indexCount": 3624
+      "bytes": 431360,
+      "sha256": "fad8600c06505c6d0438b0caa31198c6226258a15aa116b44050d65b470810f1",
+      "vertices": 14064,
+      "triangles": 17136,
+      "materials": 184,
+      "firstIndex": 100968,
+      "indexCount": 51408
     },
     {
       "id": "truck-cab-f240",
@@ -72,13 +72,13 @@
         1,
         1
       ],
-      "bytes": 95040,
-      "sha256": "2c22a82eee074a84cadd5389e66a58761b04a2f8ff911b999853582774095a48",
-      "vertices": 2378,
-      "triangles": 1568,
-      "materials": 56,
-      "firstIndex": 10752,
-      "indexCount": 4704
+      "bytes": 593536,
+      "sha256": "275bad9b14c289d21a7dd99f8c3f0024a7df51667fa86efb5d69057ca2dc845b",
+      "vertices": 19026,
+      "triangles": 25728,
+      "materials": 245,
+      "firstIndex": 152376,
+      "indexCount": 77184
     },
     {
       "id": "truck-cab-fy320",
@@ -90,13 +90,13 @@
         1,
         1
       ],
-      "bytes": 102720,
-      "sha256": "4568afb6257ed108130e0fda3c38182050a99df99f71763f57fa2cdb50a1c2b9",
-      "vertices": 2580,
-      "triangles": 1872,
-      "materials": 62,
-      "firstIndex": 15456,
-      "indexCount": 5616
+      "bytes": 692480,
+      "sha256": "abe2a7eb96bd94be4f9fddd042f75c33a818af950e5a24a8f881f508b837f6c6",
+      "vertices": 22258,
+      "triangles": 30464,
+      "materials": 285,
+      "firstIndex": 229560,
+      "indexCount": 91392
     },
     {
       "id": "rack-n45-2x2",
@@ -108,13 +108,13 @@
         1,
         1
       ],
-      "bytes": 29760,
-      "sha256": "4a93b6e6064d4abb2e2dbc01903bab8bad1bf4bec74d521f5164e2372abae5cc",
-      "vertices": 720,
-      "triangles": 240,
-      "materials": 15,
-      "firstIndex": 21072,
-      "indexCount": 720
+      "bytes": 155520,
+      "sha256": "1ce44e8fd1c744b048a16502d2e403409ce7d90e10dbc5189aaccdb92efeeee4",
+      "vertices": 7148,
+      "triangles": 2736,
+      "materials": 49,
+      "firstIndex": 320952,
+      "indexCount": 8208
     },
     {
       "id": "rack-n80-3x2",
@@ -126,13 +126,13 @@
         1,
         1
       ],
-      "bytes": 32512,
-      "sha256": "547abbc707fd3e5df5fb76bdd47df13fac5a4492c01564f53cb66accc0a668aa",
-      "vertices": 816,
-      "triangles": 272,
-      "materials": 17,
-      "firstIndex": 21792,
-      "indexCount": 816
+      "bytes": 180096,
+      "sha256": "624af0f4236227e6c8f23246a407f45f7d735261aa37a53540f3ddd0ce651c6c",
+      "vertices": 8344,
+      "triangles": 3200,
+      "materials": 57,
+      "firstIndex": 329160,
+      "indexCount": 9600
     },
     {
       "id": "rack-f140-4x2",
@@ -144,13 +144,13 @@
         1,
         1
       ],
-      "bytes": 35392,
-      "sha256": "209b2b16554a31e563f916965652906a2e1866437d9aed1957f088c9dcf770cd",
-      "vertices": 912,
-      "triangles": 304,
-      "materials": 19,
-      "firstIndex": 22608,
-      "indexCount": 912
+      "bytes": 212352,
+      "sha256": "4310d92bd9c04b5f00a21163b6afa1fe39b19beb336808bdc1c1ddf4ffe401ce",
+      "vertices": 9924,
+      "triangles": 3792,
+      "materials": 67,
+      "firstIndex": 338760,
+      "indexCount": 11376
     },
     {
       "id": "rack-f240-6x2",
@@ -162,13 +162,13 @@
         1,
         1
       ],
-      "bytes": 40896,
-      "sha256": "8d179106e47e96e45750b3604eef3dc8cb2bfd182c35862c426d0aac98165977",
-      "vertices": 1104,
-      "triangles": 368,
-      "materials": 23,
-      "firstIndex": 23520,
-      "indexCount": 1104
+      "bytes": 268480,
+      "sha256": "8851a64c5bb14f097f945b22763a66757cf1004835c4b20457b0266807627089",
+      "vertices": 12700,
+      "triangles": 4848,
+      "materials": 85,
+      "firstIndex": 350136,
+      "indexCount": 14544
     },
     {
       "id": "rack-fy320-8x2",
@@ -180,13 +180,13 @@
         1,
         1
       ],
-      "bytes": 46592,
-      "sha256": "10cc1ff0184451dff8c7a831e10623f27bcdfc65d69038066d92ea2752e86b59",
-      "vertices": 1296,
-      "triangles": 432,
-      "materials": 27,
-      "firstIndex": 24624,
-      "indexCount": 1296
+      "bytes": 320704,
+      "sha256": "c9cae47354d87c29dc4536968d660104d6453f3ef9fe0630c2b9742524b59540",
+      "vertices": 15144,
+      "triangles": 5872,
+      "materials": 103,
+      "firstIndex": 364680,
+      "indexCount": 17616
     },
     {
       "id": "crown-solar",
@@ -198,13 +198,13 @@
         1,
         1
       ],
-      "bytes": 13248,
-      "sha256": "dd7d16f7417ab6445acb459cc735e5459a4911ad3e48225174d6d132927905a1",
-      "vertices": 144,
-      "triangles": 48,
-      "materials": 3,
-      "firstIndex": 25920,
-      "indexCount": 144
+      "bytes": 29056,
+      "sha256": "763331fddfd8e11cd01555e6c3a83c4fc91250ee077bdd3abe2b5540cb76ffc1",
+      "vertices": 744,
+      "triangles": 352,
+      "materials": 12,
+      "firstIndex": 382296,
+      "indexCount": 1056
     },
     {
       "id": "crown-crane",
@@ -216,13 +216,13 @@
         1,
         1
       ],
-      "bytes": 18368,
-      "sha256": "d6d5c5c940993027efcb1c88db69e9ca24180613804f519acddcb46673256433",
-      "vertices": 306,
-      "triangles": 128,
+      "bytes": 30080,
+      "sha256": "7edd649d93fc4527a41a1c7320e668e19214a23137b088142cd8b4e0adb5e561",
+      "vertices": 1012,
+      "triangles": 416,
       "materials": 7,
-      "firstIndex": 26064,
-      "indexCount": 384
+      "firstIndex": 383352,
+      "indexCount": 1248
     },
     {
       "id": "crown-spray",
@@ -234,13 +234,13 @@
         1,
         1
       ],
-      "bytes": 22272,
-      "sha256": "b30baa1d87cc252a432d1de076aac503b3bac0fe677142aadbd34a9d26a04057",
-      "vertices": 218,
-      "triangles": 112,
-      "materials": 5,
-      "firstIndex": 26448,
-      "indexCount": 336
+      "bytes": 25216,
+      "sha256": "d812427e0d2a8ba16bc6262c53c35cc58044281d8456ad526d30196611e69785",
+      "vertices": 532,
+      "triangles": 688,
+      "materials": 15,
+      "firstIndex": 384600,
+      "indexCount": 2064
     },
     {
       "id": "gate-straddle",
@@ -252,13 +252,13 @@
         1,
         1
       ],
-      "bytes": 22720,
-      "sha256": "2d429b7b095b8fda5b3405e80b6d6f9254c7129122cd69bc82afe9f298673af6",
-      "vertices": 288,
-      "triangles": 96,
-      "materials": 6,
-      "firstIndex": 26784,
-      "indexCount": 288
+      "bytes": 27840,
+      "sha256": "332ea0a2047a16f5a5df3a0674845da7f8d5c0c7743cc1655ebab0f6d4e7a0bf",
+      "vertices": 868,
+      "triangles": 368,
+      "materials": 7,
+      "firstIndex": 386664,
+      "indexCount": 1104
     },
     {
       "id": "pod-reefer",
@@ -270,13 +270,13 @@
         1,
         1
       ],
-      "bytes": 25664,
-      "sha256": "727172c7918104024ba5dfae90f8b1ec2c20ce2ab8d932acdea2df5f7527501d",
-      "vertices": 576,
-      "triangles": 192,
-      "materials": 12,
-      "firstIndex": 27072,
-      "indexCount": 576
+      "bytes": 164736,
+      "sha256": "11399b2e822c5279c3caf12d9a3d436072c5ae6d2e521f39e4b9cb3b5da898c0",
+      "vertices": 6170,
+      "triangles": 2808,
+      "materials": 78,
+      "firstIndex": 387768,
+      "indexCount": 8424
     },
     {
       "id": "pod-tank",
@@ -288,13 +288,13 @@
         1,
         1
       ],
-      "bytes": 24256,
-      "sha256": "8b20081252ea18e24808ce3f640b3d9454b6120c841883d28d4cc98d766ca91d",
-      "vertices": 434,
-      "triangles": 368,
-      "materials": 11,
-      "firstIndex": 27648,
-      "indexCount": 1104
+      "bytes": 121792,
+      "sha256": "03bc6fa2d92e8aab79eb420c8d466dd2f68284522aeee012b094ba0c4bbc30c6",
+      "vertices": 3916,
+      "triangles": 3224,
+      "materials": 61,
+      "firstIndex": 396192,
+      "indexCount": 9672
     },
     {
       "id": "pod-fire-pump",
@@ -306,13 +306,13 @@
         1,
         1
       ],
-      "bytes": 33600,
-      "sha256": "194e2a6dfbc14d8b002f49b609598b8f174d69d1d3d36900a7ee95d4f886dd7d",
-      "vertices": 776,
-      "triangles": 416,
-      "materials": 18,
-      "firstIndex": 28752,
-      "indexCount": 1248
+      "bytes": 146880,
+      "sha256": "45b31e97edaa06bf414a74cc53eb0a719c55960c7708a056a1502deea9f98ab4",
+      "vertices": 4640,
+      "triangles": 3576,
+      "materials": 82,
+      "firstIndex": 405864,
+      "indexCount": 10728
     },
     {
       "id": "pod-workshop",
@@ -324,13 +324,13 @@
         1,
         1
       ],
-      "bytes": 27072,
-      "sha256": "dcc7df4fcd5f45cddfeeb3c7e66b86d9c6b0eb634dc660ff13735d105b734f8d",
-      "vertices": 624,
-      "triangles": 208,
-      "materials": 13,
-      "firstIndex": 30000,
-      "indexCount": 624
+      "bytes": 141568,
+      "sha256": "e60b087b67e3aceb136e62a9a1a7b003b17f28d9419449d7e55522a8c3d29ec9",
+      "vertices": 5148,
+      "triangles": 2440,
+      "materials": 73,
+      "firstIndex": 416592,
+      "indexCount": 7320
     },
     {
       "id": "pod-clinical",
@@ -342,13 +342,13 @@
         1,
         1
       ],
-      "bytes": 25792,
-      "sha256": "47bbb8bdbbf3f7bcbeb68c77d79ae9d15a532dfe6edb491b670b175359fb73eb",
-      "vertices": 576,
-      "triangles": 192,
-      "materials": 12,
-      "firstIndex": 30624,
-      "indexCount": 576
+      "bytes": 138496,
+      "sha256": "8976c785ddf3c07022e560b87acaaaa684e54a39cc9c22d20311615f729f0498",
+      "vertices": 5058,
+      "triangles": 3304,
+      "materials": 62,
+      "firstIndex": 423912,
+      "indexCount": 9912
     },
     {
       "id": "pod-battery",
@@ -360,13 +360,13 @@
         1,
         1
       ],
-      "bytes": 23936,
-      "sha256": "903492648c10454c2ab99878e959710a9930d7b57ce5216856095713b482c8d6",
-      "vertices": 476,
-      "triangles": 224,
-      "materials": 11,
-      "firstIndex": 31200,
-      "indexCount": 672
+      "bytes": 134528,
+      "sha256": "2a8380e4e1d359c1d35a9c7acda4357bc55ae8676d21477e9f2061eee0773316",
+      "vertices": 4982,
+      "triangles": 2216,
+      "materials": 68,
+      "firstIndex": 433824,
+      "indexCount": 6648
     },
     {
       "id": "pod-comms-mast",
@@ -378,13 +378,13 @@
         1,
         1
       ],
-      "bytes": 24128,
-      "sha256": "670df55eaa8280442bf47586a433fe741d29c6cc79856ebff94e2c86ee05bf2f",
-      "vertices": 466,
-      "triangles": 280,
-      "materials": 11,
-      "firstIndex": 31872,
-      "indexCount": 840
+      "bytes": 112640,
+      "sha256": "56400e918704bc30a3943889996199c44d36c857e585614c93a69439cac46d50",
+      "vertices": 3814,
+      "triangles": 2424,
+      "materials": 55,
+      "firstIndex": 440472,
+      "indexCount": 7272
     },
     {
       "id": "pod-cds-recycling",
@@ -396,13 +396,13 @@
         1,
         1
       ],
-      "bytes": 24640,
-      "sha256": "13ebc1aaee500e612c8d07b839bd26bc8efd969e0c1e0b2f3345eaec3cb01cdf",
-      "vertices": 528,
-      "triangles": 176,
-      "materials": 11,
-      "firstIndex": 32712,
-      "indexCount": 528
+      "bytes": 144512,
+      "sha256": "1bab926f8eadec9606b979e73c89ceb0e8dc9ea524485998645f8a305d5ae8ed",
+      "vertices": 5148,
+      "triangles": 2440,
+      "materials": 73,
+      "firstIndex": 447744,
+      "indexCount": 7320
     },
     {
       "id": "pod-vacuum-septic",
@@ -414,13 +414,13 @@
         1,
         1
       ],
-      "bytes": 22912,
-      "sha256": "3f1827c90e1acd2ba792469e90c2351fb913f00afcfc9fd55cad4c0deaa7dba2",
-      "vertices": 440,
-      "triangles": 232,
-      "materials": 10,
-      "firstIndex": 33240,
-      "indexCount": 696
+      "bytes": 121088,
+      "sha256": "af333b2ff2a9e3ad0bf49180b3d642dc8a5049725cc1e12a7eb598314c338b46",
+      "vertices": 3798,
+      "triangles": 2984,
+      "materials": 62,
+      "firstIndex": 455064,
+      "indexCount": 8952
     },
     {
       "id": "pod-volatile-vault",
@@ -432,13 +432,13 @@
         1,
         1
       ],
-      "bytes": 21440,
-      "sha256": "abe92848f73d0047028254e9a0a805f2a462c9c47ba2d1bf2b213287e813049b",
-      "vertices": 410,
-      "triangles": 176,
-      "materials": 9,
-      "firstIndex": 33936,
-      "indexCount": 528
+      "bytes": 115776,
+      "sha256": "c00723e477fcb8ae274fe4adad68b3d219876c447c73e21c870282e9c6e2fd02",
+      "vertices": 3780,
+      "triangles": 2192,
+      "materials": 61,
+      "firstIndex": 464016,
+      "indexCount": 6576
     },
     {
       "id": "pod-intermodal-frame",
@@ -450,13 +450,13 @@
         1,
         1
       ],
-      "bytes": 29952,
-      "sha256": "d700574747b9e94a59ff1a1a3c00a9c31ee9ba164179b40bd8a097a5d9fc9ac6",
-      "vertices": 720,
-      "triangles": 240,
-      "materials": 15,
-      "firstIndex": 34464,
-      "indexCount": 720
+      "bytes": 142016,
+      "sha256": "8205d6cbe290bfe1400cdaf8f72065d54991a7eefb683a6cee02f71ce510e585",
+      "vertices": 5576,
+      "triangles": 2440,
+      "materials": 60,
+      "firstIndex": 470592,
+      "indexCount": 7320
     },
     {
       "id": "pod-amr-ugv",
@@ -468,13 +468,13 @@
         1,
         1
       ],
-      "bytes": 35008,
-      "sha256": "ae263429badb82f8c7c8dc7e0c277ca130ace5d46af946154be0d42986042d08",
-      "vertices": 730,
-      "triangles": 704,
-      "materials": 18,
-      "firstIndex": 35184,
-      "indexCount": 2112
+      "bytes": 128896,
+      "sha256": "b73063f492b100ac29c556ea41804026caff2837a4c43d28850caae4c309438f",
+      "vertices": 4588,
+      "triangles": 2360,
+      "materials": 63,
+      "firstIndex": 477912,
+      "indexCount": 7080
     },
     {
       "id": "env-ground-pad",
@@ -486,13 +486,13 @@
         1,
         1
       ],
-      "bytes": 14528,
-      "sha256": "86169ebe8b90448fa17298871cdd1479bf59fc9fc992c75634ae53b535375aa4",
-      "vertices": 192,
-      "triangles": 64,
-      "materials": 4,
-      "firstIndex": 37296,
-      "indexCount": 192
+      "bytes": 71104,
+      "sha256": "3abea1f6da67a815c1a9d70dfe4e5ec0a829e1e651fad86f4cfa016a7a93aa5a",
+      "vertices": 2312,
+      "triangles": 1216,
+      "materials": 36,
+      "firstIndex": 484992,
+      "indexCount": 3648
     },
     {
       "id": "env-asr-rack",
@@ -504,13 +504,13 @@
         1,
         1
       ],
-      "bytes": 26304,
-      "sha256": "3281bb5e79238962324985c2cffb50c81ea4a0861347da4096152847f03f9c7b",
-      "vertices": 480,
-      "triangles": 160,
-      "materials": 10,
-      "firstIndex": 37488,
-      "indexCount": 480
+      "bytes": 115072,
+      "sha256": "0c3e0e1ef49a8cf3bb43c4850dad56488004a3c2b7863c643289e10fef9f4274",
+      "vertices": 4178,
+      "triangles": 1744,
+      "materials": 50,
+      "firstIndex": 488640,
+      "indexCount": 5232
     },
     {
       "id": "env-depot-gantry",
@@ -522,13 +522,13 @@
         1,
         1
       ],
-      "bytes": 20096,
-      "sha256": "a1a2c7540b1413a145dd663920aa4e165ddaf5df01db1931cdfe53458fbf71fb",
-      "vertices": 384,
-      "triangles": 128,
-      "materials": 8,
-      "firstIndex": 37968,
-      "indexCount": 384
+      "bytes": 80320,
+      "sha256": "7e04c7c065c746b677235253e1e172ca049c9fb0cbd17d539640d87feb4256c3",
+      "vertices": 2662,
+      "triangles": 992,
+      "materials": 33,
+      "firstIndex": 493872,
+      "indexCount": 2976
     },
     {
       "id": "env-port-quay",
@@ -540,13 +540,13 @@
         1,
         1
       ],
-      "bytes": 25344,
-      "sha256": "e01f5604b4a887499c7b0e0824e3825c3cf239d1cc483632b78a0ae54cd9078c",
-      "vertices": 494,
-      "triangles": 328,
-      "materials": 13,
-      "firstIndex": 38352,
-      "indexCount": 984
+      "bytes": 86080,
+      "sha256": "e581fad17015b98eeaaaa66e0808bbbf9d2cb979c14505231bc48d98dec9b246",
+      "vertices": 2944,
+      "triangles": 1296,
+      "materials": 44,
+      "firstIndex": 496848,
+      "indexCount": 3888
     },
     {
       "id": "env-camp-pad",
@@ -558,13 +558,13 @@
         1,
         1
       ],
-      "bytes": 38016,
-      "sha256": "0aef9b3de54d049b5a65d7f7fd879bfa26e4d8373865a8a7402038c73e8c7f06",
-      "vertices": 672,
-      "triangles": 656,
-      "materials": 20,
-      "firstIndex": 39336,
-      "indexCount": 1968
+      "bytes": 126528,
+      "sha256": "e8e7cf881ffc76c832290cb184e0d66964d2162f42820149b87de9913e16d247",
+      "vertices": 4278,
+      "triangles": 5740,
+      "materials": 34,
+      "firstIndex": 500736,
+      "indexCount": 17220
     },
     {
       "id": "env-fire-pad",
@@ -576,13 +576,13 @@
         1,
         1
       ],
-      "bytes": 28480,
-      "sha256": "7c2d5568d75e4575a746f870d14b0e63d68ae6bb69aac86946f28f013de9c7dc",
-      "vertices": 410,
-      "triangles": 464,
-      "materials": 13,
-      "firstIndex": 41304,
-      "indexCount": 1392
+      "bytes": 83264,
+      "sha256": "547cb6f2fc7e55f2684a89cb71fbe23608b4570fe19de971881389f6f2c51eb1",
+      "vertices": 2414,
+      "triangles": 4352,
+      "materials": 21,
+      "firstIndex": 517956,
+      "indexCount": 13056
     },
     {
       "id": "env-zone-beacon",
@@ -594,13 +594,13 @@
         1,
         1
       ],
-      "bytes": 12864,
-      "sha256": "fd4a45406365b343fb20c5e1959ffcfe4a88d57a2f0b9c2b66dd70ec5b66f9b4",
-      "vertices": 118,
-      "triangles": 72,
+      "bytes": 13440,
+      "sha256": "1a3e29f552f77c12893a1309d5d4ba4377499c65706fb69224a411b0ccb28ecf",
+      "vertices": 102,
+      "triangles": 192,
       "materials": 3,
-      "firstIndex": 42696,
-      "indexCount": 216
+      "firstIndex": 531012,
+      "indexCount": 576
     },
     {
       "id": "lm-warehouse",
@@ -612,13 +612,13 @@
         1,
         1
       ],
-      "bytes": 155840,
-      "sha256": "537bd5e755a421ad2fb616d97ec67ced1413c547fa7cf27ce1c104e4df688614",
-      "vertices": 4478,
-      "triangles": 8784,
-      "materials": 43,
-      "firstIndex": 42912,
-      "indexCount": 26352
+      "bytes": 122752,
+      "sha256": "12ef4d5dda33565b3df36fc94c604e85a657c6648ffa7fbe114d284376df3ab8",
+      "vertices": 4212,
+      "triangles": 1600,
+      "materials": 70,
+      "firstIndex": 531588,
+      "indexCount": 4800
     },
     {
       "id": "lm-port",
@@ -630,13 +630,13 @@
         1,
         1
       ],
-      "bytes": 123712,
-      "sha256": "1ae0c2ef9c56105138dad69ea7abc7c7d71f72081ffcac7dd2d7d68c97abfdea",
-      "vertices": 3498,
-      "triangles": 6864,
-      "materials": 33,
-      "firstIndex": 69264,
-      "indexCount": 20592
+      "bytes": 21056,
+      "sha256": "982a7a9d8e11c7c25d07a1f27e2a8b114a69b064a8d7719226f48ee22767c11e",
+      "vertices": 480,
+      "triangles": 160,
+      "materials": 7,
+      "firstIndex": 536388,
+      "indexCount": 480
     },
     {
       "id": "lm-campground",
@@ -648,13 +648,13 @@
         1,
         1
       ],
-      "bytes": 74688,
-      "sha256": "5299f4c1f4751cf2605e6602c2a13b33093f62fb4cc83959abb7f92a1e4fc291",
-      "vertices": 2028,
-      "triangles": 3984,
-      "materials": 18,
-      "firstIndex": 89856,
-      "indexCount": 11952
+      "bytes": 73984,
+      "sha256": "0d3cb8115cb0e2bdc7dca69de2550af80bdc7cd92981f1b8128f4b3e816ac28b",
+      "vertices": 2148,
+      "triangles": 3592,
+      "materials": 21,
+      "firstIndex": 536868,
+      "indexCount": 10776
     },
     {
       "id": "lm-fireshed",
@@ -666,13 +666,13 @@
         1,
         1
       ],
-      "bytes": 48832,
-      "sha256": "89f08f931ed15334dccd800b324d74baf8f2ee88424c48119128f888bbccfeb1",
-      "vertices": 1148,
-      "triangles": 2240,
-      "materials": 14,
-      "firstIndex": 101808,
-      "indexCount": 6720
+      "bytes": 24320,
+      "sha256": "db2adee694c90e4db955d1f70b6a77bf2539dc7173e66c2563132456574e0787",
+      "vertices": 720,
+      "triangles": 240,
+      "materials": 6,
+      "firstIndex": 547644,
+      "indexCount": 720
     },
     {
       "id": "truck-cab-ev800",
@@ -684,13 +684,13 @@
         1,
         1
       ],
-      "bytes": 24576,
-      "sha256": "5d73630c10efe67922aa0a104aed1ec68574d2b8208263f98ecb20f75c13a3f4",
-      "vertices": 472,
-      "triangles": 368,
-      "materials": 11,
-      "firstIndex": 108528,
-      "indexCount": 1104
+      "bytes": 433728,
+      "sha256": "9a6583919709d627b0993e454b5fbe2b53845637e9c05229869932a2ef934d24",
+      "vertices": 14200,
+      "triangles": 16864,
+      "materials": 190,
+      "firstIndex": 548364,
+      "indexCount": 50592
     },
     {
       "id": "host-trawler",
@@ -702,13 +702,13 @@
         1,
         1
       ],
-      "bytes": 17088,
-      "sha256": "c695fe6f8420c4350c428f2f1a1c0a6caa71eccc46bce450517c9a320b5db1ad",
-      "vertices": 262,
-      "triangles": 120,
-      "materials": 6,
-      "firstIndex": 109632,
-      "indexCount": 360
+      "bytes": 55296,
+      "sha256": "53937ff529662656f86efbd8bbea50451b82200861432390782f53eb5f5887de",
+      "vertices": 1658,
+      "triangles": 1096,
+      "materials": 26,
+      "firstIndex": 598956,
+      "indexCount": 3288
     },
     {
       "id": "host-barge",
@@ -720,13 +720,13 @@
         1,
         1
       ],
-      "bytes": 17408,
-      "sha256": "e8b0438456597ab20b4f10ada435b87603e669c84deac78069c3b8e3b222015b",
-      "vertices": 288,
-      "triangles": 96,
-      "materials": 6,
-      "firstIndex": 109992,
-      "indexCount": 288
+      "bytes": 53184,
+      "sha256": "7db811eddfa20ab09c45cfe1234ec66fad8b0424d3bd1fbe5d3f16a4348f401e",
+      "vertices": 2196,
+      "triangles": 784,
+      "materials": 14,
+      "firstIndex": 602244,
+      "indexCount": 2352
     },
     {
       "id": "host-tractor-sled",
@@ -738,13 +738,13 @@
         1,
         1
       ],
-      "bytes": 39424,
-      "sha256": "93983f19b5d12c5f2c5402f8e27d65bb22b83eac73fb8bb480692a748c3b9872",
-      "vertices": 600,
-      "triangles": 832,
-      "materials": 16,
-      "firstIndex": 110280,
-      "indexCount": 2496
+      "bytes": 307456,
+      "sha256": "2dca8342cef11c43f366e791d38756070ee55659be0e704416df48b80c3bd451",
+      "vertices": 9296,
+      "triangles": 16552,
+      "materials": 96,
+      "firstIndex": 604596,
+      "indexCount": 49656
     },
     {
       "id": "host-abattoir-bay",
@@ -756,13 +756,13 @@
         1,
         1
       ],
-      "bytes": 17024,
-      "sha256": "7f4c35ad24c6ee555dccd91e77f7d40891e088682f2e566d4a9cdfc8f2124eb6",
-      "vertices": 236,
-      "triangles": 144,
-      "materials": 6,
-      "firstIndex": 112776,
-      "indexCount": 432
+      "bytes": 40064,
+      "sha256": "f983852368d528ddc33afd51a61be259000bc31bf6576c0d6086e3b69373e85d",
+      "vertices": 1348,
+      "triangles": 528,
+      "materials": 14,
+      "firstIndex": 654252,
+      "indexCount": 1584
     },
     {
       "id": "host-iso-liner",
@@ -774,13 +774,13 @@
         1,
         1
       ],
-      "bytes": 16000,
-      "sha256": "7d6f92c2100b2fba4fa202ad7c28fd5709254faa08ec811a085bc3c5dd0ad39d",
-      "vertices": 240,
-      "triangles": 80,
-      "materials": 5,
-      "firstIndex": 113208,
-      "indexCount": 240
+      "bytes": 112000,
+      "sha256": "608a0e481765d53d5aee65fbe8222fa3266e41145dd2e90418d5cc4fbf031d61",
+      "vertices": 4204,
+      "triangles": 1664,
+      "materials": 54,
+      "firstIndex": 655836,
+      "indexCount": 4992
     },
     {
       "id": "host-air-uld",
@@ -792,13 +792,13 @@
         1,
         1
       ],
-      "bytes": 16064,
-      "sha256": "f380584cdad81bd4e91674deeaffa3b9e43f2964d05cfd18e52b125394c3e2a1",
-      "vertices": 240,
-      "triangles": 80,
-      "materials": 5,
-      "firstIndex": 113448,
-      "indexCount": 240
+      "bytes": 36032,
+      "sha256": "66b54601eae31f2b9bd54bb7459025a0add0fbefb2fd92e9ee6246f391b27a90",
+      "vertices": 1104,
+      "triangles": 576,
+      "materials": 13,
+      "firstIndex": 660828,
+      "indexCount": 1728
     },
     {
       "id": "host-helicopter",
@@ -810,13 +810,13 @@
         1,
         1
       ],
-      "bytes": 19776,
-      "sha256": "659c98644db0801bc34afcfd16e54f6f78d1e6fc397d37f45e9ac2877f846d98",
-      "vertices": 354,
-      "triangles": 144,
-      "materials": 8,
-      "firstIndex": 113688,
-      "indexCount": 432
+      "bytes": 63296,
+      "sha256": "ff0686db67eb5ec1dd707242c689f6a6bebe4b2e8e3f7ae845a4b816a6f8cb75",
+      "vertices": 1702,
+      "triangles": 2744,
+      "materials": 28,
+      "firstIndex": 662556,
+      "indexCount": 8232
     },
     {
       "id": "host-rail-flatwagon",
@@ -828,13 +828,13 @@
         1,
         1
       ],
-      "bytes": 29120,
-      "sha256": "28b0b816367df318300fdb7a8ab317285f4a8363e8c8f74914a3e0fc9148b88a",
-      "vertices": 560,
-      "triangles": 608,
-      "materials": 14,
-      "firstIndex": 114120,
-      "indexCount": 1824
+      "bytes": 135168,
+      "sha256": "d6fc644791b71068c48820d665f3ca8a4be8884ef192a2ff4f0b4454a8cbc261",
+      "vertices": 4610,
+      "triangles": 3648,
+      "materials": 50,
+      "firstIndex": 670788,
+      "indexCount": 10944
     },
     {
       "id": "host-dolly",
@@ -846,13 +846,13 @@
         1,
         1
       ],
-      "bytes": 23616,
-      "sha256": "0d5166255e5888406f11dc32d53b94886a08b32fac4359ac8b39e1d10dbe2297",
-      "vertices": 368,
-      "triangles": 544,
-      "materials": 10,
-      "firstIndex": 115944,
-      "indexCount": 1632
+      "bytes": 147008,
+      "sha256": "6268448d17ad31878728567532e8796c52631f4dc6ff71cd6014f4e22e24caf3",
+      "vertices": 4368,
+      "triangles": 8168,
+      "materials": 44,
+      "firstIndex": 681732,
+      "indexCount": 24504
     },
     {
       "id": "host-ugv-tracked",
@@ -864,13 +864,13 @@
         1,
         1
       ],
-      "bytes": 15680,
-      "sha256": "d7c6b6cdc0861984f49c3247ba7aae83b135a8d273bce77351b0fed02c61ab11",
-      "vertices": 214,
-      "triangles": 104,
-      "materials": 5,
-      "firstIndex": 117576,
-      "indexCount": 312
+      "bytes": 45440,
+      "sha256": "44bf4570c4262f97e1e08befd1024093a19b1938f747bb5769f50c7599f2f9d9",
+      "vertices": 1360,
+      "triangles": 1072,
+      "materials": 17,
+      "firstIndex": 706236,
+      "indexCount": 3216
     },
     {
       "id": "env-biome-alpine",
@@ -887,7 +887,7 @@
       "vertices": 192,
       "triangles": 64,
       "materials": 4,
-      "firstIndex": 117888,
+      "firstIndex": 709452,
       "indexCount": 192
     },
     {
@@ -905,7 +905,7 @@
       "vertices": 192,
       "triangles": 64,
       "materials": 4,
-      "firstIndex": 118080,
+      "firstIndex": 709644,
       "indexCount": 192
     },
     {
@@ -923,7 +923,7 @@
       "vertices": 192,
       "triangles": 64,
       "materials": 4,
-      "firstIndex": 118272,
+      "firstIndex": 709836,
       "indexCount": 192
     }
   ]

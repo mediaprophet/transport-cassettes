@@ -131,16 +131,23 @@
   gap: 8px;
   margin-top: 10px;
 }
+a.wb-btn,
+button.wb-btn,
 .wb-btn {
-  border: 1px solid #38bdf8;
-  background: rgba(56, 189, 248, 0.16);
-  color: #e0f2fe;
+  border: 1px solid #38bdf8 !important;
+  background: #0f2136 !important;
+  color: #e0f2fe !important;
   border-radius: 7px;
   padding: 7px 12px;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
 }
+a.wb-btn:hover,
+button.wb-btn:hover,
+.wb-btn:hover { background: #173252 !important; color: #ffffff !important; }
 .wb-btn.primary {
   background: #0284c7;
   border-color: #38bdf8;

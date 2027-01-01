@@ -59,12 +59,12 @@ function writeTrs(out, off, tx, ty, tz, rx, ry, rz, sx, sy, sz) {
 }
 
 async function fetchJson(rel) {
-  const r = await fetch(rel);
+  const r = await fetch(rel, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`HTTP ${r.status} ${rel}`);
   return r.json();
 }
 async function fetchBytes(rel) {
-  const r = await fetch(rel);
+  const r = await fetch(rel, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`HTTP ${r.status} ${rel}`);
   return new Uint8Array(await r.arrayBuffer());
 }
@@ -179,46 +179,57 @@ async function mountInspectorPortal(item) {
   const host = document.getElementById('cat-canvas-host');
   const statusEl = document.getElementById('cat-backend-pill');
   if (!host) return;
+  if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
   if (!state.portalInit) {
     await initPortal();
     state.portalInit = true;
   }
-  if (state.portal) {
-    try { state.portal.free(); } catch (_) {}
-    state.portal = null;
-  }
-  const canvas = document.createElement('canvas');
-  canvas.setAttribute('aria-label', `${item.sku} 3D Inspector`);
-  const rect = host.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.max(320, Math.round((rect.width || 560) * dpr));
-  canvas.height = Math.max(240, Math.round((rect.height || 380) * dpr));
-  host.innerHTML = '';
-  host.appendChild(canvas);
-  state.canvas = canvas;
-  bindPointer(canvas);
-
-  let ok = false;
-  try {
-    ok = await portal_init_with_backend(canvas, state.preferWebGL2);
-  } catch (_) { ok = false; }
-  if (!ok && !state.preferWebGL2) {
-    if (portal_webgpu_canvas_claimed()) {
-      const c2 = document.createElement('canvas');
-      c2.width = canvas.width; c2.height = canvas.height;
-      host.innerHTML = ''; host.appendChild(c2);
-      state.canvas = c2; bindPointer(c2);
+  const wantBackend = state.preferWebGL2 ? 'webgl2' : 'webgpu';
+  const canReuse = state.portal && state.canvas && state.canvas.parentElement === host && state.backend === wantBackend;
+  let portal = state.portal;
+  if (!canReuse) {
+    if (state.portal) {
+      try { state.portal.free(); } catch (_) {}
+      state.portal = null;
     }
-    try { ok = portal_init_webgl2(state.canvas); } catch (_) { ok = false; }
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-label', `${item.sku} 3D Inspector`);
+    const rect = host.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(320, Math.round((rect.width || 560) * dpr));
+    canvas.height = Math.max(240, Math.round((rect.height || 380) * dpr));
+    host.innerHTML = '';
+    host.appendChild(canvas);
+    state.canvas = canvas;
+    bindPointer(canvas);
+
+    let ok = false;
+    try {
+      ok = await portal_init_with_backend(canvas, state.preferWebGL2);
+    } catch (_) { ok = false; }
+    if (!ok && !state.preferWebGL2) {
+      if (portal_webgpu_canvas_claimed()) {
+        const c2 = document.createElement('canvas');
+        c2.width = canvas.width; c2.height = canvas.height;
+        host.innerHTML = ''; host.appendChild(c2);
+        state.canvas = c2; bindPointer(c2);
+      }
+      try { ok = portal_init_webgl2(state.canvas); } catch (_) { ok = false; }
+    }
+    portal = new QualiaPortal(state.canvas);
+    portal.set_preserve_authored_frame(true);
+    if (typeof portal.apply_anvil_runtime_tier === 'function') portal.apply_anvil_runtime_tier(state.preferWebGL2 ? 2 : 4);
+    if (typeof portal.set_max_texture_dimension === 'function') portal.set_max_texture_dimension(2048);
+    if (typeof portal.set_screen_space_ao_sample_count === 'function') portal.set_screen_space_ao_sample_count(16);
+    portal.set_shadows_enabled(true);
+    portal.set_sky_preset(1);
+    portal.set_lighting(0.45, 0.85, 0.40, 1.45, 0.48);
+    portal.set_camera_near_plane(0.08);
+    state.portal = portal;
+    state.backend = portal_gpu_backend() || wantBackend;
+  } else {
+    state.canvas.setAttribute('aria-label', `${item.sku} 3D Inspector`);
   }
-  const portal = new QualiaPortal(state.canvas);
-  portal.set_preserve_authored_frame(true);
-  portal.set_shadows_enabled(true);
-  portal.set_sky_preset(1);
-  portal.set_lighting(0.45, 0.85, 0.40, 1.45, 0.48);
-  portal.set_camera_near_plane(0.08);
-  state.portal = portal;
-  state.backend = portal_gpu_backend() || (state.preferWebGL2 ? 'webgl2' : 'webgpu');
   if (statusEl) statusEl.textContent = `Renderer: ${state.backend.toUpperCase()}`;
   const swBtn = document.getElementById('cat-switch-backend');
   if (swBtn) swBtn.textContent = state.backend === 'webgl2' ? 'Switch to WebGPU' : 'Switch to WebGL2';
