@@ -67,3 +67,13 @@ media:
   youtube_playlist: https://www.youtube.com/playlist?list=PLWPOOKFwjw8I
   youtube_playlist_status: unlisted-draft-exploratory
   youtube_note: "Early conceptual videos; written ICD specifications, Excel models, and sealed .q42 ontology remain authoritative."
+odrl_policy:
+  policy_id: "PC-PAYDOWN-1.0"
+  attribution_required: true
+  free_for_natural_persons: true
+  perpetual_fees_prohibited: true
+  author_attribution: "Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)"
+maturity_tier: "M0"
+provenance:
+  was_derived_from: "urn:sha256:755d966d35f6f6dd87f50c9de9d1b9b0cbf7eeecacff7d0df4e3fa3ba01929f7"
+  pre_upgrade_sha256: "755d966d35f6f6dd87f50c9de9d1b9b0cbf7eeecacff7d0df4e3fa3ba01929f7"
